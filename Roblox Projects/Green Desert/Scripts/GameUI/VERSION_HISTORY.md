@@ -1,6 +1,11 @@
 # GameUI — Version History
 
-## GameUI_V3 — 2026-11-27 (CURRENT)
+## GameUI_V4 — 2026-11-28 (CURRENT)
+- Tool shop and upgrades moved to the Desert Villager's merchant book (old, semi-damaged book look); Water Tools and Upgrades panels removed; Robux shop rebuilt with prices, outlines, hover icon jump, pop-in animation, sparkles and a codes box at the bottom (purchases still "coming soon").
+- Approved: "approved" (with WaterSystem_V9 and DesertVillager_V1). Playtests: book opens from the villager, buys and upgrades near him, closes on walking away; R opens the Robux shop; codes redeemed and refused correctly; console clean. Source matches Studio byte for byte.
+- Previous version preserved in `ARCHIVE/GameUI_V3/`.
+
+## GameUI_V3 — 2026-11-27 (archived)
 - Phase 8: capacity refresh on the player's own area reward (AreaBonus); "your progress could not load" notice; all-time restored total in Statistics and on the title screen.
 - Approved: "approved" (with WaterSystem_V8). Source matches Studio byte for byte.
 - Previous version preserved in `ARCHIVE/GameUI_V2/`.

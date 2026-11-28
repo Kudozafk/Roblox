@@ -1,6 +1,12 @@
 # WaterSystem — Version History
 
-## WaterSystem_V8 — 2026-11-27 (CURRENT)
+## WaterSystem_V9 — 2026-11-28 (CURRENT)
+- Merchant trading: buying and upgrading require being near the Desert Villager (server-checked, 18 studs); codes (GREENDESERT +250, OASIS +100) redeemed once per player and saved; PlayerData test hook made Studio-only; grass, flowers and small plants now built on each screen near its camera instead of on the server (fixes lost grass beyond 2,500 cells, lowers server parts).
+- Changed: Config, PlayerData, Restore, Run, Shop, GrowthJuice. New: Codes, Decor, GroundDecor. Unchanged: the other 14 scripts.
+- Approved: "approved". Playtests: buy refused far from the villager and accepted near it; upgrades near; GREENDESERT +250 coins, a repeat refused, fake and oversized codes refused, OASIS +100; console clean apart from DataStore notices. Not tested: codes after a real rejoin, real DataStores. All 23 scripts match Studio byte for byte at save time.
+- Previous version preserved in `ARCHIVE/WaterSystem_V8/`.
+
+## WaterSystem_V8 — 2026-11-27 (archived)
 - Phase 8 (saving and multiplayer): each player's coins, tools, upgrades, tool water and tool in hand, statistics, completed areas (with their reward), found springs and their own restored world are saved and come back on any server; retries, session lock, autosave, shutdown save, versioned data, no overwrite of a save that failed to load; "TOP RESTORERS" board by the spawn; all-time total of restored cells.
 - Changed: ToolStats, Areas, Restore, Run, Springs, Tools. New: PlayerData, Leaderboard. Unchanged: the other 12 scripts.
 - Approved: "approved". Playtests with the in-memory store (Studio API access off): save, wipe and reload restored 11,480 coins, 4 tools, 2 upgrade levels, 121 cells, 22 pours, 2 springs, the bucket in hand at 12/30; Pond Basin completed with 16 blaster shots and its +2 capacity came back on every tool; board showed "1. Kudoz 121", global total 121; console clean. Real DataStores not tested. All 20 scripts match Studio byte for byte.

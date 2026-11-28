@@ -1,7 +1,7 @@
-# WaterSystem — SPEC (V8, CURRENT)
+# WaterSystem — SPEC (V9, CURRENT)
 
 Roadmap Phase 1 (water tools and growth), Phase 2 (restoration), Phase 3 (areas, without unlockable regions) and
-Phase 4 (water tools and upgrades) the water side of Phase 6 (aiming, coin pops) and the tool and growth side of Phase 7 (each tool unique, splashes, growth animations) and Phase 8 (saving, leaderboard, all-time total). Native Luau source of every script in `WaterSystem_V8/`; each file name is its Studio path.
+Phase 4 (water tools and upgrades) the water side of Phase 6 (aiming, coin pops) and the tool and growth side of Phase 7 (each tool unique, splashes, growth animations) and Phase 8 (saving, leaderboard, all-time total). Native Luau source of every script in `WaterSystem_V9/`; each file name is its Studio path.
 
 ## Scripts and where they go in Studio
 | File | Studio location | Type |
@@ -26,8 +26,11 @@ Phase 4 (water tools and upgrades) the water side of Phase 6 (aiming, coin pops)
 | StarterPlayer.StarterPlayerScripts.Features.RestorationLook.luau | `StarterPlayer.StarterPlayerScripts.Features.RestorationLook` | LocalScript |
 | StarterPlayer.StarterPlayerScripts.Features.ToolEffects.luau | `StarterPlayer.StarterPlayerScripts.Features.ToolEffects` | LocalScript (new in V7) |
 | StarterPlayer.StarterPlayerScripts.Features.GrowthJuice.luau | `StarterPlayer.StarterPlayerScripts.Features.GrowthJuice` | LocalScript (new in V7) |
+| ServerScriptService.Water.Codes.luau | `ServerScriptService.Water.Codes` | ModuleScript (new in V9) |
+| ReplicatedStorage.Shared.Water.Decor.luau | `ReplicatedStorage.Shared.Water.Decor` | ModuleScript (new in V9) |
+| StarterPlayer.StarterPlayerScripts.Features.GroundDecor.luau | `StarterPlayer.StarterPlayerScripts.Features.GroundDecor` | LocalScript (new in V9) |
 
-`ServerScriptService.Water` is a Folder. Run creates `ReplicatedStorage.WaterEvents` (remotes `Use`, `Feedback`, `Effect`, `Shop`), the tool templates `ReplicatedStorage.WaterToolModels`, through Restore the runtime folder `Workspace.Restored`, and through Leaderboard the board model `Workspace.RestorersBoard`.
+`ServerScriptService.Water` is a Folder. Run creates `ReplicatedStorage.WaterEvents` (remotes `Use`, `Feedback`, `Effect`, `Shop`, `Cells`, and the RemoteFunction `Code`), the tool templates `ReplicatedStorage.WaterToolModels`, through Restore the runtime folder `Workspace.Restored`, and through Leaderboard the board model `Workspace.RestorersBoard`.
 
 ## Water tools (Phase 4, rebalanced in V7; every number TBD, tune in Config)
 | Tool | Pattern (`mode`) | Capacity | Water per use | Restore radius | Cooldown | Range | Price |
@@ -49,14 +52,21 @@ Area restored per second (radius² units) rises with price: bottle ~4, can ~12, 
 - **Effects:** jet shots draw a droplet stream and an end ring; sprinkler pulses throw drops out to the circle with rings; notices for bought, upgraded, not enough coins, top level, sprinkler still running.
 - Replaced: the old `ServerScriptService.WateringUpgrade` (one unused watering-can level), removed; its source is kept in WaterToolsPanels_V1.
 
-## Phase 8 changes (new in V8)
+## V9 changes (new in V9)
+- **Merchant trading (Shop):** buying a tool and upgrading now require the player to be within 18 studs of the Desert Villager (`MERCHANT_REACH`); otherwise the server refuses and sends Feedback "far". Equipping an owned tool works anywhere. The shop moved from HUD panels to the villager's merchant book (GameUI_V4, DesertVillager_V1).
+- **Codes (new Codes):** RemoteFunction `WaterEvents.Code`; codes `GREENDESERT` (+250 coins) and `OASIS` (+100 coins); one use per player (attribute `Code_<CODE>`), 1 s cooldown, at most 24 characters, only after the player's data has loaded. Run starts it.
+- **Codes saved (PlayerData):** the save gains `codes` (schema field, empty for new players); `Code_*` attributes are saved, restored on join and cleared by the rejoin wipe. The `PlayerDataDebug` test hook is now made only in Studio.
+- **Grass on each screen (Decor, GroundDecor, Restore, Config, GrowthJuice):** the server no longer builds grass, flower and small-plant parts. It paints the terrain, plants saplings and bushes, and sends restored cells to every screen (remote `WaterEvents.Cells`: "add" as cells restore, "sync" once per screen, in batches of 3,000). Each screen builds the decoration of cells near its camera in chunks (Config `Decor`: 8x8-cell chunks within 130 studs, removed beyond 180, at most 2,500 cells, 3 ms a frame, 70 studs with Reduced effects). GrowthJuice now listens to GroundDecor's `DecorPop` event. A saved world is rebuilt nearest-first within 4 ms a frame.
+- Changed: Config, PlayerData, Restore, Run, Shop, GrowthJuice. New: Codes, Decor, GroundDecor. Unchanged: the other 14 scripts.
+
+## Phase 8 changes (from V8)
 - **Saving (PlayerData):** DataStore `GreenDesertPlayers_v1`, key `player_<UserId>`, schema 1. Saved: coins; owned tools (`Owns_<id>`); upgrade levels (`Up_<id>_<stat>`); each tool's water and the tool in hand; every statistic (Config.Stats); completed areas (each keeps its +2 capacity, player attribute `AreaBonus`); hidden springs found; the player's own world: every 4x4 cell they restored, a bitset per zone in base64.
 - **Your own world:** when a player joins any server, their saved cells turn green again there (no coins or stats for them twice), so a server's world is everyone present combined. Area rewards now belong to each player present when an area completes (`Areas.giveArea`), not to the server.
 - **Error handling:** every call retried 5 times with backoff (1, 2, 4, 8 s), waiting for request budget; a session lock in the save (another server waits up to 6 x 5 s; a lock older than 600 s is taken over); autosave every 120 s, on leaving and at shutdown (BindToClose, up to 25 s); if a save cannot load, the player plays on, nothing is written for them (`DataLoaded` = false) and a notice says so. In Studio without API access the stores fall back to memory for the session, with a warning.
 - **Leaderboard (Leaderboard):** a stud-style "TOP RESTORERS" board 24 studs right of the spawn, the top 10 of all time from the OrderedDataStore `GreenDesertRestorers_v1` (cells restored), refreshed every 60 s.
 - **All-time total:** DataStore `GreenDesertGlobal_v1` key `cells`, every cell any player ever restored; Workspace attribute `GlobalRestored`, refreshed every 60 s; shown in Statistics and on the title screen (GameUI_V3).
 - Hooks added: `Restore.onRestored`, `Restore.restoreSaved`, `Springs.onFound`, `Springs.revealSaved`, `Tools.waterOf`, `Tools.heldId`, `Tools.setWater`. ToolStats reads `AreaBonus` per player (the workspace `AreaCapacityBonus` is gone).
-- Test hook: `ServerStorage.PlayerDataDebug` (BindableFunction, server only: "status", "save", "rejoin"). Present in this approved version; to be limited to Studio.
+- Test hook: `ServerStorage.PlayerDataDebug` (BindableFunction, server only: "status", "save", "rejoin"). Studio only since V9.
 - Changed: ToolStats, Areas, Restore, Run, Springs, Tools. New: PlayerData, Leaderboard. Unchanged: the other 12 scripts.
 
 ## Phase 7 changes (from V7)
@@ -82,12 +92,13 @@ Area restored per second (radius² units) rises with price: bottle ~4, can ~12, 
 - **Refill:** "Refill" prompt on each `WaterSource` (the pond and found springs).
 
 ## Dependencies
-- GameUI_V3 (HUD, Shop and Upgrades panels, notices), WorldAtmosphere_V1 (sounds config WorldConfig.Sounds, used by ToolEffects), AreaHud_V2, RefillIndicator_V1, FirstPerson_V2, AreaLandmarks_V1, MapPolish_V1, PondWaterSource_V1, ItemsConfig_V1.
+- GameUI_V4 (HUD, merchant book, Robux shop, codes box, notices), DesertVillager_V1 (the merchant the Shop measures distance to), WorldAtmosphere_V1 (sounds config WorldConfig.Sounds, used by ToolEffects), AreaHud_V2, RefillIndicator_V1, FirstPerson_V2, AreaLandmarks_V1, MapPolish_V1, PondWaterSource_V1, ItemsConfig_V1.
 
 ## Known limits (not verified / not done)
 - The jet and sprinkler effects were not watched in motion; tools other than the can were viewed as models, not in the hand.
 - Balance: at these numbers the bucket restores fewer cells per water than the other tools.
 - Panels and the aim ring not checked on a real phone (touch aims at the screen centre by design).
 - Phase 8 was tested with the in-memory store only (Studio API access off): a save, wipe and reload brought everything back exactly. Not tested: real DataStores across a restart, two players at once, a quick server hop (the lock).
-- Known issues found after approval (to fix next): decoration beyond 2,500 cells deletes the oldest cells' grass (also on a rebuilt saved world); leaving during an autosave skips the last save and leaves the lock; stores that fail to open on a live server are not retried.
+- Known issues found after V8 approval: the decoration limit losing the oldest cells' grass is addressed in V9 (grass is built per screen near the camera). Still open: leaving during an autosave skips the last save and leaves the lock; stores that fail to open on a live server are not retried.
+- V9: codes saving across a real rejoin was not tested (Studio API access off); the merchant reach was tested with real purchases near and far.
 - Fidelity: native script source, byte-for-byte match with Studio at save time. The place file itself is not part of this save.
