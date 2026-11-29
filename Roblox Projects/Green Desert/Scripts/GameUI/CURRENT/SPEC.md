@@ -1,10 +1,20 @@
-# GameUI — SPEC (V4, CURRENT)
+# GameUI — SPEC (V5, CURRENT)
 
-**What it is:** the main HUD LocalScript `StarterPlayer.StarterPlayerScripts.UI.GameUI`. File: `GameUI_V4.luau` (exact Studio source of the whole script, 130,091 bytes). Roadmap Phase 6 (player experience and interface).
+**What it is:** the main HUD LocalScript `StarterPlayer.StarterPlayerScripts.UI.GameUI`. File: `GameUI_V5.luau` (exact Studio source of the whole script, 160,698 bytes). Roadmap Phase 6 (player experience and interface).
 
 Earlier HUD work was saved as patches on this script (WaterHudCard_V1, WaterToolsPanels_V1); this is the first save of the complete script and supersedes those patches (they stay as they are, as history).
 
-## Changes from V3
+## Changes from V4 (new in V5)
+- **Flair (`buildFlair`):** `fx.shine`, `fx.coinPop` (big gold "+N" beside the counter, coins flying from above the player into the coin icon, at most every 0.5 s), icon wiggle on hover (nav, stats, settings, coin "+"), a bobbing shop cart, a shine loop every 6 s, the sprout dancing and the bar shining when DesertGreen rises, a shine and pop on a refill. Skipped with ReducedEffects (the "+N" stays).
+- **Hover:** `pressable` grows 1.08 with a Back-ease hop and a glow outline that stays while the pointer is over the button.
+- **Restorer's Journal (`buildStats`, replaces Statistics):** a leather book docked on the right (560x700, slides in) with stats and every area's progress, direction, hidden spring and reward; a Claim button fires `Claim:FireServer("area", id)`; a red "!" badge on the Stats button while a reward waits; "Reward claimed" notice. The area-restored popup now says "Open Journal".
+- **Quest card hidden** (`questCard.Visible = false`).
+- **Water drop (`buildWaterDrop`):** the bottom-left water card is a glass drop (rbxassetid://99524376445850) filled by a water image (86584289910243) to the tool's water level, bobbing surface, bubbles, squash on use, swell on refill, red pulse at 25% or less.
+- **Desert bar (`buildDesertBar`):** the restoration bar sits in a cracked sand frame with dunes; grass tufts and flowers appear along it on a log scale of DesertGreen and the sand greens.
+- **Sound:** `EqualizerSoundEffect` "Brighter" on the Effects group (LowGain -10, HighGain 2) and on Ambience (-6, 1): less bass.
+- Area goals are shown as the Config value (`tostring(area.goal)`).
+
+## Changes from V3 (in V4)
 - **Merchant book (new):** the tool shop and upgrades moved from HUD panels to the Desert Villager. Talking to him (his "Shop" prompt, DesertVillager_V1) opens an old, semi-damaged book: cover, worn pages (clipped CanvasGroup "Wear" layers), a ribbon close button; left page "Wares" (each tool with a stamp button Buy / Equip / In hand), right page "Improvements" (Capacity, Power, Speed with level pips) and the purse. It closes when the player walks away. `fx.merchant` = { open, book, hint }.
 - **Removed:** the Water Tools and Upgrades panels and their right-side blocks and Menu entries. The T key now shows a hint to visit the villager. Feedback "far" shows "Come closer to the Desert Villager to trade."
 - **Robux shop rebuilt (still no purchases):** a 1100x560 scrolling panel themed for the game: hero Gardener's Starter Pack; Game Passes (VIP 299, Double Water 149, Fast Refill 99, Auto Refill 249, Premium Tools 399, Exclusive Sprayers 199); Boosts (Water Refill 15, Double Water Boost 25, Restoration Boost 35); Cosmetics (Tool Skins 79, Golden/Diamond/Rainbow 149, Splash Effects 59); Bundles (Explorer 199, Ultimate 999). Cards have a black outer outline, a category rim and gloss; icons float and jump on hover; cards pop in when the shop opens; sparkles, sun rays, sticker tags; Gift and Buy buttons (Buy with a shine sweep). Buy and Gift show "coming soon" (Phase 5 not wired: no pass or product IDs). The R key and the coin counter's "+" open it.
@@ -47,8 +57,9 @@ Earlier HUD work was saved as patches on this script (WaterHudCard_V1, WaterTool
 - `PlayerGui.FxLayer` (ScreenGui) for bursts and floating text.
 
 ## Dependencies
-- WaterSystem_V9 (Config, ToolStats, AreaMap, WaterEvents incl. Code, WaterToolModels), DesertVillager_V1 (opens the merchant book), AreaHud_V2, FirstPerson_V2, SoundService.Sfx (SfxKit and sounds).
+- WaterSystem_V10 (Config, ToolStats, AreaMap, WaterEvents incl. Code and Claim, WaterToolModels, WaterFX), DesertVillager_V2 (opens the merchant book), AreaHud_V2, FirstPerson_V2, SoundService.Sfx (SfxKit and sounds).
 
 ## Not verified
+- V5: the water-drop fill image (86584289910243) was still in Roblox moderation review at the last check; the journal logs "text too small" style warnings in a small Studio window (layout scales; not shrunk); not tried on a real phone.
 - V4: the tool sketch previews in the merchant book may render blank (Studio viewport issues during testing); not tried on a real phone.
 - Sounds were triggered in code but not heard; bursts and "+N" were confirmed created, not seen on screen; not tried on a real phone; tested in a small Studio window (layout scales).

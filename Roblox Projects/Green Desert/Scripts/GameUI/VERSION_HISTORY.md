@@ -1,6 +1,11 @@
 # GameUI — Version History
 
-## GameUI_V4 — 2026-11-28 (CURRENT)
+## GameUI_V5 — 2026-11-28 (CURRENT)
+- Flashy-but-subtle HUD after the reference recordings: coin pop with flying coins, shine sweeps, hover hop and glow, wiggling icons; Restorer's Journal book with claimable area rewards and a "!" badge; glass water drop for the water card; cracked-sand restoration bar that greens as the desert does; quest card hidden; brighter sound EQ (less bass).
+- Approved: "approved" (with WaterSystem_V10 and DesertVillager_V2). Playtests: journal opens, claim flow end to end, coin pop and flying coins, desert bar, hover glow, water drop seen in play; console clean. Source matches Studio byte for byte (160,698 bytes). Not verified: the full-water drop texture's moderation result, phones.
+- Previous version preserved in `ARCHIVE/GameUI_V4/`.
+
+## GameUI_V4 — 2026-11-28 (archived)
 - Tool shop and upgrades moved to the Desert Villager's merchant book (old, semi-damaged book look); Water Tools and Upgrades panels removed; Robux shop rebuilt with prices, outlines, hover icon jump, pop-in animation, sparkles and a codes box at the bottom (purchases still "coming soon").
 - Approved: "approved" (with WaterSystem_V9 and DesertVillager_V1). Playtests: book opens from the villager, buys and upgrades near him, closes on walking away; R opens the Robux shop; codes redeemed and refused correctly; console clean. Source matches Studio byte for byte.
 - Previous version preserved in `ARCHIVE/GameUI_V3/`.

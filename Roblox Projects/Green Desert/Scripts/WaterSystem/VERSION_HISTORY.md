@@ -1,6 +1,12 @@
 # WaterSystem — Version History
 
-## WaterSystem_V9 — 2026-11-28 (CURRENT)
+## WaterSystem_V10 — 2026-11-28 (CURRENT)
+- Water VFX module (WaterFX) used by tools and the villager's staff; claimable area rewards through the new `Claim` remote (saved as pending); bigger zones; no grass or counting in the spring basin and market tent, shore of the pond counts; gaps between restored patches fill in; trees and bushes sit on the ground; new grass sprigs, clovers, leafy plants, mushrooms and four flower kinds; aim ring follows the terrain.
+- Changed: Config, Decor, Restore, Growth, Areas, Run, PlayerData, ToolEffects, WaterClient, GrowthJuice. New: WaterFX. Unchanged: the other 13 scripts.
+- Approved: "approved" (with GameUI_V5 and DesertVillager_V2). Playtests: gap fill (a row `ssssss` became `sGGGGG`, coins paid); claim flow (ready then claimed, capacity 6 to 8, fake claims refused, survived a simulated rejoin with the in-memory store); tree gap measured -0.3 studs; console clean in two runs. Not verified: the new plants on screen (Studio 3D view went black), real DataStores, phones. All 24 scripts match Studio byte for byte at save time.
+- Previous version preserved in `ARCHIVE/WaterSystem_V9/`.
+
+## WaterSystem_V9 — 2026-11-28 (archived)
 - Merchant trading: buying and upgrading require being near the Desert Villager (server-checked, 18 studs); codes (GREENDESERT +250, OASIS +100) redeemed once per player and saved; PlayerData test hook made Studio-only; grass, flowers and small plants now built on each screen near its camera instead of on the server (fixes lost grass beyond 2,500 cells, lowers server parts).
 - Changed: Config, PlayerData, Restore, Run, Shop, GrowthJuice. New: Codes, Decor, GroundDecor. Unchanged: the other 14 scripts.
 - Approved: "approved". Playtests: buy refused far from the villager and accepted near it; upgrades near; GREENDESERT +250 coins, a repeat refused, fake and oversized codes refused, OASIS +100; console clean apart from DataStore notices. Not tested: codes after a real rejoin, real DataStores. All 23 scripts match Studio byte for byte at save time.

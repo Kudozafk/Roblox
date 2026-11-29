@@ -1,4 +1,4 @@
-# Water VFX textures (draft, not an approved version)
+# Water VFX textures (approved as part of WaterSystem_V10 and GameUI_V5)
 
 Stylized water textures drawn to match the owner's references in `/VFX` (water.png, water 2.png, water 3.png):
 cel-shaded cyan water, white highlight edges, darker blue shading, bubbles and splash blobs.
@@ -17,3 +17,5 @@ cel-shaded cyan water, white highlight edges, darker blue shading, bubbles and s
 
 `make_textures.py` regenerates the effect textures and `make_drops.py` the two drops (`python3 make_textures.py <folder>`; needs numpy and Pillow).
 They are uploaded to Roblox as image assets; the asset ids live in `ReplicatedStorage.Shared.Water.WaterFX`.
+
+Uploaded asset ids (WaterFX): Ribbon 117829316333288, Swirl 75547067072231, Ring 86931219471895, Blob 98694348697830, Droplet 99101404166016, Bubble 83367825234119, Sparkle 118483406354703. HUD drop (GameUI_V5): glass 99524376445850, water 86584289910243 (moderation result not confirmed at save time).
