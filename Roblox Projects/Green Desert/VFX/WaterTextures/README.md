@@ -12,6 +12,8 @@ cel-shaded cyan water, white highlight edges, darker blue shading, bubbles and s
 | GD_Droplet.png | 64x64 | Droplets |
 | GD_Bubble.png | 64x64 | Bubbles |
 | GD_Sparkle.png | 64x64 | Glints |
+| GD_DropGlass.png | 256x320 | Water holder HUD: the empty glass drop |
+| GD_DropWater.png | 256x320 | Water holder HUD: the water inside (same outline, revealed from the bottom) |
 
-`make_textures.py` regenerates all of them (`python3 make_textures.py <folder>`; needs numpy and Pillow).
+`make_textures.py` regenerates the effect textures and `make_drops.py` the two drops (`python3 make_textures.py <folder>`; needs numpy and Pillow).
 They are uploaded to Roblox as image assets; the asset ids live in `ReplicatedStorage.Shared.Water.WaterFX`.
