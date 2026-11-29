@@ -2,7 +2,7 @@
 
 | Game | Asset | CURRENT | Approved | Path |
 |---|---|---|---|---|
-| Green Desert | WaterSystem | WaterSystem_V10 | 2026-11-28 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
+| Green Desert | WaterSystem | WaterSystem_V11 | 2026-11-29 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
 | Green Desert | PondWaterSource | PondWaterSource_V1 | 2026-11-26 | Roblox Projects/Green Desert/Maps/PondWaterSource/CURRENT/ |
 | Green Desert | ItemsConfig | ItemsConfig_V1 | 2026-11-26 | Roblox Projects/Green Desert/Scripts/ItemsConfig/CURRENT/ |
 | Green Desert | FirstPerson | FirstPerson_V2 | 2026-11-27 | Roblox Projects/Green Desert/Scripts/FirstPerson/CURRENT/ |
@@ -12,7 +12,9 @@
 | Green Desert | MapPolish | MapPolish_V1 | 2026-11-27 | Roblox Projects/Green Desert/Maps/MapPolish/CURRENT/ |
 | Green Desert | WaterToolsPanels | WaterToolsPanels_V1 (superseded by GameUI_V1) | 2026-11-27 | Roblox Projects/Green Desert/Scripts/WaterToolsPanels/CURRENT/ |
 | Green Desert | GameUI | GameUI_V5 | 2026-11-28 | Roblox Projects/Green Desert/Scripts/GameUI/CURRENT/ |
-| Green Desert | RefillIndicator | RefillIndicator_V1 | 2026-11-27 | Roblox Projects/Green Desert/Scripts/RefillIndicator/CURRENT/ |
+| Green Desert | RefillIndicator | RefillIndicator_V2 | 2026-11-29 | Roblox Projects/Green Desert/Scripts/RefillIndicator/CURRENT/ |
 | Green Desert | WorldAtmosphere | WorldAtmosphere_V1 | 2026-11-27 | Roblox Projects/Green Desert/Scripts/WorldAtmosphere/CURRENT/ |
 | Green Desert | DesertVillager | DesertVillager_V2 | 2026-11-28 | Roblox Projects/Green Desert/NPCs/DesertVillager/CURRENT/ |
-| Green Desert | SecurityFixes | SecurityFixes_V1 | 2026-11-28 | Roblox Projects/Green Desert/Scripts/SecurityFixes/CURRENT/ |
+| Green Desert | SecurityFixes | SecurityFixes_V1 (its CamelRide file is superseded by CamelRide_V1) | 2026-11-28 | Roblox Projects/Green Desert/Scripts/SecurityFixes/CURRENT/ |
+| Green Desert | CamelRide | CamelRide_V1 | 2026-11-29 | Roblox Projects/Green Desert/Scripts/CamelRide/CURRENT/ |
+| Green Desert | DesertMap | DesertMap_V1 | 2026-11-29 | Roblox Projects/Green Desert/Maps/DesertMap/CURRENT/ |

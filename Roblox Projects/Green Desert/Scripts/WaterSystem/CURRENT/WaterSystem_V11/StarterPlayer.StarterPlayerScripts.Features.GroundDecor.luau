@@ -1,0 +1,193 @@
+-- GroundDecor: this screen's grass, flowers, ferns, lavender and sunflowers on restored ground, built only near the
+-- camera (the server paints the terrain and plants the bushes and trees; Restore). Every cell's look comes from its seed
+-- (Decor), so a cell looks the same each time it streams back in. The map is split into chunks of
+-- Config.Restore.Decor.ChunkCells x ChunkCells cells: chunks within LoadRadius studs of the camera are built nearest
+-- first, a few milliseconds a frame; chunks beyond UnloadRadius are taken down. At most MaxCells cells are standing at
+-- once (the farthest go first). With the Settings switch ReducedEffects the radius is ReducedRadius.
+-- Cells arrive on WaterEvents.Cells: ("sync", packed) once when this screen starts, ("add", packed) as they are
+-- restored; cells built from "add" fire the BindableEvent DecorPop (under this script) so GrowthJuice can pop them up.
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Config = require(ReplicatedStorage.Shared.Water.Config)
+local AreaMap = require(ReplicatedStorage.Shared.Water.AreaMap)
+local Decor = require(ReplicatedStorage.Shared.Water.Decor)
+
+local player = Players.LocalPlayer
+local settings = Config.Restore.Decor
+local zones = Config.Restore.Zones
+local CHUNK = settings.ChunkCells
+local CHUNK_STUDS = CHUNK * Decor.CELL
+local HALF_DIAGONAL = CHUNK_STUDS * 0.7072
+local KEY = Decor.KEY
+
+local root = Instance.new("Folder")
+root.Name = "GroundDecor"
+root.Parent = workspace
+local pop = Instance.new("BindableEvent")
+pop.Name = "DecorPop"
+pop.Parent = script
+
+local chunks = {} -- [id] = { x, z, cells = { { zoneIndex, key, y } }, seen = {}, folder = Folder?, built = 0 }
+local standing = 0 -- cells built and in the world
+local queue = {} -- { chunk, distance }, nearest first
+
+local function buildCell(parent, zoneIndex, key, y)
+	local cx, cz = Decor.centre(zones[zoneIndex], key)
+	Decor.build(parent, zoneIndex, key, cx, cz, y, AreaMap.at(cx, cz).style)
+end
+
+local function unload(chunk)
+	if chunk.folder then
+		chunk.folder:Destroy()
+		chunk.folder = nil
+		standing -= chunk.built
+		chunk.built = 0
+	end
+end
+
+local function load(chunk)
+	local folder = Instance.new("Folder")
+	folder.Name = "Chunk"
+	for _, cell in chunk.cells do
+		local cellFolder = Instance.new("Folder")
+		buildCell(cellFolder, cell[1], cell[2], cell[3])
+		cellFolder.Parent = folder
+	end
+	folder.Parent = root
+	chunk.folder = folder
+	chunk.built = #chunk.cells
+	standing += chunk.built
+end
+
+local function here()
+	return workspace.CurrentCamera.CFrame.Position
+end
+
+local function distance(chunk, position)
+	local dx, dz = chunk.x - position.X, chunk.z - position.Z
+	return math.max(math.sqrt(dx * dx + dz * dz) - HALF_DIAGONAL, 0)
+end
+
+local function radius()
+	return if player:GetAttribute("ReducedEffects") then settings.ReducedRadius else settings.LoadRadius
+end
+
+-- Takes down far chunks and lists the near ones still to build, nearest first.
+local function plan()
+	local position = here()
+	local near, keep = radius(), radius() + (settings.UnloadRadius - settings.LoadRadius)
+	local wanted = {}
+	for _, chunk in chunks do
+		local d = distance(chunk, position)
+		if chunk.folder then
+			if d > keep then
+				unload(chunk)
+			end
+		elseif d <= near and #chunk.cells > 0 then
+			table.insert(wanted, { chunk, d })
+		end
+	end
+	table.sort(wanted, function(a, b)
+		return a[2] < b[2]
+	end)
+	queue = wanted
+end
+
+-- Makes room for `count` more cells by taking down chunks farther than `d`. False if there is no room.
+local function room(count, d)
+	local position = here()
+	while standing + count > settings.MaxCells do
+		local farthest, far = nil, d
+		for _, chunk in chunks do
+			if chunk.folder then
+				local cd = distance(chunk, position)
+				if cd > far then
+					farthest, far = chunk, cd
+				end
+			end
+		end
+		if not farthest then
+			return false
+		end
+		unload(farthest)
+	end
+	return true
+end
+
+local function addCell(zoneIndex, key, y, live)
+	local zone = zones[zoneIndex]
+	if not zone then
+		return
+	end
+	local column, row = key // KEY, key % KEY
+	local id = zoneIndex * 1000000 + (column // CHUNK) * 1000 + row // CHUNK
+	local chunk = chunks[id]
+	if not chunk then
+		chunk = {
+			x = zone.min.X + ((column // CHUNK) + 0.5) * CHUNK_STUDS,
+			z = zone.min.Y + ((row // CHUNK) + 0.5) * CHUNK_STUDS,
+			cells = {},
+			seen = {},
+			built = 0,
+		}
+		chunks[id] = chunk
+	end
+	if chunk.seen[key] then
+		return
+	end
+	-- A cell restored in sight in a chunk that is not standing yet (often its first cell): stand the chunk up now, so
+	-- this cell can pop up like the rest.
+	if live and not chunk.folder then
+		local d = distance(chunk, here())
+		if d <= radius() and room(#chunk.cells + 1, d) then
+			load(chunk)
+		end
+	end
+	chunk.seen[key] = true
+	table.insert(chunk.cells, { zoneIndex, key, y })
+	if chunk.folder then
+		local folder = Instance.new("Folder")
+		buildCell(folder, zoneIndex, key, y)
+		folder.Parent = chunk.folder
+		chunk.built += 1
+		standing += 1
+		if live then
+			pop:Fire(folder)
+		end
+	end
+end
+
+local nextPlan = 0
+RunService.Heartbeat:Connect(function()
+	local now = os.clock()
+	if now >= nextPlan then
+		nextPlan = now + settings.PlanSeconds
+		plan()
+	end
+	local started = os.clock()
+	while #queue > 0 and os.clock() - started < settings.FrameBudget do
+		local item = table.remove(queue, 1)
+		local chunk = item[1]
+		if not chunk.folder then
+			if not room(#chunk.cells, item[2]) then
+				table.clear(queue)
+				break
+			end
+			load(chunk)
+		end
+	end
+end)
+
+local cellsRemote = ReplicatedStorage:WaitForChild("WaterEvents"):WaitForChild("Cells")
+cellsRemote.OnClientEvent:Connect(function(action, packed)
+	if typeof(packed) ~= "buffer" then
+		return
+	end
+	local live = action == "add"
+	Decor.unpack(packed, function(zoneIndex, key, y)
+		addCell(zoneIndex, key, y, live)
+	end)
+end)
+cellsRemote:FireServer("sync")

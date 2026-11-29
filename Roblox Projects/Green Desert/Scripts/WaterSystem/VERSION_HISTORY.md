@@ -1,6 +1,13 @@
 # WaterSystem — Version History
 
-## WaterSystem_V10 — 2026-11-28 (CURRENT)
+## WaterSystem_V11 — 2026-11-29 (CURRENT)
+- Map v5 support and the day's owner requests: refill from anywhere along the oasis shore (a source with `RefillPoint` attachments gets a prompt at each, the nearest shows); restoration skips the dried canyon, bare rock and the deep lake bed, and walled-in bare patches of up to 100 cells fill in when water lands next to them; the "TOP RESTORERS" board stands at the map's `Map.LeaderboardSpot` with a desert look; every tool's capacity is halved and its restore radius divided by 1.5; tool water looks real (new RealWater module).
+- Changed: Config, Restore, Sources, Leaderboard, ToolEffects. New: RealWater, GameMode. Unchanged: the other 19 scripts (V10 content).
+- Held back on purpose: the live place's Run, PlayerData, GroundDecor, GrowthJuice, RestorationLook and WaterClient carry the pre-lobby work (save slots, party servers, lobby guard), which was not part of this approval; V11 keeps their V10 content. ToolEffects contains the one-line lobby guard, so GameMode is included (on a live public server it reports "Lobby" and guarded scripts return early).
+- Approved: "approved" (2026-11-29, after the map v5 review). Verified: oasis refill from the far shore (a held client prompt filled a tool 0 to 3, only the nearest prompt shown); the 5 changed and 2 new scripts match Studio by length and checksum at save time; the console shows only the Studio DataStore notices. Not re-tested for this save: pocket fill, the capacity and radius change, the RealWater visuals (made earlier the same day).
+- Previous version preserved in `ARCHIVE/WaterSystem_V10/`.
+
+## WaterSystem_V10 — 2026-11-28 (archived)
 - Water VFX module (WaterFX) used by tools and the villager's staff; claimable area rewards through the new `Claim` remote (saved as pending); bigger zones; no grass or counting in the spring basin and market tent, shore of the pond counts; gaps between restored patches fill in; trees and bushes sit on the ground; new grass sprigs, clovers, leafy plants, mushrooms and four flower kinds; aim ring follows the terrain.
 - Changed: Config, Decor, Restore, Growth, Areas, Run, PlayerData, ToolEffects, WaterClient, GrowthJuice. New: WaterFX. Unchanged: the other 13 scripts.
 - Approved: "approved" (with GameUI_V5 and DesertVillager_V2). Playtests: gap fill (a row `ssssss` became `sGGGGG`, coins paid); claim flow (ready then claimed, capacity 6 to 8, fake claims refused, survived a simulated rejoin with the in-memory store); tree gap measured -0.3 studs; console clean in two runs. Not verified: the new plants on screen (Studio 3D view went black), real DataStores, phones. All 24 scripts match Studio byte for byte at save time.

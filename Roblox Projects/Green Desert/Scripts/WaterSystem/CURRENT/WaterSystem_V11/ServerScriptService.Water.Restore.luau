@@ -1,0 +1,679 @@
+-- Restore: the whole map is one restoration zone (Config.Restore.Zones). Water that lands on bare ground turns it
+-- green at once: the terrain becomes grass, and full-grown grass, flowers and small plants appear (no growth stages).
+-- Bushes and trees sprout as saplings and grow in stages as they are watered (Growth).
+-- The server counts the restored ground: Workspace attributes DesertGreen (0 to 1, the top bar), RestorationPercent
+-- (0 to 100), RestoredCells, LandCells, and Zone_<id> (0 to 100) per zone. Each restored cell also belongs to a named area
+-- (Config.Areas): the area's style decides what grows there, and Areas gets each area's progress. The main pond, the
+-- springs' basins and the market tent (Config.Restore.NoGrow) are not land: nothing grows there and they do not count.
+-- The server paints the terrain and plants the bushes and trees; the grass, flowers, ferns, lavender and sunflowers are
+-- built by each screen near its camera (GroundDecor, from Decor), so no cell's look is ever lost and the server holds
+-- no decoration parts. Remote WaterEvents.Cells, server to screens: ("add", packed cells) as cells are restored;
+-- screen to server: ("sync") once, answered with every restored cell in batches.
+local CollectionService = game:GetService("CollectionService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Config = require(ReplicatedStorage.Shared.Water.Config)
+local AreaMap = require(ReplicatedStorage.Shared.Water.AreaMap)
+local Decor = require(ReplicatedStorage.Shared.Water.Decor)
+local Areas = require(script.Parent.Areas)
+
+local settings = Config.Restore
+local terrain = workspace.Terrain
+local CELL = Decor.CELL -- the terrain's voxel size; zone bounds are multiples of it
+local KEY = Decor.KEY -- a cell's key is column * KEY + row
+local UPRIGHT = CFrame.Angles(0, 0, math.rad(90)) -- a cylinder's axis is X; this stands it up
+local BALL, CYLINDER = Enum.PartType.Ball, Enum.PartType.Cylinder
+local PLASTIC = Enum.Material.SmoothPlastic
+local SYNC_BATCH = 3000 -- cells per sync message (18 KB)
+local SYNC_COOLDOWN = 10
+local REBUILD_BUDGET = 0.004 -- seconds of each frame a saved world may spend rebuilding
+local SINK = 0.35 -- studs a tree's or bush's base goes into the ground
+
+local Restore = {}
+local events
+local zones = {}
+local folders = {}
+local made = { Bush = 0, Tree = 0 }
+local lastMilestone = 0
+local cellHooks = {} -- function(player, zoneIndex, column, row), for every cell a player restores
+local outgoing = {} -- cells restored this frame, sent to every screen at the end of it (they pop up)
+local outgoingQuiet = {} -- cells of saved worlds rebuilt this frame (they just appear)
+local syncedAt = setmetatable({}, { __mode = "k" })
+
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Include
+rayParams.FilterDescendantsInstances = { terrain }
+rayParams.IgnoreWater = false
+
+local function ground(x, z)
+	return workspace:Raycast(Vector3.new(x, settings.TopY, z), Vector3.new(0, -(settings.TopY + 100), 0), rayParams)
+end
+
+local function part(parent, name, size, cframe, color, shape, material)
+	local p = Instance.new("Part")
+	p.Name = name
+	p.Size = size
+	p.CFrame = cframe
+	p.Color = color
+	p.Material = material or Enum.Material.Grass
+	if shape then
+		p.Shape = shape
+	end
+	p.Anchored = true
+	p.CanCollide = false
+	p.CanTouch = false
+	p.CanQuery = false
+	p.CastShadow = false
+	p.Parent = parent
+	return p
+end
+
+-- ---------- bushes and trees: built full-grown, then Growth starts them as dry saplings ----------
+
+local BUILDERS = {}
+
+function BUILDERS.Oak(model, base, rng)
+	local leaf = Color3.fromRGB(64, 124, 52):Lerp(Color3.fromRGB(92, 152, 60), rng:NextNumber())
+	model.PrimaryPart = part(model, "Trunk", Vector3.new(4, 0.9, 0.9), base * CFrame.new(0, 2, 0) * UPRIGHT, Color3.fromRGB(105, 76, 48), CYLINDER, Enum.Material.Wood)
+	part(model, "Leaves", Vector3.new(5, 5, 5), base * CFrame.new(0, 5.6, 0), leaf, BALL)
+	part(model, "Leaves", Vector3.new(3.6, 3.6, 3.6), base * CFrame.new(1.7, 4.6, 0.7), leaf, BALL)
+	part(model, "Leaves", Vector3.new(3.6, 3.6, 3.6), base * CFrame.new(-1.5, 4.9, -0.9), leaf, BALL)
+end
+
+function BUILDERS.Birch(model, base, rng)
+	local leaf = Color3.fromRGB(140, 186, 76):Lerp(Color3.fromRGB(190, 200, 80), rng:NextNumber())
+	model.PrimaryPart = part(model, "Trunk", Vector3.new(6, 0.6, 0.6), base * CFrame.new(0, 3, 0) * UPRIGHT, Color3.fromRGB(235, 232, 220), CYLINDER, Enum.Material.SmoothPlastic)
+	part(model, "Leaves", Vector3.new(3.4, 3.4, 3.4), base * CFrame.new(0, 6.4, 0), leaf, BALL)
+	part(model, "Leaves", Vector3.new(2.6, 2.6, 2.6), base * CFrame.new(1, 5.4, 0.5), leaf, BALL)
+	part(model, "Leaves", Vector3.new(2.4, 2.4, 2.4), base * CFrame.new(-0.9, 5.8, -0.6), leaf, BALL)
+end
+
+function BUILDERS.Pine(model, base, rng)
+	local needle = Color3.fromRGB(38, 96, 60):Lerp(Color3.fromRGB(60, 120, 70), rng:NextNumber())
+	model.PrimaryPart = part(model, "Trunk", Vector3.new(3.2, 0.7, 0.7), base * CFrame.new(0, 1.6, 0) * UPRIGHT, Color3.fromRGB(95, 66, 42), CYLINDER, Enum.Material.Wood)
+	for _, tier in { { 3, 5.2 }, { 4.1, 4 }, { 5.2, 2.8 }, { 6.2, 1.5 } } do
+		part(model, "Needles", Vector3.new(1.1, tier[2], tier[2]), base * CFrame.new(0, tier[1], 0) * UPRIGHT, needle, CYLINDER)
+	end
+end
+
+local function bushBase(model, base, rng)
+	local leaf = Color3.fromRGB(72, 132, 56):Lerp(Color3.fromRGB(100, 160, 64), rng:NextNumber())
+	model.PrimaryPart = part(model, "Leaves", Vector3.new(2.4, 2.4, 2.4), base * CFrame.new(0, 1, 0), leaf, BALL)
+	part(model, "Leaves", Vector3.new(1.8, 1.8, 1.8), base * CFrame.new(1.1, 0.8, 0.3), leaf, BALL)
+	part(model, "Leaves", Vector3.new(1.8, 1.8, 1.8), base * CFrame.new(-1, 0.8, -0.4), leaf, BALL)
+end
+
+function BUILDERS.Bush(model, base, rng)
+	bushBase(model, base, rng)
+end
+
+function BUILDERS.BerryBush(model, base, rng)
+	bushBase(model, base, rng)
+	for _ = 1, 7 do
+		local direction = Vector3.new(rng:NextNumber() - 0.5, rng:NextNumber() * 0.6, rng:NextNumber() - 0.5).Unit
+		part(model, "Berry", Vector3.new(0.3, 0.3, 0.3), base * CFrame.new(0, 1, 0) * CFrame.new(direction * 1.3), Color3.fromRGB(205, 45, 70), BALL, PLASTIC)
+	end
+end
+
+
+local function sprout(group, name, position, rng)
+	if made[group] >= (if group == "Tree" then settings.MaxTrees else settings.MaxBushes) then
+		return false
+	end
+	made[group] += 1
+	local model = Instance.new("Model")
+	model.Name = name
+	BUILDERS[name](model, CFrame.new(position - Vector3.new(0, 0.05, 0)) * CFrame.Angles(0, rng:NextNumber() * math.pi * 2, 0), rng)
+	for _, descendant in model:GetDescendants() do
+		if descendant:IsA("BasePart") then
+			descendant.CanQuery = true
+			descendant.CastShadow = true
+		end
+	end
+	-- Attributes before the tag: Growth reads them the moment the tag is added.
+	model:SetAttribute("GrowthKind", if group == "Tree" then "Tree" else "Plant")
+	model.Parent = folders.Plants
+	CollectionService:AddTag(model, Config.Tags.Waterable)
+	return true
+end
+
+-- ---------- counting ----------
+
+local function publish()
+	local total, done = 0, 0
+	local areaLand, areaDone = {}, {}
+	for _, zone in zones do
+		total += zone.landCount
+		done += zone.restoredCount
+		workspace:SetAttribute("Zone_" .. zone.def.id, if zone.landCount > 0 then zone.restoredCount / zone.landCount * 100 else 0)
+		for id, count in zone.areaLand do
+			areaLand[id] = (areaLand[id] or 0) + count
+		end
+		for id, count in zone.areaRestored do
+			areaDone[id] = (areaDone[id] or 0) + count
+		end
+	end
+	local fraction = if total > 0 then done / total else 0
+	workspace:SetAttribute("DesertGreen", fraction)
+	workspace:SetAttribute("RestorationPercent", fraction * 100)
+	workspace:SetAttribute("RestoredCells", done)
+	workspace:SetAttribute("LandCells", total)
+	for _, milestone in settings.Milestones do
+		if fraction * 100 >= milestone and milestone > lastMilestone then
+			lastMilestone = milestone
+			events.Feedback:FireAllClients("milestone", milestone)
+		end
+	end
+	for _, area in AreaMap.all() do
+		Areas.progress(area, areaDone[area.id] or 0, areaLand[area.id] or 0)
+	end
+end
+
+-- ---------- restoring one cell ----------
+
+-- Cells under the areas' landmarks, cairns and springs (Workspace.Map.Areas) still turn green and count, but grow
+-- nothing, so no grass or sapling grows through a rock or out of a spring's water. Parts held high above the ground
+-- (an arch's lintel) leave the ground under them alone.
+local function bareCells(zone)
+	local bare = {}
+	local map = workspace:FindFirstChild("Map")
+	local holder = map and map:FindFirstChild("Areas")
+	if not holder then
+		return bare
+	end
+	for _, piece in holder:GetDescendants() do
+		if piece:IsA("BasePart") then
+			local cf, half = piece.CFrame, piece.Size / 2
+			local right, up, look = cf.RightVector, cf.UpVector, cf.LookVector
+			local ex = math.abs(right.X) * half.X + math.abs(up.X) * half.Y + math.abs(look.X) * half.Z
+			local ey = math.abs(right.Y) * half.X + math.abs(up.Y) * half.Y + math.abs(look.Y) * half.Z
+			local ez = math.abs(right.Z) * half.X + math.abs(up.Z) * half.Y + math.abs(look.Z) * half.Z
+			local below = ground(cf.X, cf.Z)
+			if not below or cf.Y - ey <= below.Position.Y + 3 then
+				local firstX = math.max(math.floor((cf.X - ex - 0.5 - zone.minX) / CELL), 0)
+				local lastX = math.min(math.floor((cf.X + ex + 0.5 - zone.minX) / CELL), zone.cols - 1)
+				local firstZ = math.max(math.floor((cf.Z - ez - 0.5 - zone.minZ) / CELL), 0)
+				local lastZ = math.min(math.floor((cf.Z + ez + 0.5 - zone.minZ) / CELL), zone.rows - 1)
+				for column = firstX, lastX do
+					for row = firstZ, lastZ do
+						bare[column * KEY + row] = true
+					end
+				end
+			end
+		end
+	end
+	return bare
+end
+
+-- True when terrain water lies within ShoreReach studs of (x, z) (a cell on a shore: green, but no grass parts).
+local function nearWater(x, z)
+	local reach = settings.ShoreReach or 0
+	if reach <= 0 then
+		return false
+	end
+	for _, offset in { Vector3.new(reach, 0, 0), Vector3.new(-reach, 0, 0), Vector3.new(0, 0, reach), Vector3.new(0, 0, -reach) } do
+		local hit = ground(x + offset.X, z + offset.Z)
+		if hit and hit.Material == Enum.Material.Water then
+			return true
+		end
+	end
+	return false
+end
+
+-- Restores one cell in `area`'s style: paints the ground, plants a sapling or bush if the cell has one, and sends the
+-- cell to every screen (which grows its grass and flowers; `quiet`: without popping it up). Returns how many bushes or
+-- trees it started (0 or 1).
+local function restoreCell(zone, key, cx, cz, area, quiet)
+	local style = area.style
+	local hit = ground(cx, cz)
+	if not hit or hit.Material == Enum.Material.Water then
+		return 0
+	end
+	local position = hit.Position
+	local groundMaterial = Enum.Material[style.ground or "Grass"]
+	if hit.Material ~= groundMaterial then
+		local bottom = math.floor(position.Y / 4) * 4 - 4
+		terrain:ReplaceMaterial(Region3.new(Vector3.new(cx - 2, bottom, cz - 2), Vector3.new(cx + 2, bottom + 12, cz + 2)), 4, hit.Material, groundMaterial)
+	end
+	if zone.bare[key] or hit.Normal.Y < settings.MinFlat or nearWater(cx, cz) then
+		return 0
+	end
+	zone.decorY[key] = position.Y
+	table.insert(if quiet then outgoingQuiet else outgoing, { zone.index, key, position.Y })
+	local kind, name, ox, oz = Decor.plan(zone.index, key, style)
+	if kind == "Tree" or kind == "Bush" then
+		local rng = Random.new(key + zone.index * 1000003 + 11)
+		-- planted on the ground right under its own spot (not the cell's centre, which on a slope can be higher), and sunk
+		-- a little so no gap shows under the trunk on uneven ground
+		local spot = ground(cx + ox, cz + oz)
+		local y = (if spot and spot.Material ~= Enum.Material.Water then spot.Position.Y else position.Y) - SINK
+		if sprout(kind, name, Vector3.new(cx + ox, y, cz + oz), rng) then
+			return 1
+		end
+	end
+	return 0
+end
+
+-- Turns the bare ground within `radius` studs of `position` green. Returns how many 4x4 cells were restored.
+-- The cells count (and pay) at once; their look appears in a ripple, RIPPLE seconds per stud from the centre.
+-- `player` (optional) is credited in the statistics and earns coins (Config.Economy).
+-- Gaps fill in: a bare strip left between green ground (green within FILL_REACH cells on both sides of it, along a row,
+-- a column or a diagonal) turns green with the water that closes it in, and counts and pays like the rest, so
+-- restoring never leaves stripes of desert between pours. Green is restored ground or grass the map started with.
+-- Pockets fill in too: a bare patch of at most POCKET_MAX cells that is walled in all round (by green ground, water,
+-- rock or a no-grow spot) turns green when water lands next to it, so no island of desert is ever left inside grass.
+local RIPPLE, RIPPLE_MAX = 0.035, 0.6
+local FILL_REACH = 3
+local POCKET_MAX = 100
+local NEIGHBOURS = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } }
+local FILL_PASSES = 3
+local FILL_DIRECTIONS = { { 1, 0 }, { 0, 1 }, { 1, 1 }, { 1, -1 } }
+
+local function green(zone, column, row)
+	if column < 0 or row < 0 or column >= zone.cols or row >= zone.rows then
+		return false
+	end
+	local key = column * KEY + row
+	return zone.restored[key] == true or zone.grassy[key] == true
+end
+
+local function closedIn(zone, column, row)
+	for _, d in FILL_DIRECTIONS do
+		local before, after = false, false
+		for step = 1, FILL_REACH do
+			before = before or green(zone, column - d[1] * step, row - d[2] * step)
+			after = after or green(zone, column + d[1] * step, row + d[2] * step)
+		end
+		if before and after then
+			return true
+		end
+	end
+	return false
+end
+
+-- Restores one bare cell: counts it, credits the player, and shows it a moment later (the ripple).
+local function restoreOne(zone, column, row, position, player)
+	local key = column * KEY + row
+	zone.restored[key] = true
+	zone.restoredCount += 1
+	local cx = zone.minX + (column + 0.5) * CELL
+	local cz = zone.minZ + (row + 0.5) * CELL
+	local area = AreaMap.at(cx, cz)
+	zone.areaRestored[area.id] = (zone.areaRestored[area.id] or 0) + 1
+	if player then
+		for _, hook in cellHooks do
+			hook(player, zone.index, column, row)
+		end
+	end
+	-- The look of the cell (green ground, grass, plants) follows a moment later, nearer cells first, so the green
+	-- ripples outward from where the water landed.
+	local wait = math.min(math.sqrt((cx - position.X) ^ 2 + (cz - position.Z) ^ 2) * RIPPLE, RIPPLE_MAX)
+	task.delay(wait, function()
+		local started = restoreCell(zone, key, cx, cz, area)
+		if started > 0 then
+			Areas.bump(player, "StatPlants", started)
+		end
+	end)
+end
+
+-- Restores every walled-in bare patch touching the box (x0..x1, z0..z1) of cells. Returns how many cells.
+local function fillPockets(zone, x0, x1, z0, z1, position, player)
+	local seen, filled = {}, 0
+	for column = math.max(x0, 0), math.min(x1, zone.cols - 1) do
+		for row = math.max(z0, 0), math.min(z1, zone.rows - 1) do
+			local start = column * KEY + row
+			if zone.land[start] and not zone.restored[start] and not seen[start] then
+				-- the bare patch this cell belongs to; not a pocket once it grows past POCKET_MAX or reaches the edge
+				local patch, queue, head, open = {}, { start }, 1, false
+				seen[start] = true
+				while head <= #queue and not open do
+					local key = queue[head]
+					head += 1
+					table.insert(patch, key)
+					if #patch > POCKET_MAX then
+						open = true
+						break
+					end
+					local c, r = key // KEY, key % KEY
+					for _, d in NEIGHBOURS do
+						local nc, nr = c + d[1], r + d[2]
+						if nc < 0 or nr < 0 or nc >= zone.cols or nr >= zone.rows then
+							open = true
+							break
+						end
+						local nk = nc * KEY + nr
+						if zone.land[nk] and not zone.restored[nk] and not seen[nk] then
+							seen[nk] = true
+							table.insert(queue, nk)
+						end
+					end
+				end
+				if not open then
+					for _, key in patch do
+						restoreOne(zone, key // KEY, key % KEY, position, player)
+						filled += 1
+					end
+				end
+			end
+		end
+	end
+	return filled
+end
+
+function Restore.water(position, radius, player)
+	local added = 0
+	local radiusSquared = radius * radius
+	for _, zone in zones do
+		if zone.ready then
+			local firstX = math.max(math.floor((position.X - radius - zone.minX) / CELL), 0)
+			local lastX = math.min(math.floor((position.X + radius - zone.minX) / CELL), zone.cols - 1)
+			local firstZ = math.max(math.floor((position.Z - radius - zone.minZ) / CELL), 0)
+			local lastZ = math.min(math.floor((position.Z + radius - zone.minZ) / CELL), zone.rows - 1)
+			local here = 0
+			for column = firstX, lastX do
+				for row = firstZ, lastZ do
+					local key = column * KEY + row
+					if zone.land[key] and not zone.restored[key] then
+						local cx = zone.minX + (column + 0.5) * CELL
+						local cz = zone.minZ + (row + 0.5) * CELL
+						local dx = math.max(math.abs(cx - position.X) - CELL / 2, 0)
+						local dz = math.max(math.abs(cz - position.Z) - CELL / 2, 0)
+						if dx * dx + dz * dz <= radiusSquared then
+							restoreOne(zone, column, row, position, player)
+							here += 1
+						end
+					end
+				end
+			end
+			-- the strips this water closed in (a fill can close in the next one, so a few passes)
+			if here > 0 then
+				local reach = FILL_REACH + 1
+				for _ = 1, FILL_PASSES do
+					local filled = 0
+					for column = math.max(firstX - reach, 0), math.min(lastX + reach, zone.cols - 1) do
+						for row = math.max(firstZ - reach, 0), math.min(lastZ + reach, zone.rows - 1) do
+							local key = column * KEY + row
+							if zone.land[key] and not zone.restored[key] and closedIn(zone, column, row) then
+								restoreOne(zone, column, row, position, player)
+								filled += 1
+							end
+						end
+					end
+					here += filled
+					if filled == 0 then
+						break
+					end
+				end
+				here += fillPockets(zone, firstX - reach - 1, lastX + reach + 1, firstZ - reach - 1, lastZ + reach + 1, position, player)
+			end
+			added += here
+		end
+	end
+	if added > 0 then
+		Areas.bump(player, "StatCells", added)
+		Areas.bump(player, "Coins", added * Config.Economy.CoinsPerCell)
+		publish()
+	end
+	return added
+end
+
+-- Called with (player, zoneIndex, column, row) for every cell a player restores (PlayerData keeps their world).
+function Restore.onRestored(hook)
+	table.insert(cellHooks, hook)
+end
+
+-- Restores the cells of a saved world on this server: every bare cell for which has(zoneIndex, column, row) is true.
+-- No coins and no statistics (they were earned when the cells were first restored). Waits for the zones to be scanned,
+-- starts with the cells nearest centre() (the joining player), and spends at most REBUILD_BUDGET of each frame.
+function Restore.restoreSaved(has, centre)
+	for _, zone in zones do
+		while not zone.ready do
+			task.wait(0.5)
+		end
+		local list, checked = {}, 0
+		for column = 0, zone.cols - 1 do
+			for row = 0, zone.rows - 1 do
+				local key = column * KEY + row
+				if zone.land[key] and not zone.restored[key] and has(zone.index, column, row) then
+					table.insert(list, key)
+				end
+			end
+			checked += zone.rows
+			if checked >= 20000 then
+				checked = 0
+				task.wait()
+			end
+		end
+		if #list > 0 then
+			local here = centre and centre()
+			if here then
+				local hx, hz = (here.X - zone.minX) / CELL, (here.Z - zone.minZ) / CELL
+				local far = {}
+				for _, key in list do
+					local dx, dz = key // KEY - hx, key % KEY - hz
+					far[key] = dx * dx + dz * dz
+				end
+				table.sort(list, function(a, b)
+					return far[a] < far[b]
+				end)
+			end
+			local started, built = os.clock(), 0
+			for _, key in list do
+				if not zone.restored[key] then
+					zone.restored[key] = true
+					zone.restoredCount += 1
+					local cx = zone.minX + (key // KEY + 0.5) * CELL
+					local cz = zone.minZ + (key % KEY + 0.5) * CELL
+					local area = AreaMap.at(cx, cz)
+					zone.areaRestored[area.id] = (zone.areaRestored[area.id] or 0) + 1
+					restoreCell(zone, key, cx, cz, area, true)
+					built += 1
+					if built % 500 == 0 then
+						publish()
+					end
+				end
+				if os.clock() - started > REBUILD_BUDGET then
+					task.wait()
+					started = os.clock()
+				end
+			end
+			publish()
+		end
+	end
+end
+
+-- Sends a screen every restored cell (it asks once, when it starts).
+local function sync(player)
+	local now = os.clock()
+	if now - (syncedAt[player] or -math.huge) < SYNC_COOLDOWN then
+		return
+	end
+	syncedAt[player] = now
+	local batch = {}
+	for _, zone in zones do
+		for key, y in zone.decorY do
+			table.insert(batch, { zone.index, key, y })
+			if #batch >= SYNC_BATCH then
+				if not player.Parent then
+					return
+				end
+				events.Cells:FireClient(player, "sync", Decor.pack(batch))
+				batch = {}
+				task.wait()
+			end
+		end
+	end
+	if #batch > 0 and player.Parent then
+		events.Cells:FireClient(player, "sync", Decor.pack(batch))
+	end
+end
+
+-- The footprints of the no-grow spots (Config.Restore.NoGrow), flat on the map: { centre, hx, hz, reach, ellipse }.
+-- Waits up to 15 s for each spot (the market tent is placed when the server starts).
+local function noGrowShapes()
+	local shapes = {}
+	local function add(object, rule)
+		local cf, size
+		if object:IsA("Model") then
+			cf, size = object:GetBoundingBox()
+		elseif object:IsA("BasePart") then
+			cf, size = object.CFrame, object.Size
+		else
+			return
+		end
+		local pad = rule.pad or 0
+		local yaw, hx, hz = 0, 0, 0
+		if math.abs(cf.UpVector.Y) > 0.9 then
+			-- upright: its own footprint, turned with it
+			local _, turned = cf:ToOrientation()
+			yaw = turned
+			hx, hz = size.X / 2 + pad, size.Z / 2 + pad
+		else
+			-- built lying down (a spring's basin): its reach along the world's X and Z
+			local half = size / 2
+			local right, up, look = cf.RightVector, cf.UpVector, cf.LookVector
+			hx = math.abs(right.X) * half.X + math.abs(up.X) * half.Y + math.abs(look.X) * half.Z + pad
+			hz = math.abs(right.Z) * half.X + math.abs(up.Z) * half.Y + math.abs(look.Z) * half.Z + pad
+		end
+		table.insert(shapes, { centre = CFrame.new(cf.X, 0, cf.Z) * CFrame.Angles(0, yaw, 0), hx = hx, hz = hz, reach = math.max(hx, hz), ellipse = rule.shape == "ellipse" })
+	end
+	for _, rule in settings.NoGrow or {} do
+		local object = workspace
+		for name in string.gmatch(rule.path, "[^%.]+") do
+			object = object and object:WaitForChild(name, 15)
+		end
+		if not object then
+			warn(`Restore: the no-grow spot {rule.path} was not found, so grass can grow there`)
+		elseif rule.named then
+			for _, d in object:GetDescendants() do
+				if d.Name == rule.named then
+					add(d, rule)
+				end
+			end
+		elseif object:IsA("Folder") then
+			for _, child in object:GetChildren() do
+				add(child, rule)
+			end
+		else
+			add(object, rule)
+		end
+	end
+	return shapes
+end
+
+local function noGrow(shapes, x, z)
+	for _, s in shapes do
+		local dx, dz = x - s.centre.X, z - s.centre.Z
+		if dx * dx + dz * dz <= s.reach * s.reach then
+			local p = s.centre:PointToObjectSpace(Vector3.new(x, 0, z))
+			local u, v = p.X / s.hx, p.Z / s.hz
+			local inside = if s.ellipse then u * u + v * v <= 1 else math.abs(u) <= 1 and math.abs(v) <= 1
+			if inside then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+-- Finds the bare ground of a zone: every cell whose ground is not water, not already grass, not bare rock (the
+-- mountains round the map and the ridges) and not a no-grow spot.
+local NOT_LAND = {
+	[Enum.Material.Water] = true, [Enum.Material.Grass] = true, [Enum.Material.LeafyGrass] = true,
+	[Enum.Material.Rock] = true, [Enum.Material.Sandstone] = true, [Enum.Material.Slate] = true, [Enum.Material.Basalt] = true,
+	-- v5: the dried canyon (sediment, mineral staining, pale rock bands) stays dry until its water update; the deep lake bed
+	[Enum.Material.Ground] = true, [Enum.Material.Salt] = true, [Enum.Material.Limestone] = true, [Enum.Material.Mud] = true,
+}
+local function scan(zone)
+	zone.bare = bareCells(zone)
+	local shapes = noGrowShapes()
+	local land, count, areaLand, grassy = {}, 0, {}, {}
+	for row = 0, zone.rows - 1 do
+		local z = zone.minZ + (row + 0.5) * CELL
+		for column = 0, zone.cols - 1 do
+			local x = zone.minX + (column + 0.5) * CELL
+			local hit = ground(x, z)
+			if hit and hit.Material == Enum.Material.Grass then
+				grassy[column * KEY + row] = true
+			end
+			if hit and not NOT_LAND[hit.Material] and not noGrow(shapes, x, z) then
+				land[column * KEY + row] = true
+				count += 1
+				local id = AreaMap.at(x, z).id
+				areaLand[id] = (areaLand[id] or 0) + 1
+			end
+		end
+		if row % 6 == 5 then
+			task.wait()
+		end
+	end
+	zone.land, zone.landCount, zone.areaLand, zone.grassy, zone.ready = land, count, areaLand, grassy, true
+	publish()
+end
+
+function Restore.start(waterEvents)
+	events = waterEvents
+	local root = workspace:FindFirstChild("Restored")
+	if root then
+		root:Destroy()
+	end
+	root = Instance.new("Folder")
+	root.Name = "Restored"
+	root.Parent = workspace
+	folders.Plants = Instance.new("Folder")
+	folders.Plants.Name = "Plants"
+	folders.Plants.Parent = root
+	workspace:SetAttribute("DesertGreen", 0)
+	for index, def in settings.Zones do
+		local zone = {
+			def = def,
+			index = index,
+			minX = def.min.X,
+			minZ = def.min.Y,
+			cols = math.floor((def.max.X - def.min.X) / CELL),
+			rows = math.floor((def.max.Y - def.min.Y) / CELL),
+			land = {},
+			restored = {},
+			decorY = {}, -- [key] = ground height, for every restored cell that grows grass
+			areaLand = {},
+			areaRestored = {},
+			bare = {},
+			grassy = {}, -- [key] = true where the map started as grass (green for the gap fill)
+			landCount = 0,
+			restoredCount = 0,
+			ready = false,
+		}
+		table.insert(zones, zone)
+		task.spawn(scan, zone)
+	end
+	events.Cells.OnServerEvent:Connect(function(player, action)
+		if action == "sync" then
+			sync(player)
+		end
+	end)
+	-- The cells restored this frame go to every screen together.
+	local function send(action, batch)
+		for first = 1, #batch, SYNC_BATCH do
+			events.Cells:FireAllClients(action, Decor.pack(table.move(batch, first, math.min(first + SYNC_BATCH - 1, #batch), 1, {})))
+		end
+	end
+	RunService.Heartbeat:Connect(function()
+		if #outgoing > 0 then
+			local batch = outgoing
+			outgoing = {}
+			send("add", batch)
+		end
+		if #outgoingQuiet > 0 then
+			local batch = outgoingQuiet
+			outgoingQuiet = {}
+			send("sync", batch)
+		end
+	end)
+	Players.PlayerRemoving:Connect(function(player)
+		syncedAt[player] = nil
+	end)
+end
+
+return Restore

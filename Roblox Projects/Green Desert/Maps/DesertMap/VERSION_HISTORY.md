@@ -1,0 +1,6 @@
+# DesertMap — Version History
+
+## DesertMap_V1 — 2026-11-29 (CURRENT)
+- First approved version of the map builders (Terrain, DesertMap, DesertRuins) for the v5 Green Desert: dried waterfall canyon with ruined stairs, arches and a wooden trestle bridge; deeper basin pit; climbable ridges; oasis water with depth; refill from anywhere on the oasis; waterfalls in real cliff slots with spring-fed source ponds; colosseum with walk-in inner arches and no z-fighting; orange-yellow sand.
+- Owner requests: build the Dried Waterfall Canyon brief; fix the boring oasis water; tall climbable ridges; accessible tier with old ruin stairs and a wider ravine; arches and ruined stairs on the left and right slopes with a deeper pit; water with depth and refill from anywhere; a more grand, detailed colosseum, open arches, walk-in inner arches, fix glitching textures; a small pond as the source of each waterfall.
+- Approved: "approved". Verified: walk tests (island, stone bridge, canyon basin, ledge path, wooden bridge, ruin stairs, both gully stairs, south ridge, colosseum gate), refill from the far shore, console free of script errors; the 3 scripts match Studio by length and checksum. Not verified: see SPEC.
