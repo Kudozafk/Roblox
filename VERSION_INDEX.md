@@ -16,5 +16,7 @@
 | Green Desert | WorldAtmosphere | WorldAtmosphere_V1 | 2026-11-27 | Roblox Projects/Green Desert/Scripts/WorldAtmosphere/CURRENT/ |
 | Green Desert | DesertVillager | DesertVillager_V2 | 2026-11-28 | Roblox Projects/Green Desert/NPCs/DesertVillager/CURRENT/ |
 | Green Desert | SecurityFixes | SecurityFixes_V1 (its CamelRide file is superseded by CamelRide_V1) | 2026-11-28 | Roblox Projects/Green Desert/Scripts/SecurityFixes/CURRENT/ |
-| Green Desert | CamelRide | CamelRide_V1 | 2026-11-29 | Roblox Projects/Green Desert/Scripts/CamelRide/CURRENT/ |
+| Green Desert | CamelRide | CamelRide_V2 | 2026-12-03 | Roblox Projects/Green Desert/Scripts/CamelRide/CURRENT/ |
 | Green Desert | DesertMap | DesertMap_V1 | 2026-11-29 | Roblox Projects/Green Desert/Maps/DesertMap/CURRENT/ |
+| Green Desert | Colosseum | Colosseum_V1 | 2026-12-03 | Roblox Projects/Green Desert/Maps/Colosseum/CURRENT/ |
+| Green Desert | RuinTextures | RuinTextures_V1 | 2026-12-03 | Roblox Projects/Green Desert/Maps/RuinTextures/CURRENT/ |

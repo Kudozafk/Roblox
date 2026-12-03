@@ -1,6 +1,14 @@
 # CamelRide — Version History
 
-## CamelRide_V1 — 2026-11-29 (CURRENT)
+## CamelRide_V2 — 2026-12-03 (CURRENT)
+- The camel is now the rigged Blender camel (one hump, textured, fixed eyes) with Blender animations played on its bones: idle, walk, trot, gallop, kneel to sit and stand up (new `Features.CamelAnimator` and `Shared.CamelAnim`; clip data in `Shared.CamelAnim.Data`, kept in the place file).
+- Size 2x the template (`SCALE = 2`), owner: "make the camel bigger than a roblox model" (about 9 studs tall).
+- Rider seat fix: falls back to the Saddle bone when the RiderSeat bone is missing from the imported rig (before this nobody could ride).
+- Also carries the 2026-11-30 work that was in the place but never saved: gaits with easing (trot, Shift / full-stick gallop, slow reverse), lean into turns, kneel on mount / dismount, controls through the PlayerModule (keyboard, gamepad, phone), footsteps / bells / snorts, and the Camel Rider game-pass gate.
+- Owner requests: "fix the camel in blender and follow the project board reference", "add color and texture", "fix the eyes than import it to studio replacing the camel ... and add the scripts", "make the camel bigger". Approved: "approved" (2026-12-03).
+- Previous version archived at `ARCHIVE/CamelRide_V1/`.
+
+## CamelRide_V1 — 2026-11-29
 - First approved version as its own asset: the camel collides with the world (Blockcast sweep with slide, steps up to 3 studs, water blocks it, turn probe), spawns at the stone bridge's landing facing the island, keeps the NaN input fix, and carries the one-line lobby guard. The client script (CamelRider) is saved for the first time.
 - Owner request: "the camel shouldn't be phasing through objects". Approved: "approved". Verified: stops at objects, climbs steps, turn near a post no longer sticks; the 2 scripts match Studio by length and checksum.
 - The earlier CamelRide (NaN fix) stays in SecurityFixes_V1.
