@@ -1,6 +1,6 @@
-# WorldAtmosphere — SPEC (V1, CURRENT)
+# WorldAtmosphere — SPEC (V2, CURRENT)
 
-Roadmap Phase 7 (world atmosphere and polish). Native Luau source of every script in `WorldAtmosphere_V1/`; each file name is its Studio path.
+Roadmap Phase 7 (world atmosphere and polish). Native Luau source of every script in `WorldAtmosphere_V2/`; each file name is its Studio path.
 
 | File | Studio location | Type |
 |---|---|---|
@@ -14,11 +14,13 @@ Roadmap Phase 7 (world atmosphere and polish). Native Luau source of every scrip
 - Setting ClockTime from elsewhere (the admin panel's time command) moves the clock there; it carries on from that hour.
 
 ## Weather (Atmosphere, server)
-- Workspace attribute `Weather`: "Clear" or "Sandstorm". Every 300 to 480 s a sandstorm starts with chance 0.5 and lasts 70 to 110 s. Setting the attribute by hand starts or ends one.
+- Workspace attribute `Weather`: "Clear", "Sandstorm" or "Heatwave" (V2 adds Heatwave). Every 90 to 180 s (random) the server checks: by day (10:00 to 16:30) a heatwave starts with chance 0.45 and lasts 80 to 130 s; otherwise a sandstorm starts with chance 0.5 and lasts 70 to 110 s (any hour). One weather at a time. A heatwave also ends when the clock passes 17:30. Setting the attribute by hand starts or ends one.
+- Roughly one weather every 2 to 5 minutes; V1 checked every 300 to 480 s.
 
 ## On each screen (WorldClient)
 - **Lighting:** keyframes by hour in `WorldConfig.Light` (night, dawn 06:00, morning 07:30, hazy noon 13:00, afternoon 16:00, golden sunset 17:36, dusk 18:18, night from 19:00), smoothly blended: Brightness, Ambient, OutdoorAmbient, ColorShift_Top, ExposureCompensation, the Atmosphere (density, haze, glare, colours) and a colour grade (ColorCorrection "WorldGrade"). The night is a cosy, playable blue under stars and moon.
 - **Sandstorm:** blends in and out over 10 s: dense orange haze, blowing sand streaks and dust clouds streaming downwind past the camera, thicker tan clouds, the storm's howl; the grass wind blows up to 2.8 times harder (WorldClient sets the LocalPlayer attribute `StormStrength`, GrassWind reads it).
+- **Heatwave (V2):** blends in over 14 s: bleached glaring warm haze (Atmosphere density 0.34, haze 3.4, glare 2.2), brighter light, +0.25 exposure, warm tint, more saturation and contrast, a slight blur (BlurEffect "HeatBlur", size 2; none in ReducedEffects), clouds thin out, and a strong shimmer (45 per second) over all dry ground, not over green or water. Numbers in `WorldConfig.Heat`.
 - **Heat haze and clouds:** a faint shimmer rises over sand around midday (clear weather); Terrain clouds drift (cover 0.45).
 - **Particles:** dust motes by day; fireflies over green ground at night (green = Grass, LeafyGrass or Ground under the player, probed twice a second).
 - **Sounds** (SoundGroup "Ambience", volume = Settings' SfxVolume): desert wind over sand, birds over green ground by day, crickets at night (louder where green), the storm's howl; running water at the pond, and at each hidden spring once it is found (3D).
@@ -36,3 +38,7 @@ DesertWind 9114057128, Crickets 9112764040, Birds 9112835068, Stream 9119646409 
 
 ## Not verified
 - The sounds were checked to load, not listened to. Studio caps frame rate at ~15 fps when unfocused, so performance was compared with and without these scripts (no difference), not measured absolutely.
+
+## V2 notes
+- WorldConfig now also holds the Music and extra Sounds entries (grass growth, camel) that were added in Studio after V1; they belong to other features (Features.Music, ToolEffects, CamelRider), saved here only because they live in the same file.
+- Not verified: a weather starting on its own was not seen; heatwave, sandstorm and night were each shown by forcing the Weather attribute / clock and checked on screen. Studio frame rate limits mean performance was not measured.
