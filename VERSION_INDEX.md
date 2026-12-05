@@ -22,3 +22,4 @@
 | Green Desert | RuinTextures | RuinTextures_V1 | 2026-12-03 | Roblox Projects/Green Desert/Maps/RuinTextures/CURRENT/ |
 | Green Desert | TerrainLook | TerrainLook_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/TerrainLook/CURRENT/ |
 | Green Desert | RockFormations | RockFormations_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/RockFormations/CURRENT/ |
+| Green Desert | ThunderCloud | ThunderCloud_V1 | 2026-12-05 | Roblox Projects/Green Desert/Scripts/ThunderCloud/CURRENT/ |
