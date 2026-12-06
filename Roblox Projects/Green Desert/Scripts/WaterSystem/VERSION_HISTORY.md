@@ -1,6 +1,19 @@
 # WaterSystem — Version History
 
-## WaterSystem_V12 — 2026-12-05 (CURRENT)
+## WaterSystem_V13 — 2026-12-06 (CURRENT)
+- Universal water impact (one shared layered splash for every tool, five audio layers, quality levels) and growth only
+  after the water lands (new `Impact` remote, WaterGrowthBridge); the Blender wildflower meadow (Vegetation, six
+  presets, five-beat growth, sway, ambience); and the day's earlier fixes (painted cells, edge-only fill, land
+  materials, quiet rebuild on joining, re-measured areas, camel water skin, hidden-spring refill).
+- Changed: Config, Decor, Refill, ToolStats, Areas, Restore, Run, ToolModels, Use, GroundDecor, GrowthJuice, ToolEffects,
+  WaterClient. New: Vegetation, WaterGrowthBridge, WaterVFX.Modules.WaterEmitterConfig, WaterImpactController,
+  WaterAudioController. Unchanged: the other 17 scripts.
+- Approved: "approver and work on this" (2026-12-06). Playtests: every tool's Impact arrived after its flight time, one
+  per impact id, green-ground updates only after it; pieces alive at peak 32-57 per burst, back to 0 within 6 s; console
+  clean. All 35 files match Studio by length and checksum. Not verified: phones, two players at once.
+- Previous version preserved in `ARCHIVE/WaterSystem_V12/`.
+
+## WaterSystem_V12 — 2026-12-05 (archived)
 - All unsaved water work since V11: Terraformer replaces the Sprinkler (Blender model, blast mode, save migration); balance
   retuned (capacities, costs, prices Blaster 5,000 and Terraformer 12,000, 2 coins per cell); upgrades capped at 3 per
   stat; capacity is always a whole number of shots so the last shot empties the tool (heatwave included); aim footprint

@@ -1,9 +1,54 @@
-# WaterSystem — SPEC (V12, CURRENT)
+# WaterSystem — SPEC (V13, CURRENT)
 
-Native Luau source of every water-system script in `WaterSystem_V12/` (30 files); each file name is its Studio path.
-Every file matches Studio by git blob SHA-1 at save time (2026-12-05).
+Native Luau source of every water-system script in `WaterSystem_V13/` (35 files: the 30 of V12 plus 5 new); each file
+name is its Studio path. Every file matches Studio at save time (2026-12-06; length and checksum of each script,
+re-read from Studio after it was reopened).
 
-## Changes from V11 (new in V12)
+## Changes from V12 (new in V13)
+Saved on the owner's "approved" (2026-12-06), after the meadow and water-impact report. Like V12 it brings in all the
+water work done in Studio since the last save, which includes the day's earlier water fixes.
+
+**Water impact system (new: WaterEmitterConfig, WaterImpactController, WaterAudioController, WaterGrowthBridge;
+changed: Use, Run, ToolEffects, WaterClient)** (owner brief "Universal Water VFX & SFX System")
+- One shared ground impact for every tool, in five time-based layers: a clear Glass splash crown (Blender mesh) with
+  tendrils and droplets, an outward ring and skim spray, mixed droplets, a damp patch that lingers and dries (nearby
+  hits refresh it instead of stacking), ripples, settling drops and glints.
+- Tool to profile: Bottle -> Bottle, Bucket and CamelWater (x1.35) -> Bucket, Sprayer -> Sprayer, WateringCan -> Jug,
+  WaterBlaster -> WaterGun, WaterTank -> Sprinkler, Terraformer -> Blast. All numbers live in `WaterEmitterConfig`.
+- **Growth only after contact:** `Use` works out each landing spot and flight time (`WaterEmitterConfig.flightTime`) and
+  sends `Effect` at once (with the flight time and an impact id); `WaterGrowthBridge` waters the ground once when the
+  flight time is up and then fires the new remote `WaterEvents.Impact` (spot, cells, UserId, tool id, impact id).
+  Coins (WaterClient), the green ring and the growth sound (ToolEffects) follow `Impact`. `Use.handle` no longer returns
+  the restored count.
+- Five audio layers (emission, travel, impact light/medium/heavy, settle, growth), spatial, no back-to-back repeats,
+  pitch jitter, cooldowns and ducking while a tool is held. All 25 sound ids were loaded in Studio.
+- Quality LOW / MEDIUM / HIGH (ReducedEffects, device, graphics level; player attribute `WaterQuality` overrides);
+  splash meshes are pooled and capped (maxImpacts 4/8/14, maxParts 24/45/70); side splashes are light.
+- Assets (outside this folder): `ReplicatedStorage.WaterVFX` holds SplashAssets (Splash_Small/Medium/Large/Wide/Narrow,
+  Tendril_A/B), DropletAssets, RippleAssets from model asset 110236161695482; textures WetPatch (image 71090478860094)
+  and RippleRing (image 122404973703891). Source: `Roblox Projects/WaterImpactProject/WaterImpact.blend` on the owner's PC.
+
+**Wildflower meadow (new: Vegetation; changed: Decor, GroundDecor, GrowthJuice)** (owner brief "Advanced grass &
+wildflower growth")
+- Six presets of Blender grass, flowers and leaves (8 grass, 8 flowers, 4 leaves, 12 baked patches) chosen per cell by
+  smooth noise and the area's style; growth in five beats with shared bursts, particles, sounds, a breeze sway and an
+  ambient loop. Decor builds the old part grass until `ReplicatedStorage.VegetationLibrary` (model asset
+  100456013020054) is present. Phones and tablets use the reduced decor radius.
+- Source: `Roblox Projects/GrassGrowthProject/GrassGrowthProject.blend` on the owner's PC.
+
+**Earlier fixes from the same day (Restore, Areas, Config, ToolStats, ToolModels, Refill, WaterClient)**
+- Restore: every desert material in a cell's top voxels is painted (no sand strips left in watered ground); the
+  fill only closes thin gaps and small pockets right at the water's edge (FILL_REACH 2, FILL_EDGE 1, POCKET_MAX 20,
+  CROWD_MIN 6); sandstone, canyon ground and mud are land where flat; the ruins' Slate is land with no grass under
+  their walls; rebuilding a saved world on joining is quiet (no milestone notices).
+- Areas: quiet stage completion on joining (no repeated accomplishments, no extra StatAreas).
+- Config: area borders re-measured (Kingdom 55.3%, Basin 25.0%, Ruins 19.8%); bottle restore 1.2; can spacing 6.5;
+  Camel Water Skin (Robux pass, ride only). ToolStats: can circles side by side; pass items never upgraded or sold.
+  ToolModels: Camel Water Skin model. Refill: found hidden springs refill. WaterClient: aim through see-through parts.
+
+Not part of this version: the GameUI join-notice fix (its own asset, still unsaved).
+
+## Earlier: changes from V11 (V12)
 Saved on the owner's "approved" / "save everything where it belongs" (2026-12-05). It brings in all the water work done
 in Studio since V11 (2026-11-30 and 2026-12-05), which had not been saved before.
 

@@ -1,0 +1,61 @@
+-- Sources: where a player can refill their water tools.
+-- (2026-11-30, owner: "fix water refill, including the top of the waterfalls") Refilling no longer depends on prompts
+-- placed by hand. Any terrain water (the oasis, the spring ponds above the falls, the plunge pools, streams) and any
+-- part tagged WaterSource (unless it is a hidden spring not found yet) is a place to refill. The client shows one
+-- "Refill" prompt while the player stands at such water and a tool needs it (Features.RefillPrompt); holding it asks
+-- the server (WaterEvents.Refill), which checks the player really is at water (Sources.near) before filling.
+local CollectionService = game:GetService("CollectionService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local Config = require(ReplicatedStorage.Shared.Water.Config)
+local Tools = require(script.Parent.Tools)
+
+local Sources = {}
+local events
+local last = setmetatable({}, { __mode = "k" })
+
+local Refill = require(ReplicatedStorage.Shared.Water.Refill)
+
+function Sources.init(waterEvents)
+	events = waterEvents
+end
+
+function Sources.refill(player)
+	events.Feedback:FireClient(player, Tools.refill(player))
+end
+
+Sources.near = Refill.near
+
+local function onRequest(player)
+	local now = os.clock()
+	if now - (last[player] or 0) < 0.4 then
+		return
+	end
+	last[player] = now
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if not root or not humanoid or humanoid.Health <= 0 then
+		return
+	end
+	local feet = root.Position - Vector3.new(0, humanoid.HipHeight + root.Size.Y / 2, 0)
+	if Sources.near(feet, 4, { character }) then
+		Sources.refill(player)
+	else
+		events.Feedback:FireClient(player, "farWater")
+	end
+end
+
+function Sources.start(refillRemote)
+	-- old hand-placed prompts are no longer used: the one client prompt replaces them
+	for _, source in CollectionService:GetTagged(Config.Tags.Source) do
+		for _, prompt in source:GetDescendants() do
+			if prompt:IsA("ProximityPrompt") and prompt.Name == "RefillPrompt" then
+				prompt:Destroy()
+			end
+		end
+	end
+	refillRemote.OnServerEvent:Connect(onRequest)
+end
+
+return Sources
