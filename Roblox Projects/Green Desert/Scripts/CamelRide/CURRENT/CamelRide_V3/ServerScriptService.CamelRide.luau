@@ -123,7 +123,7 @@ end
 local function seatPlayer(player)
 	local h = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
-	if h and root and not seat.Occupant and h.Health > 0 and (root.Position - seat.Position).Magnitude < 20 then
+	if h and root and not seat.Occupant and h.Health > 0 and (root.Position - seat.Position).Magnitude < 10 * SCALE then
 		startKneel()
 		seat:Sit(h)
 	end
