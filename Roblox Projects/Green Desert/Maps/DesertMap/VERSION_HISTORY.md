@@ -1,6 +1,13 @@
 # DesertMap — Version History
 
-## DesertMap_V2 — 2026-12-05 (CURRENT)
+## DesertMap_V3 — 2026-12-06 (CURRENT)
+- The pond source gets refill points round its rim (leading the refill marker), tagged `WaterSource`.
+- Streaming: the builder finds `PondWaterSource` and creates `OasisWater` inside the persistent `Gameplay.WaterSources` model.
+- Only `DesertMap` changed; `DesertRuins` and `Terrain` are unchanged from V2. The place's streaming settings and persistent models are documented in MapStreaming_V1.
+- Approved: "approved" (2026-12-06), scope chosen as "Everything in Studio" (streaming plus all other unsaved work). Each file matches Studio by byte length and checksum. Not verified: a real phone, two players at once.
+- Previous version preserved in `ARCHIVE/DesertMap_V2/`.
+
+## DesertMap_V2 — 2026-12-05 (archived)
 - Fix: the five area hidden springs (PondBasin, LavenderDunes, BirchHollow, PineRidge, SunflowerMeadow) were parked at (0, -1000000, 0), so nobody could find them. `bottomOf` returned -inf for invisible parts, and the springs were never placed. Now it measures hidden parts too and falls back to ground height.
 - Tested in Studio play: all 5 springs found and shown.
 - Not in this file: the Studio-only pool and rim-stone re-seat (stone heights and the pool's ground level). Those live in the place file and still need saving as a rebuild step.

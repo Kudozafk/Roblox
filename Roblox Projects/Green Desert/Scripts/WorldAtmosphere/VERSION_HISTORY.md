@@ -1,6 +1,12 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V3 — 2026-12-05 (CURRENT)
+## WorldAtmosphere_V4 — 2026-12-06 (CURRENT)
+- Day 7 minutes, night 5 minutes (12 in all); storms are random every 15-23 minutes after a 10-minute calm buffer; walking players are slowed in a sandstorm.
+- Streaming: the market tent's night light is re-added whenever the tent streams in; the pond light finds `PondWaterSource` inside the persistent `WaterSources` model.
+- Approved: "approved" (2026-12-06), scope chosen as "Everything in Studio" (streaming plus all other unsaved work). Each file matches Studio by byte length and checksum. Not verified: a real phone, two players at once.
+- Previous version preserved in `ARCHIVE/WorldAtmosphere_V3/`.
+
+## WorldAtmosphere_V3 — 2026-12-05 (archived)
 - Adds Revival (server and client) and Music, which belong to the world's atmosphere and were never saved. V2's four
   scripts unchanged.
 - Approved: "approved", then "save everything where it belongs" (2026-12-05). All 7 files match Studio by git blob SHA-1.

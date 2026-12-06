@@ -1,6 +1,11 @@
-# PreLobby — SPEC (V1, CURRENT)
+# PreLobby — SPEC (V2, CURRENT)
 
-**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V1/`.
+## What changed in V2 (2026-12-06)
+Changed from V1: `LobbyUI` refills the leaderboard YOU row when a board streams in.
+Folder `PreLobby_V2/` holds the exact Studio source (file names are Studio paths).
+
+
+**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V2/`.
 
 | File | Studio location | Bytes |
 |---|---|---|

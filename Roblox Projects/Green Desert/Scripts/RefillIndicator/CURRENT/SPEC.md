@@ -1,4 +1,9 @@
-# RefillIndicator — SPEC (V2, CURRENT)
+# RefillIndicator — SPEC (V3, CURRENT)
+
+## What changed in V3 (2026-12-06)
+Changed from V2: smaller indicator; hidden while the title screen shows.
+`RefillIndicator_V3.luau` is the exact Studio source of `StarterPlayer.StarterPlayerScripts.Features.RefillIndicator`.
+
 
 **What it is:** the LocalScript `StarterPlayer.StarterPlayerScripts.Features.RefillIndicator`. File: `RefillIndicator_V2.luau` (exact Studio source, 4758 bytes). Roadmap Phase 6, "Water refill indicator".
 

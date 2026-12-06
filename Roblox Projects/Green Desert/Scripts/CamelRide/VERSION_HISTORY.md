@@ -1,6 +1,14 @@
 # CamelRide — Version History
 
-## CamelRide_V3 — 2026-12-05 (CURRENT)
+## CamelRide_V4 — 2026-12-06 (CURRENT)
+- Camel now spawns beside the market tent's south side; a wooden Robux sign stands by it with a Buy prompt (hidden once the player owns the pass; a pass with id 0 shows the sign but opens no purchase).
+- Riders who own the pass get the camel's water skin (150 water, 15 stud soak) while riding; it refills when the camel stands at water.
+- Soft footfalls in time with the stride, jingle removed.
+- Streaming: the camel model is `Persistent`, so its prompt and animator find it at the start.
+- Approved: "approved" (2026-12-06), scope chosen as "Everything in Studio" (streaming plus all other unsaved work). Each file matches Studio by byte length and checksum. Not verified: a real phone, two players at once.
+- Previous version preserved in `ARCHIVE/CamelRide_V3/`.
+
+## CamelRide_V3 — 2026-12-05 (archived)
 - Camel size 4.5x the template (`SCALE = 4.5`), owner: "increase camel size", then "make him 1.5 times bigger" (was 2x).
 - Spawn moved onto the stone bridge's centre line at (308, 0, 227). Before, riding straight ahead ended in the lake 75 studs on.
 - Ride prompt reach is `6 * SCALE` (was 12 studs), so it scales with the camel.

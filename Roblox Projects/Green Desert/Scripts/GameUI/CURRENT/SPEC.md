@@ -1,4 +1,9 @@
-# GameUI — SPEC (V6, CURRENT)
+# GameUI — SPEC (V7, CURRENT)
+
+## What changed in V7 (2026-12-06)
+Changed from V6: shop/coin animation and sound, 5% volume steps, Here/Journal tabs, HD world map using `MapGround`, title-screen `OnTitle`. **Dependency:** `ServerScriptService.World.MapGround` (MapStreaming_V1), optional (falls back).
+`GameUI_V7.luau` is the exact Studio source of `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
+
 
 **What it is:** the main HUD LocalScript `StarterPlayer.StarterPlayerScripts.UI.GameUI`. File: `GameUI_V6.luau` (exact Studio
 source, 171,661 bytes). Also in this folder: `StarterPlayer.StarterPlayerScripts.Features.FirstSteps.luau`

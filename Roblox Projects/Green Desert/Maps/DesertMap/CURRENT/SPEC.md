@@ -1,6 +1,11 @@
-# DesertMap — SPEC (V2, CURRENT)
+# DesertMap — SPEC (V3, CURRENT)
 
-**What it is:** the three builder scripts that make the v5 Green Desert map: the terrain, the world parts on it and the ruins. Exact Studio source in `DesertMap_V2/`; each file name is its Studio path. The full measured design (coordinates, sizes, what was tested) is in `MAP_DESIGN.md` next to this file.
+## What changed in V3 (2026-12-06)
+Changed from V2: pond refill points; `OasisWater` and `PondWaterSource` live in `Gameplay.WaterSources` (Persistent).
+Folder `DesertMap_V3/` holds the exact Studio source (file names are Studio paths).
+
+
+**What it is:** the three builder scripts that make the v5 Green Desert map: the terrain, the world parts on it and the ruins. Exact Studio source in `DesertMap_V3/`; each file name is its Studio path. The full measured design (coordinates, sizes, what was tested) is in `MAP_DESIGN.md` next to this file.
 
 | File | Studio location | What it builds |
 |---|---|---|

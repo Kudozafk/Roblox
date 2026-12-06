@@ -1,6 +1,11 @@
-# ItemsKit — SPEC (V1, CURRENT)
+# ItemsKit — SPEC (V2, CURRENT)
 
-**What it is:** the Items kit (hotbar, bag, items in hand, pickups, loot, crafting, selling, wearables) that gives players the half water bottle and other items. Native Luau source in `ItemsKit_V1/`.
+## What changed in V2 (2026-12-06)
+Changed from V1: `BagPanel` (wider, lists tools, move in/out) and `Hotbar` (selected-size fix, gamepad L1/R1, touch sizing).
+Folder `ItemsKit_V2/` holds the exact Studio source (file names are Studio paths).
+
+
+**What it is:** the Items kit (hotbar, bag, items in hand, pickups, loot, crafting, selling, wearables) that gives players the half water bottle and other items. Native Luau source in `ItemsKit_V2/`.
 
 | File | Studio location | Bytes |
 |---|---|---|

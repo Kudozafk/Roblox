@@ -1,6 +1,11 @@
-# WorldAtmosphere — SPEC (V3, CURRENT)
+# WorldAtmosphere — SPEC (V4, CURRENT)
 
-Native Luau source of every script in `WorldAtmosphere_V3/`; each file name is its Studio path. V3 = V2's four
+## What changed in V4 (2026-12-06)
+Changed from V3: day/night lengths, storm timing with buffer, sandstorm slow, streaming-safe night lights.
+Folder `WorldAtmosphere_V4/` holds the exact Studio source (file names are Studio paths).
+
+
+Native Luau source of every script in `WorldAtmosphere_V4/`; each file name is its Studio path. V3 = V2's four
 scripts (unchanged) plus three that belong with them and had never been saved:
 
 | File | Studio location | Type |

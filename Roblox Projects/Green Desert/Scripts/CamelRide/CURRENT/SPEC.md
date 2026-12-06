@@ -1,6 +1,11 @@
-# CamelRide — SPEC (V3, CURRENT)
+# CamelRide — SPEC (V4, CURRENT)
 
-**What it is:** the rideable camel, now the rigged Blender camel with its own animations. Exact Studio source in `CamelRide_V3/`; each file name is its Studio path.
+## What changed in V4 (2026-12-06)
+Changed from V3: spawn beside the tent, Robux sign and Buy prompt, water skin, footfall sounds, `Persistent` camel model (StreamingEnabled).
+Folder `CamelRide_V4/` holds the exact Studio source (file names are Studio paths).
+
+
+**What it is:** the rideable camel, now the rigged Blender camel with its own animations. Exact Studio source in `CamelRide_V4/`; each file name is its Studio path.
 
 | File | Type | Role |
 |---|---|---|

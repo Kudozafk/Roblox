@@ -1,6 +1,15 @@
 # ThunderCloud — Version History
 
-## ThunderCloud_V1 — 2026-12-05 (CURRENT)
+## ThunderCloud_V2 — 2026-12-06 (CURRENT)
+- New: **Thunder Cloud in a Bottle**, a separate one-use Robux developer product (the pass is unchanged). Up to 3 saved per player; using one removes it. Exactly two looks, Original Storm (dark blue-gray) and Grey Storm (silver), chosen 50/50 by the server when the bottle is given and saved with the bottle (persists across equip, deploy and rejoin). Same gameplay, animation, VFX and SFX for both. Built from the Blender model `ThunderBottleAssets` (asset 99209275089934).
+- Release: the bottle arcs to the ground, rattles, the cork pops, a cloud escapes and grows, and a 60 s storm of rain, wind, fog and seeded lightning runs at that spot. Cooldown 5 s. Server validates the held tool, cooldown and variant.
+- Purchases: `ProcessReceipt` waits for the save to load, de-duplicates receipts and returns granted only if the save succeeds. A 4th bottle is refused at the cap. Product id is 0 (placeholder price 49): free in Studio, "coming soon" live.
+- Pass storm: now also rains on the ground square under the owner; first storm after a buffer on each owner's own clock; the cloud no longer vanishes after 30 s (puff lifetime covers the whole storm); hidden on the main menu. Renderer takes a palette and exposes `PlayStorm` and `Strike` events.
+- Acceptance test (Studio): 400 rolls gave 197 Original / 203 Grey; both looks released and ran a storm; 3 saved bottles restored after stop/start with real DataStores; console clean.
+- Approved: "approved" (2026-12-06), scope chosen as "Everything in Studio" (streaming plus all other unsaved work). Each file matches Studio by byte length and checksum. Not verified: a real phone, two players at once.
+- Previous version preserved in `ARCHIVE/ThunderCloud_V1/`.
+
+## ThunderCloud_V1 — 2026-12-05 (archived)
 - First approved version: the Thunder Cloud game pass (server gate, client effect, settings) and the `ThunderCloud` entry in `Shared.Monetization`.
 - Look from the owner's concept sheet: blue particle cloud, branching white-core bolts with blue halos, crackling arcs, sparks, 0.2 s charge glow, idle float. Timing from the SVFX recipe `thunder-cloud-with-new-sound`.
 - Owner requests: "how can it be scripted that it only works when bought in the robux shop", "make the cloud more like this use svfx". Approved: "approved" (2026-12-05).

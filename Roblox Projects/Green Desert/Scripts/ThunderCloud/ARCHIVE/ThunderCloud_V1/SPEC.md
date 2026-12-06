@@ -1,0 +1,43 @@
+# ThunderCloud — SPEC (V1, CURRENT)
+
+**What it is:** the Thunder Cloud game pass (99 Robux). Owners get a blue electric storm over their head every 45 s, and one
+right after they buy it. Every nearby player sees it. Exact Studio source in `ThunderCloud_V1/`; each file name is its Studio path.
+
+| File | Type | Role |
+|---|---|---|
+| `ServerScriptService.ThunderCloud.luau` | Script | Decides who gets a storm (pass owners only, cooldown), fires `GameEvents.ThunderCloud` server -> all clients; storm 1 s after purchase; timer every `INTERVAL` with 0-4 s spread |
+| `StarterPlayer.StarterPlayerScripts.Features.ThunderCloud.luau` | LocalScript | Draws the storm locally: particle cloud, branching bolts, arcs, sparks, charge glow, ring, sound; follows the owner; removes itself after 8.6 s |
+| `ReplicatedStorage.Shared.ThunderCloud.luau` | ModuleScript | Settings: sound ID, interval, height, distance, flash/bolt/ring times, colours, `PUFF_TEXTURE` |
+| `ReplicatedStorage.Shared.Monetization.luau` | ModuleScript | Shared game-pass list (not its own saved asset). Saved here because this version adds the `ThunderCloud` pass entry |
+
+## Look (approved 2026-12-05)
+From the owner's concept sheet, palette measured with SVFX (knowledge entry `visual-styles/blue-electric-storm-cloud-palette`).
+- Cloud: soft particle puffs (built-in `smoke_main.dds`, LightInfluence 0) in 4 layers: dark-blue underside, blue body,
+  light tops, glowing blue underlayer. Slow bob and turn.
+- Bolts: 3 branching bolts (branches of branches), near-white Neon core in a wider blue Neon halo.
+- Before each bolt the inner glow builds for 0.2 s; 8 small arcs crackle over the cloud; sparks burst on each strike;
+  shockwave ring on the first strike; PointLight flashes with the 13 sound hits.
+- Timing (seconds from sound start) from SVFX recipe `thunder-cloud-with-new-sound`: bolts at 0.30, 2.746, 5.358; ring 0.30.
+
+## Security
+- Ownership is decided only on the server (`Monetization.owns` reads `Pass_ThunderCloud`, set by `ServerScriptService.Monetization`).
+- The remote only goes server -> clients; clients cannot request a storm.
+- `PREVIEW_IN_STUDIO = true` gives every player storms in Studio only (`RunService:IsStudio()` is false on live servers).
+
+## Not finished (place settings, not code)
+- Pass id is 0: the pass is not created yet, so the feature is **locked** for everyone live (not free).
+- `SOUND_ID = ""`: the storm plays silent until `thunder_cloud_sfx.wav` is uploaded.
+- `PUFF_TEXTURE = ""`: a custom round puff texture would give clearer billows between strikes.
+
+## Dependencies
+- `UI.GameUI` (Thunder Cloud card in the shop's Game Passes list, Buy fires `GameEvents.BuyPass`): this edit is in the place
+  but **not saved** here; GameUI CURRENT is still GameUI_V5 (without the card).
+- `ServerScriptService.Monetization` (sets `Pass_<key>`, handles `BuyPass`), `SoundService.Sfx.SfxKit` (optional), `GameEvents` folder.
+- Sources outside this repo: SVFX repo (recipe, reference study, knowledge entry); Blender scene `C:\Users\darkh\SVFX_ThunderCloud\ThunderCloud.blend`; sound `thunder_cloud_sfx.wav`.
+
+## Verified / not verified
+- Verified 2026-12-05 in Studio play tests: the storm spawns over the player, strikes with branching bolts, flash and ring, removes itself; no console errors.
+- Not verified: the real purchase (no pass id), the sound (not uploaded), many owners at once, phones. The look was approved by the owner; it has not been judged on a live server.
+
+## Fidelity
+- Native script source; each file matches Studio by length and a 32-bit FNV-1a hash at save time.

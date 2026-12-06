@@ -1,4 +1,9 @@
-# AreaHud — SPEC (V3, CURRENT)
+# AreaHud — SPEC (V4, CURRENT)
+
+## What changed in V4 (2026-12-06)
+Changed from V3: the bottom-left area card is gone (moved into the GameUI journal's Here tab).
+`AreaHud_V4.luau` is the exact Studio source of `StarterPlayer.StarterPlayerScripts.Features.AreaHud`.
+
 
 File: `AreaHud_V3.luau` (exact Studio source, 7,754 bytes).
 

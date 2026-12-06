@@ -1,6 +1,11 @@
 # AreaHud — Version History
 
-## AreaHud_V3 — 2026-12-05 (CURRENT)
+## AreaHud_V4 — 2026-12-06 (CURRENT)
+- The bottom-left card that showed the area you are in and its completion is removed; that information is now the Here tab of the journal (GameUI_V7).
+- Approved: "approved" (2026-12-06), scope chosen as "Everything in Studio" (streaming plus all other unsaved work). Each file matches Studio by byte length and checksum. Not verified: a real phone, two players at once.
+- Previous version preserved in `ARCHIVE/AreaHud_V3/`.
+
+## AreaHud_V3 — 2026-12-05 (archived)
 - Areas marked `noRestore` show "Always alive"; lobby guard.
 - Approved: "approved", then "save everything where it belongs" (2026-12-05). Matches Studio by git blob SHA-1.
 - Previous version preserved in `ARCHIVE/AreaHud_V2/`.

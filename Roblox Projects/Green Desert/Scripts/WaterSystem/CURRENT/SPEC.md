@@ -1,6 +1,11 @@
-# WaterSystem — SPEC (V13, CURRENT)
+# WaterSystem — SPEC (V14, CURRENT)
 
-Native Luau source of every water-system script in `WaterSystem_V13/` (35 files: the 30 of V12 plus 5 new); each file
+## What changed in V14 (2026-12-06)
+Changed from V13: `Restore` (Atomic + `PlantedAt` on plants), `GrowthJuice` (no pop for streamed-in plants), `PlayerData` (Thunder bottle inventory and receipts saved with the player; `isLoaded`). **Dependency:** `PlayerData` requires `ReplicatedStorage.Shared.ThunderBottle` (ThunderCloud_V2).
+Folder `WaterSystem_V14/` holds the exact Studio source (file names are Studio paths).
+
+
+Native Luau source of every water-system script in `WaterSystem_V14/` (35 files: the 30 of V12 plus 5 new); each file
 name is its Studio path. Every file matches Studio at save time (2026-12-06; length and checksum of each script,
 re-read from Studio after it was reopened).
 

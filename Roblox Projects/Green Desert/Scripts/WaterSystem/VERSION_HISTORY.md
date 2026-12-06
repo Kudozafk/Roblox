@@ -1,6 +1,13 @@
 # WaterSystem — Version History
 
-## WaterSystem_V13 — 2026-12-06 (CURRENT)
+## WaterSystem_V14 — 2026-12-06 (CURRENT)
+- Streaming: `Restore` marks every planted bush/tree `Atomic` and stamps `PlantedAt`; `GrowthJuice` pops only plants younger than 3 s, so plants that stream in as a player walks up do not replay the grow animation.
+- `PlayerData` now saves and loads the Thunder Cloud bottles (`thunderBottles`, `thunderReceipts`), merges them with any bought while the save loaded, and has `PlayerData.isLoaded(player)`. It requires `ReplicatedStorage.Shared.ThunderBottle` (saved in ThunderCloud_V2).
+- Changed 3 scripts; the other 32 are unchanged from V13.
+- Approved: "approved" (2026-12-06), scope chosen as "Everything in Studio" (streaming plus all other unsaved work). Each file matches Studio by byte length and checksum. Not verified: a real phone, two players at once.
+- Previous version preserved in `ARCHIVE/WaterSystem_V13/`.
+
+## WaterSystem_V13 — 2026-12-06 (archived)
 - Universal water impact (one shared layered splash for every tool, five audio layers, quality levels) and growth only
   after the water lands (new `Impact` remote, WaterGrowthBridge); the Blender wildflower meadow (Vegetation, six
   presets, five-beat growth, sway, ambience); and the day's earlier fixes (painted cells, edge-only fill, land

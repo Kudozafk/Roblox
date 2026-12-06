@@ -1,6 +1,16 @@
 # GameUI — Version History
 
-## GameUI_V6 — 2026-12-05 (CURRENT)
+## GameUI_V7 — 2026-12-06 (CURRENT)
+- Shop: gold shine sweep, card punch, rim pulse, star bursts and a three-note coin chime on purchase.
+- Coins roll up over 0.5-1.4 s with ticking sounds; music/volume buttons step by 5%.
+- Journal has two tabs, Here (the area you stand in and its progress, the card removed from the HUD) and Journal; rewards loaded from the save on joining only light the badge.
+- World map drawn at 120 x 120 (was 64 x 64) and, with streaming, read from the server's ground (`World.MapGround`), falling back to its own reading.
+- Title screen: sets `OnTitle`, turns proximity prompts off while it shows.
+- `FirstSteps` (kept in this folder) is unchanged.
+- Approved: "approved" (2026-12-06), scope chosen as "Everything in Studio" (streaming plus all other unsaved work). Each file matches Studio by byte length and checksum. Not verified: a real phone, two players at once.
+- Previous version preserved in `ARCHIVE/GameUI_V6/`.
+
+## GameUI_V6 — 2026-12-05 (archived)
 - World map from the terrain, area stages and rewards, weather notices, Music volume, Terraformer and 3-level cap in the
   Shop, LoadingScreen, lobby guard; new FirstSteps card (first goal, arrow to the Villager).
 - Approved: "approved", then "save everything where it belongs" (2026-12-05). Both files match Studio by git blob SHA-1. Not verified this save: phones; FirstSteps on a fresh save.
