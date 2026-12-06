@@ -1,4 +1,16 @@
-# DesertVillager — SPEC (V2, CURRENT)
+# DesertVillager — SPEC (V3, CURRENT)
+
+Files in `DesertVillager_V3/`: VillagerLife (LocalScript, changed), `ReplicatedStorage.Shared.VillagerVoice.luau`
+(ModuleScript, new) and the model's property list (carried over unchanged from V2; the model was not re-exported).
+
+## Changes from V2 (new in V3)
+- **He speaks:** every line is said aloud with Roblox text-to-speech (`Shared.VillagerVoice`, AudioTextToSpeech): an
+  older British man's voice, a little lower and slower; a greeting when the player walks up. Owner: "implement voice
+  lines for shopkeeper".
+- One-line lobby guard in VillagerLife.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 **What it is:** the Desert Villager merchant NPC in the market, `Workspace.Map.Market.DesertVillager`, and the screen script that brings him to life, `StarterPlayer.StarterPlayerScripts.Features.VillagerLife`.
 

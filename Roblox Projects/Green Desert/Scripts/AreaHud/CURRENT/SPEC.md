@@ -1,4 +1,13 @@
-# AreaHud — SPEC (V2, CURRENT)
+# AreaHud — SPEC (V3, CURRENT)
+
+File: `AreaHud_V3.luau` (exact Studio source, 7,754 bytes).
+
+## Changes from V2 (new in V3)
+- An area with `noRestore` (the living heart of the desert) shows a full bar and "Always alive" instead of a goal.
+- One-line lobby guard at the top (lobby servers run none of it).
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 **What it is:** the LocalScript `StarterPlayer.StarterPlayerScripts.Features.AreaHud`. File: `AreaHud_V2.luau` (exact Studio source, 7392 bytes).
 

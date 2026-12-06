@@ -1,4 +1,68 @@
-# WaterSystem — SPEC (V11, CURRENT)
+# WaterSystem — SPEC (V12, CURRENT)
+
+Native Luau source of every water-system script in `WaterSystem_V12/` (30 files); each file name is its Studio path.
+Every file matches Studio by git blob SHA-1 at save time (2026-12-05).
+
+## Changes from V11 (new in V12)
+Saved on the owner's "approved" / "save everything where it belongs" (2026-12-05). It brings in all the water work done
+in Studio since V11 (2026-11-30 and 2026-12-05), which had not been saved before.
+
+**Tools and balance (Config, ToolStats, Use, ToolModels, ToolEffects, PlayerData)**
+| Tool | Capacity | Water per shot | Price |
+|---|---|---|---|
+| Water Bottle | 6 | 1 | start tool |
+| Watering Can | 15 (14 usable, see below) | 2 | 60 |
+| Water Bucket | 15 | 3 | 180 |
+| Water Sprayer | 20 | 1 | 450 |
+| Large Water Tank | 48 | 2 | 1,100 |
+| High-Pressure Blaster | 30 (28 usable) | 4 | 5,000 |
+| Terraformer | 30 | 5 | 12,000 |
+- **Terraformer replaces the Wide-Area Sprinkler** (same Shop slot, order 7). Mode `blast`: a glowing water orb flies to
+  the aimed spot and turns a wide patch green. Model: `ReplicatedStorage.Assets.Models.Terraformer` (Blender mesh,
+  see `Models/Terraformer`); stand-in parts if the model is missing. Old saves: `Owns_Sprinkler`, `Up_Sprinkler_*`,
+  its water and "Sprinkler" in hand all move to Terraformer (`PlayerData.migrate`). The sprinkler code is gone.
+- **Whole shots only:** `ToolStats.capacity` (and `valueAt`) round the capacity down to a multiple of the tool's water
+  cost (at least one shot), after area bonus, upgrades and the 2x Water pass. A shot never costs more than the water
+  left (`Use`), so during a heatwave the last shot also empties the tool to 0.
+- **Upgrades capped at 3 levels** per stat (`Config.Upgrades.MaxLevel = 3`; owner: "all tools will be capped at 3
+  upgrades per section"). Capacity +25%, Power +15%, Speed -8% per level.
+- **Coins:** 2 per restored cell (`Economy.CoinsPerCell`); Sandstorm pays x2; Heatwave makes each shot cost 1.5x
+  (rounded up, never more than the tool holds).
+- **Aim footprint = what turns green:** `ToolStats.patches` gives the fixed patch layout of each mode (no random scatter);
+  the server waters exactly those and WaterClient draws them. `ToolStats.cells` counts the 4x4 cells they cover.
+- **2x Water Capacity game pass** doubles capacity (`Shared.Monetization`, see the Monetization asset).
+- One water tool in hand at a time (`Use`, review fix); the screen sends its own feet position, used when within 4 studs.
+- WaterClient: quick "+cells" popup and a short sound on each pour; ToolEffects: Terraformer blast look, grass growth sounds.
+
+**Areas and rewards (Config, AreaMap, Areas, Springs, Restore)**
+- Areas follow the owner's zone map: The Kingdom of Solara, The Ruins of Solara, The SunScar Basin (goal 1.5%,
+  +1 capacity each), each with two more tiers: 50% (+1 capacity, 2,500 coins) and 100% (+1 capacity, 10,000 coins).
+- Hidden springs are a reward: 150 coins and +1 capacity each (spring bonus capped at 8).
+
+**Refill (new Refill, RefillPrompt; Sources)**
+- Refill only in or near water (any terrain water, the ponds above the falls, plunge pools, or a WaterSource part),
+  not through the ground or walls. One "Refill" prompt follows the player at water while a tool is not full; the
+  server checks the same rule (`Shared.Water.Refill`, remote `WaterEvents.Refill`).
+
+**Also in this save (scripts that existed but were never saved)**
+- `ServerScriptService.DesertGreen` (Script): starts the Workspace attribute DesertGreen at 0.
+- `StarterPlayer.StarterPlayerScripts.Features.HalfBottlePickup` (LocalScript): sound for picking up the half bottle.
+
+**Not in this save:** `ServerScriptService.DevPanel` (test tool, to be deleted before release).
+
+## Dependencies
+- `Shared.Monetization` (Monetization_V1; also in ThunderCloud_V1), `Shared.World.WorldConfig` (WorldAtmosphere_V3;
+  weather), `ReplicatedStorage.Assets.Models.Terraformer` (Terraformer_V1), GameUI_V6 (Shop, Upgrades, journal).
+
+## Verified / not verified (2026-12-05)
+- Verified in Studio: capacity is a whole number of shots for every tool, area bonus 0-12, Capacity level 0-3 (0 failures);
+  Terraformer bought, upgraded and fired (3 shots) earlier the same day; payout and prices measured on bare sand.
+- Not verified: firing a tool all the way to 0 in a live play test, real DataStores, phones.
+
+---
+## Detail carried over from the V11 SPEC
+Still accurate except where the changes above say otherwise (for example the Sprinkler and the area list).
+
 
 Roadmap Phase 1 (water tools and growth), Phase 2 (restoration), Phase 3 (areas, without unlockable regions) and
 Phase 4 (water tools and upgrades) the water side of Phase 6 (aiming, coin pops) and the tool and growth side of Phase 7 (each tool unique, splashes, growth animations) and Phase 8 (saving, leaderboard, all-time total). Native Luau source of every script in `WaterSystem_V11/`; each file name is its Studio path.

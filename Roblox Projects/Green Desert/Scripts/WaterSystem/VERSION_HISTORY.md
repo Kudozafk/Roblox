@@ -1,6 +1,21 @@
 # WaterSystem — Version History
 
-## WaterSystem_V11 — 2026-11-29 (CURRENT)
+## WaterSystem_V12 — 2026-12-05 (CURRENT)
+- All unsaved water work since V11: Terraformer replaces the Sprinkler (Blender model, blast mode, save migration); balance
+  retuned (capacities, costs, prices Blaster 5,000 and Terraformer 12,000, 2 coins per cell); upgrades capped at 3 per
+  stat; capacity is always a whole number of shots so the last shot empties the tool (heatwave included); aim footprint
+  equals what turns green (`ToolStats.patches`); refill only at water (new Refill and RefillPrompt); areas from the
+  zone map with 50% and 100% tiers; hidden springs give coins and capacity; weather changes coins and water cost;
+  2x Water pass; one water tool in hand at a time.
+- Changed: AreaMap, Config, RealWater, ToolStats, Areas, PlayerData, Restore, Run, Sources, Springs, ToolModels, Use,
+  GroundDecor, GrowthJuice, RestorationLook, ToolEffects, WaterClient. New: Refill, RefillPrompt, HalfBottlePickup,
+  DesertGreen. Unchanged: GameMode, Decor, WaterFX, Codes, Growth, Leaderboard, Shop, Tagging, Tools.
+- Approved: "approved", then "save everything where it belongs" (2026-12-05). Verified: whole-shot capacity for every tool
+  at bonus 0-12 and levels 0-3; all 30 files match Studio by git blob SHA-1. Not verified: a tool fired to 0 live,
+  real DataStores, phones.
+- Previous version preserved in `ARCHIVE/WaterSystem_V11/`.
+
+## WaterSystem_V11 — 2026-11-29 (archived)
 - Map v5 support and the day's owner requests: refill from anywhere along the oasis shore (a source with `RefillPoint` attachments gets a prompt at each, the nearest shows); restoration skips the dried canyon, bare rock and the deep lake bed, and walled-in bare patches of up to 100 cells fill in when water lands next to them; the "TOP RESTORERS" board stands at the map's `Map.LeaderboardSpot` with a desert look; every tool's capacity is halved and its restore radius divided by 1.5; tool water looks real (new RealWater module).
 - Changed: Config, Restore, Sources, Leaderboard, ToolEffects. New: RealWater, GameMode. Unchanged: the other 19 scripts (V10 content).
 - Held back on purpose: the live place's Run, PlayerData, GroundDecor, GrowthJuice, RestorationLook and WaterClient carry the pre-lobby work (save slots, party servers, lobby guard), which was not part of this approval; V11 keeps their V10 content. ToolEffects contains the one-line lobby guard, so GameMode is included (on a live public server it reports "Lobby" and guarded scripts return early).

@@ -1,0 +1,290 @@
+-- Water system settings (roadmap Phase 1). The owner has not approved balance numbers yet, so every number
+-- in this file is a TBD placeholder: tune it here and nowhere else.
+--
+-- How the world plugs in (CollectionService tags):
+--   WaterSource  a Part or Model where players refill. It gets a "Refill" prompt, or reuses a ProximityPrompt it already has.
+--                Optional attributes: SourceName (the prompt's label, "Water" by default) and RefillDistance (how close, in studs,
+--                a player must be to its centre, 10 by default; a big source such as the pond needs more).
+--   Waterable    a Part or Model that grows when watered. Needs the attribute GrowthKind = "Grass", "Plant" or "Tree".
+--                Optional attributes: WaterNeeded (water for full growth), StartStage (0 = barren, the default).
+--   A grown Plant or Tree is the model exactly as authored; stage 0 is the same model small and withered.
+--   Optional attribute LushColor (a Color3) on a Plant or Tree: it turns toward that colour as it grows
+--   instead of being tinted dry, for models that are authored dry (the DryShrubs).
+--   A Grass patch is the ground part: it fades to green and grows grass tufts.
+
+local Config = {}
+
+Config.Tags = { Source = "WaterSource", Waterable = "Waterable" }
+
+-- Water tools, by id (roadmap Phase 1 and Phase 4). Every number is a TBD placeholder.
+-- Every tool aims where the cursor points (the screen centre in first person and on touch), at most `range` studs from
+-- the player's feet; a ring on the ground shows the spot. Holding the button keeps watering.
+--   mode (the spray pattern):
+--     "drop"      pours a puddle at the aimed spot.
+--     "spray"     waters a circle at the aimed spot.
+--     "fan"       waters three patches: the aimed spot and one either side, `spread` degrees apart.
+--     "jet"       waters a line from the player to the aimed spot, a patch every `step` studs.
+--     "blast"     fires a water blast that lands at the aimed spot and waters one wide patch (the Terraformer).
+--   capacity: the most water the tool holds.     cost: water one use spends.
+--   amount: water each Waterable inside the circle gets per use.     radius: circle size in studs (growth).
+--   restore: radius in studs of bare ground that turns green for good with each use (per patch).
+--   range: how far away (studs) the tool can aim.     ahead: where it aims when no aim point comes (studs in front).
+--   cooldown: seconds between uses.     startFill: share of capacity a new tool starts with.
+--   item: an Items-kit item that IS this tool. The kit hands it out; this system adds the water to it.
+--   price: coins in the Shop (nil: not sold; the bottle is everyone's from the start).
+--   order: its place in the Shop.     blurb: one line about it for the Shop.
+-- Patterns (mode): drop (one patch), fan (three in a fan, `spread` degrees apart), splash (a big patch and `satellites`
+-- smaller ones of `satelliteRestore` around it), mist (one patch and `extra` smaller ones scattered within `jitter`
+-- studs), wide (`patches` side by side across the aim, `spacing` apart), spray (one patch), jet (a patch every `step`
+-- studs along the line), blast (one wide patch where the blast lands).
+-- anim: how the tool moves in the hand on each use (tilt: pours forward; kick: recoils; plant: sets down).
+-- Balance (TBD; area restored per second rises with price): bottle ~4, can ~12, bucket ~23, sprayer ~35, tank ~49,
+-- blaster up to ~86 at full range.
+-- 2026-11-29 (owner): every capacity halved and every restore radius divided by 1.5 (smaller patches, more grind).
+-- 2026-12-05 (owner: "make the early game fast"): the bottle holds 6 (was 3), so the first tool comes in about half
+-- the refill trips.
+-- (2026-12-05, owner: "make the coin fix on all tools") Water cost is set so a use restores about 2 coins per water
+-- on fresh ground (cells restored per use, from each pattern and its base restore radius), and capacity holds at least
+-- 5 uses. The Robux items (Oasis Staff, Camel) stay above every coin tool in capacity and coverage.
+Config.Tools = {
+	WaterBottle = { display = "Water Bottle", mode = "drop", anim = "tilt", capacity = 6, cost = 1, amount = 2, radius = 3, ahead = 3, range = 8, cooldown = 0.6, restore = 1.07, startFill = 0.5, item = "HalfWaterBottle",
+		order = 1, blurb = "Pours a small puddle where you aim." },
+	WateringCan = { display = "Watering Can", mode = "fan", anim = "tilt", capacity = 15, cost = 2, amount = 1, radius = 3, ahead = 6, range = 10, spread = 24, cooldown = 0.55, restore = 1, startFill = 1,
+		price = 60, order = 2, blurb = "Sprinkles a fan of three patches." },
+	WaterBucket = { display = "Water Bucket", mode = "splash", anim = "tilt", capacity = 15, cost = 3, amount = 4, radius = 6, ahead = 5, range = 9, cooldown = 1.3, restore = 2.8, satellites = 5, satelliteRestore = 1.07, startFill = 1,
+		price = 180, order = 3, blurb = "Dumps a huge splash that sprays around." },
+	WaterSprayer = { display = "Water Sprayer", mode = "mist", anim = "kick", capacity = 20, cost = 1, amount = 1, radius = 3, range = 26, cooldown = 0.22, restore = 1.07, extra = 2, jitter = 2.5, startFill = 1,
+		price = 450, order = 4, blurb = "A fast mist that scatters where you aim." },
+	WaterTank = { display = "Large Water Tank", mode = "wide", anim = "kick", capacity = 48, cost = 2, amount = 2, radius = 5, range = 20, cooldown = 0.35, restore = 1.6, patches = 3, spacing = 4.2, startFill = 1,
+		price = 1100, order = 5, blurb = "A wide spray of three patches, and a huge tank." },
+	WaterBlaster = { display = "High-Pressure Blaster", mode = "jet", anim = "kick", capacity = 30, cost = 4, amount = 2, radius = 2, range = 40, step = 3, cooldown = 0.45, restore = 1.2, startFill = 1,
+		price = 5000, order = 6, blurb = "Blasts a long line of water." },
+	-- (2026-12-05, owner: "replace the sprinkler with this", "change the name ingame and in scripts to Terraformer")
+	-- The Terraformer replaces the Wide-Area Sprinkler in the same Shop slot. Old saves that own the Sprinkler get the
+	-- Terraformer (PlayerData.migrate). It fires a water blast that lands at the aimed spot and turns a wide patch green.
+	-- Max coverage (3 Power upgrades) 5.2 x 1.45 = 7.5 studs, below the Robux items.
+	Terraformer = { display = "Terraformer", mode = "blast", anim = "kick", capacity = 30, cost = 5, amount = 3, radius = 7, ahead = 8, range = 45, cooldown = 1.0, restore = 5.2, startFill = 1,
+		price = 12000, order = 7, blurb = "Fires a water blast that turns the desert green where it lands." },
+}
+
+-- Coins (the gold coins of the HUD): what a player earns for each 4x4 cell of bare ground they restore (TBD).
+-- Weather (2026-12-05, owner: "make weather matter a little"): while the Workspace attribute Weather is one of these,
+-- coins: restored ground pays this many times the coins; water: each use spends this many times the water (rounded up).
+-- text: the notice everyone gets when it starts.
+Config.Economy = {
+	CoinsPerCell = 2,
+	Weather = {
+		Sandstorm = { coins = 2, text = "Sandstorm! Coins x2 for every patch you restore while it lasts." },
+		Heatwave = { water = 1.5, text = "Heatwave! Your water runs out faster until it cools down." },
+	},
+}
+-- the current weather's effects ({} in clear weather)
+function Config.Economy.weather()
+	return Config.Economy.Weather[workspace:GetAttribute("Weather")] or {}
+end
+
+-- Tool upgrades (Upgrades panel). Each owned tool has its own levels, 0 to MaxLevel, kept as player attributes
+-- Up_<toolId>_<stat>. Each level adds `per` of the tool's base value: Capacity (water held), Power (the radius of
+-- ground restored and of growth), Speed (shorter cooldown: per is taken off, at most down to MinCooldown of it).
+-- Cost of the next level: price (or BasePrice for a tool that is not sold) x CostShare x CostGrowth ^ level, at least MinCost.
+Config.Upgrades = {
+	MaxLevel = 3, -- (2026-12-05, owner: "all tools will be capped at 3 upgrades per section")
+	Order = { "Capacity", "Power", "Speed" },
+	Stats = {
+		Capacity = { label = "Capacity", per = 0.25, about = "Holds more water" },
+		Power = { label = "Power", per = 0.15, about = "Restores a wider patch" },
+		Speed = { label = "Speed", per = 0.08, about = "Waters faster" },
+	},
+	MinCooldown = 0.5,
+	BasePrice = 40,
+	CostShare = 0.4,
+	CostGrowth = 1.6,
+	MinCost = 15,
+}
+
+-- Tools every player gets besides the Items-kit ones (the bottle comes from Items Config Start): kept through death, with the water left in them.
+Config.StartTools = {}
+
+-- Seconds a player holds a refill prompt.
+Config.RefillSeconds = 0.5
+
+-- What the game tags by itself, so nothing is tagged by hand. Each rule: a Model under Workspace.Map whose name
+-- matches `pattern` gets `tag`, and `attributes` where it has none yet (an attribute set by hand wins).
+-- Models that appear later (the palms are placed when the game starts) are tagged as they appear.
+Config.Tagging = {
+	{ pattern = "^DryShrub%d+$", tag = "Waterable", attributes = { GrowthKind = "Plant", LushColor = Color3.fromRGB(88, 140, 62) } },
+	{ pattern = "^Palm%d+$", tag = "Waterable", attributes = { GrowthKind = "Tree" } },
+
+}
+
+-- Restoration. The whole map is one restoration zone: water that lands on bare ground turns it green at once
+-- (grass terrain, full-grown grass, flowers and small plants, with no growth stages). Bushes and trees sprout as
+-- saplings and grow in stages as they are watered (Config.Growth).
+--   Zones: a rectangle of the map each (min/max are X and Z, multiples of 4, the terrain's voxel size).
+--     Terrain water, ground that is already grass and the NoGrow spots are not counted. Add a zone to make another area its own total.
+--   Milestones: percentages of the map that pop a notice for everyone.
+--   Chances are per restored 4x4 stud cell. MaxBushes and MaxTrees keep the number of saplings on a server bounded.
+--   Decor: each screen builds the grass, flowers and small plants of restored cells near its camera (GroundDecor):
+--     chunks of ChunkCells x ChunkCells cells within LoadRadius studs are built (nearest first, at most FrameBudget
+--     seconds a frame) and taken down beyond UnloadRadius; at most MaxCells cells stand at once; ReducedRadius with
+--     the Reduced effects setting. PlanSeconds: how often it checks.
+Config.Restore = {
+	Zones = {
+		-- 2026-11-29: the map is 1.5x bigger (was -720..700 x -780..640, id "GreenDesert"); later the same day the whole
+		-- map was rebuilt from the owner's reference picture (id "GreenDesert2" -> "GreenDesert3"). A new id starts every
+		-- saved world fresh, since the old ground does not line up with the new one.
+		{ id = "GreenDesert3", name = "Green Desert", min = Vector2.new(-1080, -1172), max = Vector2.new(1052, 960) },
+	},
+	TopY = 300, -- height the ground search starts from
+	MinFlat = 0.6, -- ground steeper than this (surface normal Y) turns green but grows no decoration
+	Milestones = { 1, 5, 10, 25, 50, 75, 100 },
+	-- No-grow spots: a cell whose centre lies inside one of these is not land: it never turns green, grows nothing and
+	-- does not count toward the restoration percentage or an area's goal. path: from Workspace to a Model, Part or Folder
+	-- (each Model and Part directly in a Folder counts on its own); named: instead, every instance with this name under
+	-- path. shape: "ellipse" (inside the footprint) or "box"; pad: studs added all round.
+	-- (The main pond needs no entry: its water is terrain water, which never counts; its sandy shore grows and counts.)
+	NoGrow = {
+		{ path = "Map.Areas", named = "HiddenSpring", shape = "ellipse", pad = 1.5 }, -- each area's spring basin
+		{ path = "Map.Placed.MedievalMarketTent", shape = "box", pad = 0 }, -- the market tent and its rug
+		-- The ruins (Workspace.Map.Landmarks) need no entry: the ground under them is Slate, which is not land.
+	},
+	-- Shore cells (water within ShoreReach studs of the cell's centre) turn green and count, but grow no grass parts or
+	-- plants, so nothing stands in the water; the terrain's own grass stops at the waterline.
+	ShoreReach = 2.2,
+	Decor = { ChunkCells = 8, LoadRadius = 130, UnloadRadius = 180, ReducedRadius = 70, MaxCells = 2500, FrameBudget = 0.003, PlanSeconds = 0.3 },
+	MaxBushes = 300,
+	MaxTrees = 150,
+	FlowerChance = 0.14,
+	DecorChance = 0.04, -- ferns and lavender
+	BushChance = 0.025,
+	TreeChance = 0.006,
+	Grass = {
+		{ name = "Meadow", color = Color3.fromRGB(98, 158, 66), height = { 0.7, 1.2 }, width = 0.55, tufts = 2 },
+		{ name = "Tall", color = Color3.fromRGB(72, 134, 52), height = { 1.5, 2.3 }, width = 0.5, tufts = 1 },
+		{ name = "Wild", color = Color3.fromRGB(140, 170, 72), height = { 0.8, 1.5 }, width = 0.7, tufts = 2 },
+	},
+	FlowerColors = {
+		Color3.fromRGB(255, 214, 70), Color3.fromRGB(250, 250, 245), Color3.fromRGB(240, 120, 170),
+		Color3.fromRGB(160, 110, 220), Color3.fromRGB(250, 140, 60), Color3.fromRGB(230, 70, 70),
+		Color3.fromRGB(120, 180, 255), Color3.fromRGB(255, 130, 110),
+	},
+}
+
+-- Areas (roadmap Phase 3). The map has named explorable areas inside the one restoration zone. An area is a circle
+-- (centre X/Z, radius); the first one that contains a spot wins, and everything else is the Fallback ("Open Desert").
+--   goal: share of the area's bare ground (percent) to restore to complete it (TBD). Measured in playtests: a bottle pour
+--     restores 0.7 to 1.3 new cells, depending on how much the pours overlap. The areas were made bigger on 2026-11-28
+--     (Pond Basin 130 -> 185 studs, the others 170 -> 235) and the goals lowered so the first area stays about as quick
+--     (Pond Basin 4% -> 1.5%: about 79 of its ~5,240 bare cells, as before) while the outer ones ask for more ground than
+--     before (2% -> 1.5% of ~10,800: about 162 cells, was about 114). Measured 2026-11-28 by sampling every third cell.
+--   reward.capacity: studs of extra water every water tool holds for good once the area is complete (TBD; nothing is saved between sessions until Phase 8).
+--   style: what grows when ground in the area is restored. Every key is optional and falls back to Config.Restore.
+--     ground (terrain material name), grass (indexes into Restore.Grass), flowers (colours), flowerChance, trees,
+--     treeChance, bushes, bushChance, decor (weights of "fern", "lavender", "sunflower") and decorChance.
+--   Hidden springs are world parts: a Part tagged WaterSource with Hidden = true and AreaId = the area's id.
+-- (2026-11-30, owner's zone map) The map is four zones, drawn by the owner on a picture of the map and turned into
+-- world outlines (polygon: X/Z corners, in order). AreaMap.at finds the zone a spot is in.
+--   Ever Oasis (the lake, its island and shores): already alive. It is not restoration ground: nothing there needs
+--   to be grown, it does not count toward any total (noRestore), and its name just shows when you walk in.
+--   The other three are restoration areas with a goal, a reward, a hidden spring (Map.Secrets) and their own growth.
+-- center and radius are worked out from the outline at the end of this file (the journal's "which way" and the map).
+local function v(x, z)
+	return Vector2.new(x, z)
+end
+Config.Areas = {
+	List = {
+		{ id = "KingdomOfSolara", name = "The Kingdom of Solara", goal = 1.5, color = Color3.fromRGB(214, 92, 60),
+			polygon = { v(-1059, 992), v(-1100, -1150), v(-184, -1133), v(-89, -905), v(-36, -672), v(-70, -395), v(-216, -322), v(-403, -270), v(-493, -232), v(-424, -150), v(-373, 37), v(-289, 174), v(-218, 262), v(-295, 503), v(-361, 744), v(-380, 982) },
+			reward = { capacity = 1, text = "+1 water capacity" },
+			style = { ground = "Grass", grass = { 3, 1 }, flowerChance = 0.2, decorChance = 0.14, decor = { lavender = 1 }, treeChance = 0.003, trees = { "Oak" },
+				flowers = { Color3.fromRGB(160, 110, 220), Color3.fromRGB(200, 160, 245), Color3.fromRGB(250, 250, 245) } } },
+		{ id = "RuinsOfSolara", name = "The Ruins of Solara", goal = 1.5, color = Color3.fromRGB(240, 236, 220),
+			polygon = { v(-493, -232), v(-403, -270), v(-216, -322), v(-70, -395), v(-36, -672), v(-89, -905), v(-184, -1133), v(1067, -1164), v(1075, -122), v(902, -157), v(480, -140), v(378, -102), v(313, -222), v(185, -297), v(9, -339), v(-125, -347) },
+			reward = { capacity = 1, text = "+1 water capacity" },
+			style = { ground = "LeafyGrass", grass = { 2 }, flowerChance = 0.08, decorChance = 0.1, decor = { fern = 1 }, treeChance = 0.014, trees = { "Birch" },
+				bushes = { "BerryBush" }, flowers = { Color3.fromRGB(250, 250, 245), Color3.fromRGB(240, 120, 170) } } },
+		{ id = "SunScarBasin", name = "The SunScar Basin", goal = 1.5, color = Color3.fromRGB(70, 96, 210),
+			polygon = { v(-380, 982), v(-361, 744), v(-295, 503), v(-218, 262), v(-47, 285), v(194, 278), v(320, 223), v(359, 43), v(378, -102), v(480, -140), v(902, -157), v(1075, -122), v(1081, 985) },
+			reward = { capacity = 1, text = "+1 water capacity" },
+			style = { ground = "Grass", grass = { 1 }, flowerChance = 0.28, decorChance = 0.12, decor = { sunflower = 1 }, treeChance = 0.004, trees = { "Oak" },
+				flowers = { Color3.fromRGB(255, 214, 70), Color3.fromRGB(250, 140, 60), Color3.fromRGB(250, 250, 245) } } },
+	},
+	-- checked first, so the lake's shores belong to it rather than to the zones round it
+	Oasis = { id = "EverOasis", name = "The Ever Oasis", noRestore = true, color = Color3.fromRGB(80, 190, 90),
+		polygon = { v(-218, 262), v(-324, 153), v(-399, -56), v(-413, -198), v(-332, -272), v(-125, -347), v(9, -339), v(185, -297), v(313, -222), v(378, -102), v(359, 43), v(320, 223), v(194, 278), v(-47, 285) },
+		style = {} },
+	-- only off the map's edges (nothing inside the map falls outside the four outlines)
+	Fallback = { id = "OpenDesert", name = "Open Desert", style = {} },
+	-- (2026-12-05, owner: "give each area a second goal tier at 50% and 100% with bigger rewards") After its first goal
+	-- (the area's own goal and reward, stage 1) every area has these stages. Each is claimed in the Journal like the
+	-- first; reward.capacity adds to AreaBonus for good, reward.coins is paid when it is claimed.
+	Stages = {
+		{ goal = 50, reward = { capacity = 1, coins = 2500, text = "+1 water capacity, 2,500 coins" } },
+		{ goal = 100, reward = { capacity = 1, coins = 10000, text = "+1 water capacity, 10,000 coins" } },
+	},
+}
+-- An area's stages in order: { id, goal, reward, index, count }. Stage 1 keeps the area's own id (so old saves still
+-- match); later stages are "<areaId>_<n>". The server (Areas) and the Journal both use this list.
+function Config.Areas.stagesOf(area)
+	local list = { { id = area.id, goal = area.goal, reward = area.reward, index = 1 } }
+	if area.goal then
+		for n, stage in Config.Areas.Stages do
+			table.insert(list, { id = `{area.id}_{n + 1}`, goal = stage.goal, reward = stage.reward, index = n + 1 })
+		end
+	end
+	for _, stage in list do
+		stage.count = #list
+	end
+	return list
+end
+-- each outline's centre (the average of its corners' area) and a radius of the same area
+for _, area in { Config.Areas.Oasis, table.unpack(Config.Areas.List) } do
+	local p = area.polygon
+	local a, cx, cz = 0, 0, 0
+	for i = 1, #p do
+		local p1, p2 = p[i], p[i % #p + 1]
+		local cross = p1.X * p2.Y - p2.X * p1.Y
+		a += cross
+		cx += (p1.X + p2.X) * cross
+		cz += (p1.Y + p2.Y) * cross
+	end
+	a /= 2
+	area.center = Vector2.new(cx / (6 * a), cz / (6 * a))
+	area.radius = math.sqrt(math.abs(a) / math.pi)
+end
+
+-- Hidden springs: a player standing within DiscoverDistance studs of one finds it. It then shows and can be used to refill.
+-- (2026-12-05, owner: "turn the hidden springs into a reward") Reward: coins paid to the finder, and capacity: water
+-- every tool holds for good per spring found (from StatSprings, at most MaxBonus springs count).
+Config.Springs = { DiscoverDistance = 14, CheckSeconds = 0.5, Reward = { coins = 150, capacity = 1, MaxBonus = 8 } }
+
+-- The journal's lines (player attributes the server keeps): the player's own restoration statistics.
+Config.Stats = {
+	{ key = "StatCells", label = "Ground restored (cells)" },
+	{ key = "StatPours", label = "Pours and sprays" },
+	{ key = "StatWater", label = "Water used" },
+	{ key = "StatPlants", label = "Bushes and trees started" },
+	{ key = "StatSprings", label = "Hidden springs found" },
+	{ key = "StatAreas", label = "Areas completed while here" },
+}
+
+Config.Growth = {
+	-- stages: growth steps after barren. needed: water for full growth.
+	Kinds = {
+		Grass = { stages = 3, needed = 3 },
+		Plant = { stages = 3, needed = 6 },
+		Tree = { stages = 4, needed = 12 },
+	},
+	TreeGrowSeconds = 180, -- a Tree grows from sapling to full size in this many seconds with no water at all (TBD); watering still speeds it up
+	TreeTick = 3, -- seconds between growth ticks
+	MinScale = 0.3, -- a barren Plant or Tree is this share of its full size
+	DryColor = Color3.fromRGB(190, 160, 105), -- a barren Plant or Tree is tinted toward this
+	DryBlend = 0.6, -- how far (0 to 1)
+	LushBlend = 0.85, -- how far a Plant or Tree with a LushColor turns toward it when fully grown (0 to 1)
+	GrassColor = Color3.fromRGB(98, 158, 66), -- a fully grown patch's ground colour, and its tufts
+	GrassDensity = 0.2, -- tufts per square stud at full growth
+	GrassMaxTufts = 150, -- most tufts one patch grows
+	MaxHeightGap = 10, -- studs of slack: water reaches things up to this far above or below an object's height range
+}
+
+return Config

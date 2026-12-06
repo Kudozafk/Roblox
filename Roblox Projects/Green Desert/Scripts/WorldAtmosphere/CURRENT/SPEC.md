@@ -1,4 +1,22 @@
-# WorldAtmosphere — SPEC (V2, CURRENT)
+# WorldAtmosphere — SPEC (V3, CURRENT)
+
+Native Luau source of every script in `WorldAtmosphere_V3/`; each file name is its Studio path. V3 = V2's four
+scripts (unchanged) plus three that belong with them and had never been saved:
+
+| File | Studio location | Type |
+|---|---|---|
+| ServerScriptService.World.Revival.luau | `ServerScriptService.World.Revival` | Script (new to the repo) |
+| StarterPlayer.StarterPlayerScripts.Features.Revival.luau | `StarterPlayer.StarterPlayerScripts.Features.Revival` | LocalScript (new to the repo) |
+| StarterPlayer.StarterPlayerScripts.Features.Music.luau | `StarterPlayer.StarterPlayerScripts.Features.Music` | LocalScript (new to the repo) |
+
+- **Revival** (owner: "create a changing map, from dead to alive"): the world comes back to life as it is restored.
+  Server sets Workspace attributes `Revival` (0..1, whole server) and `AreaLife_<id>`; the client shows tumbleweeds on
+  dead ground and more life as areas recover.
+- **Music:** calm tracks (`WorldConfig.Music.Calm`) shuffled with a quiet gap; a tense track during a sandstorm;
+  volume from the LocalPlayer attribute MusicVolume (GameUI Settings).
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 Roadmap Phase 7 (world atmosphere and polish). Native Luau source of every script in `WorldAtmosphere_V2/`; each file name is its Studio path.
 

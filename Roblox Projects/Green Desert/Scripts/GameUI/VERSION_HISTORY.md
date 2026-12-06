@@ -1,6 +1,12 @@
 # GameUI — Version History
 
-## GameUI_V5 — 2026-11-28 (CURRENT)
+## GameUI_V6 — 2026-12-05 (CURRENT)
+- World map from the terrain, area stages and rewards, weather notices, Music volume, Terraformer and 3-level cap in the
+  Shop, LoadingScreen, lobby guard; new FirstSteps card (first goal, arrow to the Villager).
+- Approved: "approved", then "save everything where it belongs" (2026-12-05). Both files match Studio by git blob SHA-1. Not verified this save: phones; FirstSteps on a fresh save.
+- Previous version preserved in `ARCHIVE/GameUI_V5/`.
+
+## GameUI_V5 — 2026-11-28 (archived)
 - Flashy-but-subtle HUD after the reference recordings: coin pop with flying coins, shine sweeps, hover hop and glow, wiggling icons; Restorer's Journal book with claimable area rewards and a "!" badge; glass water drop for the water card; cracked-sand restoration bar that greens as the desert does; quest card hidden; brighter sound EQ (less bass).
 - Approved: "approved" (with WaterSystem_V10 and DesertVillager_V2). Playtests: journal opens, claim flow end to end, coin pop and flying coins, desert bar, hover glow, water drop seen in play; console clean. Source matches Studio byte for byte (160,698 bytes). Not verified: the full-water drop texture's moderation result, phones.
 - Previous version preserved in `ARCHIVE/GameUI_V4/`.

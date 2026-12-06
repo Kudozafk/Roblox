@@ -1,6 +1,11 @@
 # AreaHud — Version History
 
-## AreaHud_V2 — 2026-11-27 (CURRENT)
+## AreaHud_V3 — 2026-12-05 (CURRENT)
+- Areas marked `noRestore` show "Always alive"; lobby guard.
+- Approved: "approved", then "save everything where it belongs" (2026-12-05). Matches Studio by git blob SHA-1.
+- Previous version preserved in `ARCHIVE/AreaHud_V2/`.
+
+## AreaHud_V2 — 2026-11-27 (archived)
 - Phase 6: the Restoration Journal moved into the main HUD's Statistics panel (GameUI_V1); J and the card now open it through `UIEvents.Open`; entry banners respect the Settings switch Area names.
 - Approved: "approved". Verified: a real J press opened Statistics with the areas, directions and springs; console clean. Source matches Studio byte for byte.
 - Previous version preserved in `ARCHIVE/AreaHud_V1/`.

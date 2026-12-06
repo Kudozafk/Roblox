@@ -1,4 +1,22 @@
-# GameUI — SPEC (V5, CURRENT)
+# GameUI — SPEC (V6, CURRENT)
+
+**What it is:** the main HUD LocalScript `StarterPlayer.StarterPlayerScripts.UI.GameUI`. File: `GameUI_V6.luau` (exact Studio
+source, 171,661 bytes). Also in this folder: `StarterPlayer.StarterPlayerScripts.Features.FirstSteps.luau`
+(LocalScript, new, 7,362 bytes).
+
+## Changes from V5 (new in V6)
+- World map drawn from the terrain on the screen, laid out like the owner's zone map (west at the top, south on the left).
+- Areas show their stages (own goal, then 50% and 100%; `Config.Areas.stagesOf`) and rewards in the journal.
+- Weather notices say what the weather does to water and coins (`Config.Economy.Weather`).
+- Settings: Music volume row (LocalPlayer attribute MusicVolume, read by Features.Music); rows sized to fit a phone.
+- Shop and Upgrades show the Terraformer, the 3-level cap and whole-shot capacities (from ToolStats).
+- Uses `Shared.UI.LoadingScreen` (PreLobby_V1) for the desert's loading screen; one-line lobby guard.
+- **FirstSteps (new):** a small card for a new player's first goal, one step at a time: pour on the sand, refill at the
+  water, earn the Watering Can's price, buy it from the Desert Villager (a gold line to him and a marker over his head).
+  Owner: "add one clear arrow: pour here, refill there, visit the Villager at 60 coins".
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 **What it is:** the main HUD LocalScript `StarterPlayer.StarterPlayerScripts.UI.GameUI`. File: `GameUI_V5.luau` (exact Studio source of the whole script, 160,698 bytes). Roadmap Phase 6 (player experience and interface).
 

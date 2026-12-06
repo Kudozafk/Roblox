@@ -1,6 +1,12 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V2 — 2026-12-05 (CURRENT)
+## WorldAtmosphere_V3 — 2026-12-05 (CURRENT)
+- Adds Revival (server and client) and Music, which belong to the world's atmosphere and were never saved. V2's four
+  scripts unchanged.
+- Approved: "approved", then "save everything where it belongs" (2026-12-05). All 7 files match Studio by git blob SHA-1.
+- Previous version preserved in `ARCHIVE/WorldAtmosphere_V2/`.
+
+## WorldAtmosphere_V2 — 2026-12-05 (archived)
 - Day and night, sandstorms and a new super-hot-haze Heatwave now happen at random and more often: weather checked every 90 to 180 s (V1: 300 to 480 s); by day 45% chance of a heatwave, else 50% sandstorm; each lasts 1 to 2 minutes.
 - Heatwave look: bleached glaring haze, slight blur, strong shimmer over all dry ground (WorldConfig.Heat, WorldClient, Atmosphere).
 - Owner asks: "re-add the day and night cycle, the sand storm and the super hot haze to randomly happen", then "a bit more often". Approved: "approved".

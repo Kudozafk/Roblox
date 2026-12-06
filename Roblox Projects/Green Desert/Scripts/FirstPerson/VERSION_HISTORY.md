@@ -1,6 +1,11 @@
 # FirstPerson — Version History
 
-## FirstPerson_V2 — 2026-11-27 (CURRENT)
+## FirstPerson_V3 — 2026-12-05 (CURRENT)
+- Lobby guard only.
+- Approved: "approved", then "save everything where it belongs" (2026-12-05). Matches Studio by git blob SHA-1.
+- Previous version preserved in `ARCHIVE/FirstPerson_V2/`.
+
+## FirstPerson_V2 — 2026-11-27 (archived)
 - Phase 6: the camera mode is the LocalPlayer attribute `ThirdPerson`, set by C, the Settings Camera switch and the touch Camera button.
 - Approved: "approved". Verified: the Settings switch gave Classic (third person) camera; C still toggles. Source matches Studio byte for byte.
 - Previous version preserved in `ARCHIVE/FirstPerson_V1/`.

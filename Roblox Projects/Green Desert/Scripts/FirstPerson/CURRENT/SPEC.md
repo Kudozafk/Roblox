@@ -1,4 +1,12 @@
-# FirstPerson — SPEC (V2, CURRENT)
+# FirstPerson — SPEC (V3, CURRENT)
+
+File: `FirstPerson_V3.luau` (exact Studio source, 3,362 bytes).
+
+## Changes from V2 (new in V3)
+- One-line lobby guard at the top (lobby servers run none of it). Nothing else changed.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 **What it is:** the camera script `StarterPlayer.StarterPlayerScripts.Features.FirstPerson` (LocalScript). File: `FirstPerson_V2.luau` (exact Studio source, 3193 bytes).
 
