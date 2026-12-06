@@ -1,6 +1,6 @@
-# DesertMap — SPEC (V1, CURRENT)
+# DesertMap — SPEC (V2, CURRENT)
 
-**What it is:** the three builder scripts that make the v5 Green Desert map: the terrain, the world parts on it and the ruins. Exact Studio source in `DesertMap_V1/`; each file name is its Studio path. The full measured design (coordinates, sizes, what was tested) is in `MAP_DESIGN.md` next to this file.
+**What it is:** the three builder scripts that make the v5 Green Desert map: the terrain, the world parts on it and the ruins. Exact Studio source in `DesertMap_V2/`; each file name is its Studio path. The full measured design (coordinates, sizes, what was tested) is in `MAP_DESIGN.md` next to this file.
 
 | File | Studio location | What it builds |
 |---|---|---|
@@ -21,3 +21,7 @@ WaterSystem_V11 (Restore's no-land materials keep the canyon and mountains dry; 
 - Builder scripts only, exact Studio source (length and checksum match at save time). The voxel terrain and the parts they place live in the place file (Roblox place version 122), not in GitHub.
 - Not verified: a full character walk from the top seats into the third-storey corridor (a ray check found a continuous floor and clear head height); the z-fighting fix on screen (a still image cannot show flicker).
 - Outstanding: built-in Sandstone/Limestone textures show purple-grey streaks (needs a custom MaterialVariant); StreamingEnabled is off; no Blender meshes yet.
+
+## V2 change (2026-12-05)
+- Hidden springs fix: the helper bottomOf measures invisible parts, so the five area springs are placed, not parked at -1,000,000.
+- Not saved here: the Studio-only pool and rim-stone re-seat. Still to save.

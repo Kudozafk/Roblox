@@ -1,0 +1,348 @@
+-- Spawns the rideable camel at the stone bridge's landing; the rider steers it with CamelInput.
+-- (2026-11-30) Behind the Camel Rider game pass (Shared.Monetization): pressing Ride without it opens the purchase,
+-- and a player who buys it beside the camel is seated straight away. Riding has gaits: the camel eases up to a trot
+-- (or a gallop: Shift, or a full stick push), slows smoothly, backs up slowly, leans into turns, kneels when a rider
+-- gets on or off, and breathes while it stands. Its speed and gait are attributes (Speed, Gait) for the clients'
+-- footsteps, bells and snorts (Features.CamelRider).
+if require(game:GetService("ReplicatedStorage"):WaitForChild("Shared"):WaitForChild("GameMode")).isLobby() then return end -- lobby servers (pre-lobby) run none of this
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local Players = game:GetService("Players")
+
+-- At the bridge's landing, looking back at the island (v4 map, 2026-11-29). (2026-12-05) Moved onto the bridge's
+-- centre line (was (292, 0, 247), 26 studs to its side): riding straight ahead used to end in the lake 75 studs on;
+-- now straight ahead goes over the bridge to the island.
+local SPAWN = CFrame.new(308, 0, 227) * CFrame.Angles(0, math.rad(-125 + 180), 0)
+local TROT = 18 -- studs/s
+local GALLOP = 32
+local BACK = 7
+local ACCEL = 16 -- studs/s per second
+local BRAKE = 30
+local TURN = math.rad(95)
+local MarketplaceService = game:GetService("MarketplaceService")
+local Monetization = require(ReplicatedStorage.Shared.Monetization)
+
+local events = ReplicatedStorage:FindFirstChild("GameEvents") or Instance.new("Folder")
+events.Name = "GameEvents"
+events.Parent = ReplicatedStorage
+local input = events:FindFirstChild("CamelInput") or Instance.new("RemoteEvent")
+input.Name = "CamelInput"
+input.Parent = events
+
+local gameplay = workspace:FindFirstChild("Gameplay") or Instance.new("Folder")
+gameplay.Name = "Gameplay"
+gameplay.Parent = workspace
+
+local camel = ReplicatedStorage.Assets.Models.Camel:Clone()
+camel.Name = "Camel"
+for _, d in camel:GetDescendants() do
+	if d:IsA("BasePart") then
+		d.Anchored = true
+	end
+end
+local SCALE = 4.5 -- (2026-12-05, owner: "increase camel size", then "make him 1.5 times bigger") was 2; reach distances below grow with it
+local body = camel:FindFirstChild("Part1") or camel:FindFirstChild("Camel_Body") -- Camel_Body: the rigged Blender camel (2026-12-01)
+camel:ScaleTo(SCALE)
+-- Put the pivot at the bottom centre of the camel's real bounds (its feet), keeping the template's facing.
+-- The template's pivot sits at the middle of the bounding box, so using it as-is buried the camel in the ground.
+local boxCF, boxSize = camel:GetBoundingBox()
+local feet = boxCF * CFrame.new(0, -boxSize.Y / 2, 0)
+body.PivotOffset = body.CFrame:ToObjectSpace(feet)
+camel.PrimaryPart = body
+
+local seat = Instance.new("Seat")
+seat.Name = "RideSeat"
+seat.Size = Vector3.new(1, 0.2, 1)
+seat.Transparency = 1
+seat.Anchored = true
+seat.CanCollide = false
+seat.CanTouch = false -- only the Ride prompt seats a player
+seat.Parent = camel
+
+local prompt = Instance.new("ProximityPrompt")
+prompt.Name = "RidePrompt"
+prompt.ActionText = "Ride"
+prompt.ObjectText = "Camel"
+prompt.HoldDuration = 0
+prompt.MaxActivationDistance = 6 * SCALE
+prompt.RequiresLineOfSight = false
+prompt.Parent = body
+
+camel:SetAttribute("Riding", false)
+camel:SetAttribute("Speed", 0)
+camel.Parent = gameplay
+
+local base = SPAWN
+camel:PivotTo(base)
+-- (2026-12-01) The rigged Blender camel (template attribute Rigged): its Blender animations play on every client
+-- (Features.CamelAnimator, Shared.CamelAnim). The server only times the kneel (the KneelAt attribute) and moves the
+-- rider's seat with it; the rider sits on the RiderSeat bone, on top of the saddle.
+local CamelAnim = if camel:GetAttribute("Rigged") then require(ReplicatedStorage.Shared.CamelAnim) else nil
+local rig = CamelAnim and CamelAnim.rig(camel)
+local kneelPose = {}
+local seatOffset
+-- the Blender RiderSeat bone is not in the exported Roblox rig (it has no skin weights), so the Saddle bone is the seat base
+local seatBone = (rig and rig.bones.RiderSeat) and "RiderSeat" or "Saddle"
+if rig then
+	local seatRest = CamelAnim.boneWorld(rig, nil, seatBone)
+	seatOffset = base:ToObjectSpace(CFrame.new(seatRest.Position) * base.Rotation) * CFrame.new(0, 0.1, 0)
+else
+	local saddle = camel.Tack.SaddleSeat
+	-- (2026-11-30, owner: "I mount the camel backwards") the camel's head is at its -Z (its LookVector), and it used to
+	-- walk tail first with the rider facing the tail. The saddle part is turned half round, so the seat is turned back to
+	-- face the head, and the camel now walks head first (along its LookVector).
+	seatOffset = base:ToObjectSpace(saddle.CFrame) * CFrame.new(0, saddle.Size.Y / 2 + 0.1, 0) * CFrame.Angles(0, math.pi, 0)
+end
+seat.CFrame = base * seatOffset
+
+local throttle, steer, run = 0, 0, false
+local phase = 0
+local speed = 0 -- current speed along the camel's facing (negative backing up)
+local kneel = 0 -- 0 standing .. 1 kneeling (eased)
+local kneelUntil = 0
+local breath = 0
+
+-- kneel to let a rider on or off (once per kneel; the rigged camel kneels with its Sit / StandUp animation)
+local function startKneel()
+	if os.clock() < kneelUntil then
+		return
+	end
+	if rig then
+		kneelUntil = os.clock() + CamelAnim.kneelLength()
+		camel:SetAttribute("KneelAt", workspace:GetServerTimeNow())
+	else
+		kneelUntil = os.clock() + 0.9
+	end
+end
+
+local function rider()
+	local h = seat.Occupant
+	return h and Players:GetPlayerFromCharacter(h.Parent)
+end
+
+local function seatPlayer(player)
+	local h = player.Character and player.Character:FindFirstChildOfClass("Humanoid")
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if h and root and not seat.Occupant and h.Health > 0 and (root.Position - seat.Position).Magnitude < 20 then
+		startKneel()
+		seat:Sit(h)
+	end
+end
+
+local pending = setmetatable({}, { __mode = "k" }) -- players shown the purchase from the camel
+prompt.Triggered:Connect(function(player)
+	if Monetization.owns(player, "Camel") then
+		seatPlayer(player)
+		return
+	end
+	-- (review) the join-time ownership check may not have finished (or may have failed): ask Roblox once more
+	local ok, owns = pcall(MarketplaceService.UserOwnsGamePassAsync, MarketplaceService, player.UserId, Monetization.Passes.Camel.id)
+	if ok and owns then
+		player:SetAttribute("Pass_Camel", true)
+		seatPlayer(player)
+		return
+	end
+	pending[player] = os.clock()
+	MarketplaceService:PromptGamePassPurchase(player, Monetization.Passes.Camel.id)
+end)
+MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, passId, purchased)
+	if purchased and passId == Monetization.Passes.Camel.id and pending[player] and os.clock() - pending[player] < 120 then
+		pending[player] = nil
+		player:SetAttribute("Pass_Camel", true)
+		seatPlayer(player)
+	end
+end)
+
+seat:GetPropertyChangedSignal("Occupant"):Connect(function()
+	local on = seat.Occupant ~= nil
+	prompt.Enabled = not on
+	camel:SetAttribute("Riding", on)
+	startKneel() -- kneels to let the rider on or off
+	if not on then
+		throttle, steer, run = 0, 0, false
+	end
+end)
+
+input.OnServerEvent:Connect(function(player, t, s, r)
+	if rider() ~= player or typeof(t) ~= "number" or typeof(s) ~= "number" or t ~= t or s ~= s then
+		return
+	end
+	throttle = math.clamp(t, -1, 1)
+	steer = math.clamp(s, -1, 1)
+	run = r == true
+end)
+
+-- Collision (2026-11-29): the camel is anchored and moved by script, so it checks the world itself. It stands on
+-- terrain and on any solid part (bridge, stairs, seats), climbs steps up to MAX_STEP, and is stopped (sliding along)
+-- by walls, columns, ruins and deep water. Players and non-collidable decoration are ignored.
+local MAX_STEP = 3
+local BODY = Vector3.new(boxSize.X * 0.7, math.max(boxSize.Y - MAX_STEP - 1, 2), boxSize.Z * 0.85)
+local rayParams = RaycastParams.new()
+rayParams.FilterType = Enum.RaycastFilterType.Exclude
+rayParams.RespectCanCollide = true
+rayParams.IgnoreWater = false
+-- an invisible box the size of the body, for exact overlap tests when the camel turns
+local probe = Instance.new("Part")
+probe.Name = "CollisionProbe"
+probe.Anchored = true
+probe.CanCollide = false
+probe.CanQuery = false
+probe.CanTouch = false
+probe.Transparency = 1
+probe.Size = BODY * Vector3.new(0.75, 1, 0.75) -- a little inside the swept body, so it can turn while nosed up to a wall
+probe.Parent = camel
+local overlapParams = OverlapParams.new()
+overlapParams.FilterType = Enum.RaycastFilterType.Exclude
+overlapParams.RespectCanCollide = true
+local function refreshFilter()
+	local ignore = { camel }
+	for _, p in Players:GetPlayers() do
+		if p.Character then
+			table.insert(ignore, p.Character)
+		end
+	end
+	rayParams.FilterDescendantsInstances = ignore
+	table.insert(ignore, workspace.Terrain)
+	overlapParams.FilterDescendantsInstances = ignore
+end
+refreshFilter()
+-- the ground under (x, z) that the camel can reach from height `fromY` (nothing overhead counts); nil if none or water
+local function groundY(x, z, fromY)
+	local top = fromY + MAX_STEP + 0.5
+	local hit = workspace:Raycast(Vector3.new(x, top, z), Vector3.new(0, -(top - fromY) - 60, 0), rayParams)
+	if not hit or hit.Material == Enum.Material.Water then
+		return nil
+	end
+	return hit.Position.Y
+end
+local function settle(cf)
+	local p = cf.Position
+	local y = groundY(p.X, p.Z, p.Y + 40 - MAX_STEP)
+	return if y then cf + Vector3.new(0, y - p.Y, 0) else cf
+end
+-- sweep the body (above step height) along `step`; returns the part of the move that is free
+local function sweep(cf, step)
+	local castCF = cf * CFrame.new(0, MAX_STEP + 0.5 + BODY.Y / 2, 0)
+	for _ = 1, 2 do
+		if step.Magnitude < 1e-3 then
+			return Vector3.zero
+		end
+		local hit = workspace:Blockcast(castCF, BODY, step, rayParams)
+		if not hit then
+			return step
+		end
+		-- slide along what it hit
+		local n = Vector3.new(hit.Normal.X, 0, hit.Normal.Z)
+		if n.Magnitude < 1e-3 then
+			return Vector3.zero
+		end
+		n = n.Unit
+		step -= n * step:Dot(n)
+	end
+	return Vector3.zero
+end
+base = settle(base)
+Players.PlayerAdded:Connect(function(p)
+	p.CharacterAdded:Connect(refreshFilter)
+end)
+for _, p in Players:GetPlayers() do
+	p.CharacterAdded:Connect(refreshFilter)
+end
+
+RunService.Heartbeat:Connect(function(dt)
+	-- the speed eases toward what the rider asks (nothing while kneeling)
+	local kneeling = os.clock() < kneelUntil
+	local want = 0
+	if seat.Occupant and not kneeling then
+		want = if throttle > 0 then throttle * (if run then GALLOP else TROT) else throttle * BACK
+	end
+	local rate = if math.abs(want) > math.abs(speed) and math.sign(want) == math.sign(speed) or speed == 0 then ACCEL else BRAKE
+	speed += math.clamp(want - speed, -rate * dt, rate * dt)
+	if math.abs(speed) < 0.05 and want == 0 then
+		speed = 0
+	end
+	if seat.Occupant and not kneeling then
+		-- turns a little slower at a gallop, and still turns on the spot
+		local turnRate = TURN * (1 - 0.35 * math.clamp((math.abs(speed) - TROT) / (GALLOP - TROT), 0, 1))
+		local turned = base * CFrame.Angles(0, -steer * turnRate * dt, 0)
+		-- turning on the spot must not swing the body into a wall
+		if steer ~= 0 then
+			probe.CFrame = turned * CFrame.new(0, MAX_STEP + 0.5 + BODY.Y / 2, 0)
+			local after = #workspace:GetPartsInPart(probe, overlapParams)
+			probe.CFrame = base * CFrame.new(0, MAX_STEP + 0.5 + BODY.Y / 2, 0)
+			local now = if after > 0 then #workspace:GetPartsInPart(probe, overlapParams) else 0
+			-- turn when it is clear, or when it is already touching something (so it can always steer away)
+			if after == 0 or now >= after then
+				base = turned
+			end
+		end
+		local step = sweep(base, base.LookVector * speed * dt) -- head first (the head is at the model's -Z)
+		if step.Magnitude < math.abs(speed * dt) * 0.3 then
+			speed *= 0.5 -- ran into something: lose most of the speed
+		end
+		if step.Magnitude > 0 then
+			local to = base.Position + step
+			local y = groundY(to.X, to.Z, base.Position.Y)
+			if y and y - base.Position.Y <= MAX_STEP then
+				-- going down: ease, so a drop off a ledge reads as a hop rather than a teleport
+				local ny = if y < base.Position.Y then math.max(y, base.Position.Y - 60 * dt) else y
+				base = base.Rotation + Vector3.new(to.X, ny, to.Z)
+			else
+				speed *= 0.5 -- deep water or a wall too high to step: it stops (so the footsteps stop too)
+			end
+		else
+			local p = base.Position
+			local y = groundY(p.X, p.Z, p.Y)
+			if y and y < p.Y then
+				base += Vector3.new(0, math.max(y - p.Y, -60 * dt), 0)
+			end
+		end
+	end
+	-- the look: a pacing walk/trot (camels move both legs of a side together, so they roll side to side), a rocking
+	-- gallop, a lean into turns, a kneel, and slow breathing when standing
+	local pace = math.abs(speed)
+	local gallop = math.clamp((pace - TROT * 0.8) / (GALLOP - TROT * 0.8), 0, 1)
+	local gait = if pace < 0.5 then "Stand" elseif gallop > 0.5 then "Gallop" elseif pace < TROT * 0.6 then "Walk" else "Trot"
+	if camel:GetAttribute("Gait") ~= gait then
+		camel:SetAttribute("Gait", gait)
+	end
+	if math.abs((camel:GetAttribute("Speed") or 0) - pace) > 0.5 or (pace == 0 and camel:GetAttribute("Speed") ~= 0) then
+		camel:SetAttribute("Speed", math.floor(pace * 10 + 0.5) / 10)
+	end
+	local reverse = speed < -0.05 -- backing up: the clients play the walk backwards
+	if camel:GetAttribute("Reverse") ~= reverse then
+		camel:SetAttribute("Reverse", reverse)
+	end
+	-- one stride every ~3.4 studs at a walk, ~5.5 at a gallop
+	local stride = 3.4 + 2.1 * gallop
+	phase += dt * (pace / stride) * math.pi * 2
+	local moving = pace > 0.5
+	local amp = math.clamp(pace / TROT, 0, 1)
+	local bob = (math.abs(math.sin(phase)) * (0.18 + 0.45 * gallop)) * amp
+	local roll = math.sin(phase) * math.rad(3.5) * amp * (1 - gallop * 0.6)
+	local pitch = math.sin(phase * 2) * math.rad(1.5 + 3.5 * gallop) * amp
+	local lean = -steer * math.rad(5) * math.clamp(pace / GALLOP, 0, 1) * (if seat.Occupant then 1 else 0)
+	breath += dt
+	local idle = if moving then 0 else math.sin(breath * 1.6) * 0.04
+	local target = if os.clock() < kneelUntil then 1 else 0
+	kneel += (target - kneel) * math.min(dt * 5, 1)
+	local cf
+	if rig then
+		-- the animation does the stride, the breathing and the kneel; the server only leans it into turns
+		cf = base * CFrame.Angles(0, 0, lean)
+	else
+		cf = base * CFrame.new(0, bob + idle - kneel * 1.4, 0) * CFrame.Angles(pitch - kneel * math.rad(7), 0, roll + lean)
+	end
+	camel:PivotTo(cf)
+	seat.CFrame = cf * seatOffset
+	if rig then
+		local kneelAt = camel:GetAttribute("KneelAt")
+		local tk = kneelAt and workspace:GetServerTimeNow() - kneelAt
+		if tk and tk < CamelAnim.kneelLength() then
+			-- the seat goes down and up with the saddle
+			kneelPose = CamelAnim.kneelPose(tk, kneelPose)
+			local posedSeat = CamelAnim.boneWorld(rig, kneelPose, seatBone).Position
+			seat.CFrame += posedSeat - CamelAnim.boneWorld(rig, nil, seatBone).Position
+		end
+	end
+end)

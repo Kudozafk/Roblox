@@ -1,5 +1,12 @@
 # CamelRide — Version History
 
+## CamelRide_V3 — 2026-12-05 (CURRENT)
+- Camel size 4.5x the template (`SCALE = 4.5`), owner: "increase camel size", then "make him 1.5 times bigger" (was 2x).
+- Spawn moved onto the stone bridge's centre line at (308, 0, 227). Before, riding straight ahead ended in the lake 75 studs on.
+- Ride prompt reach is `6 * SCALE` (was 12 studs), so it scales with the camel.
+- Tested in Studio play: a full gallop crossed the bridge to the island. Owner: "approved camel" (2026-12-05).
+- Previous version archived at `ARCHIVE/CamelRide_V2/`.
+
 ## CamelRide_V2 — 2026-12-03 (CURRENT)
 - The camel is now the rigged Blender camel (one hump, textured, fixed eyes) with Blender animations played on its bones: idle, walk, trot, gallop, kneel to sit and stand up (new `Features.CamelAnimator` and `Shared.CamelAnim`; clip data in `Shared.CamelAnim.Data`, kept in the place file).
 - Size 2x the template (`SCALE = 2`), owner: "make the camel bigger than a roblox model" (about 9 studs tall).
