@@ -1,6 +1,12 @@
 # CamelRide — Version History
 
-## CamelRide_V4 — 2026-12-06 (CURRENT)
+## CamelRide_V5 — 2026-12-07 (CURRENT)
+- Analytics: each ride is logged at the seat (Analytics_V1).
+- Changed 1 script; the other 3 unchanged from V4.
+- Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". Matches Studio by length and checksum.
+- Previous version preserved in `ARCHIVE/CamelRide_V4/`.
+
+## CamelRide_V4 — 2026-12-06 (archived)
 - Camel now spawns beside the market tent's south side; a wooden Robux sign stands by it with a Buy prompt (hidden once the player owns the pass; a pass with id 0 shows the sign but opens no purchase).
 - Riders who own the pass get the camel's water skin (150 water, 15 stud soak) while riding; it refills when the camel stands at water.
 - Soft footfalls in time with the stride, jingle removed.

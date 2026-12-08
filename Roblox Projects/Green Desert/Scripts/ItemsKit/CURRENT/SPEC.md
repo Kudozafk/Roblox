@@ -1,11 +1,16 @@
-# ItemsKit — SPEC (V2, CURRENT)
+# ItemsKit — SPEC (V3, CURRENT)
+
+## What changed in V3 (2026-12-07)
+Changed from V2 (1 file): `ServerScriptService.Kits.Items.Loot` logs loot-container purchases as coin spending (`Analytics.spend`).
+**Dependency added:** `ServerScriptService.Analytics` (Analytics_V1).
+Folder `ItemsKit_V3/` holds the exact Studio source of the changed file; the other 27 are the V2 copies, unchanged.
 
 ## What changed in V2 (2026-12-06)
 Changed from V1: `BagPanel` (wider, lists tools, move in/out) and `Hotbar` (selected-size fix, gamepad L1/R1, touch sizing).
-Folder `ItemsKit_V2/` holds the exact Studio source (file names are Studio paths).
+Folder `ItemsKit_V3/` holds the exact Studio source (file names are Studio paths).
 
 
-**What it is:** the Items kit (hotbar, bag, items in hand, pickups, loot, crafting, selling, wearables) that gives players the half water bottle and other items. Native Luau source in `ItemsKit_V2/`.
+**What it is:** the Items kit (hotbar, bag, items in hand, pickups, loot, crafting, selling, wearables) that gives players the half water bottle and other items. Native Luau source in `ItemsKit_V3/`.
 
 | File | Studio location | Bytes |
 |---|---|---|

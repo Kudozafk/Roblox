@@ -1,6 +1,14 @@
 # GameUI — Version History
 
-## GameUI_V7 — 2026-12-06 (CURRENT)
+## GameUI_V8 — 2026-12-07 (CURRENT)
+- Achievements screen: a four-tab panel (Achievements, Titles, Daily, Journey) from the nav button and the Y key (ProgressPanel, Progress_V1).
+- Collection is the only "coming soon" tab.
+- Changed 1 script; FirstSteps unchanged.
+- Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". Matches Studio by length and checksum.
+- Not verified: the panel on a phone; unlock flow with two players.
+- Previous version preserved in `ARCHIVE/GameUI_V7/`.
+
+## GameUI_V7 — 2026-12-06 (archived)
 - Shop: gold shine sweep, card punch, rim pulse, star bursts and a three-note coin chime on purchase.
 - Coins roll up over 0.5-1.4 s with ticking sounds; music/volume buttons step by 5%.
 - Journal has two tabs, Here (the area you stand in and its progress, the card removed from the HUD) and Journal; rewards loaded from the save on joining only light the badge.

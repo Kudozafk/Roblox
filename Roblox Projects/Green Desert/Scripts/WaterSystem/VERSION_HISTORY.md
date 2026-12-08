@@ -1,6 +1,13 @@
 # WaterSystem — Version History
 
-## WaterSystem_V14 — 2026-12-06 (CURRENT)
+## WaterSystem_V15 — 2026-12-07 (CURRENT)
+- Goals and analytics: trees, refills, tool use, pours, areas, springs, restore coins, tool purchases and codes now report to Progress (Progress_V1) and Analytics (Analytics_V1).
+- Changed 10 scripts: Restore, PlayerData, Use, Tools, Areas, Codes, Sources, Shop, Springs, Run. The other 25 are unchanged from V14.
+- Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". The 10 changed files match Studio by length and checksum. The 25 unchanged files were not re-read from Studio this round.
+- Not verified: a real phone, two players at once, the storm, hidden-spring and Ruins goal paths.
+- Previous version preserved in `ARCHIVE/WaterSystem_V14/`.
+
+## WaterSystem_V14 — 2026-12-06 (archived)
 - Streaming: `Restore` marks every planted bush/tree `Atomic` and stamps `PlantedAt`; `GrowthJuice` pops only plants younger than 3 s, so plants that stream in as a player walks up do not replay the grow animation.
 - `PlayerData` now saves and loads the Thunder Cloud bottles (`thunderBottles`, `thunderReceipts`), merges them with any bought while the save loaded, and has `PlayerData.isLoaded(player)`. It requires `ReplicatedStorage.Shared.ThunderBottle` (saved in ThunderCloud_V2).
 - Changed 3 scripts; the other 32 are unchanged from V13.

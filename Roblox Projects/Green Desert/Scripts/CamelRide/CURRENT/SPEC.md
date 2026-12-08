@@ -1,11 +1,16 @@
-# CamelRide — SPEC (V4, CURRENT)
+# CamelRide — SPEC (V5, CURRENT)
+
+## What changed in V5 (2026-12-07)
+Changed from V4 (1 file): `ServerScriptService.CamelRide` logs each ride at the seat (`Analytics.camelRide`).
+**Dependency added:** `ServerScriptService.Analytics` (Analytics_V1).
+Folder `CamelRide_V5/` holds the exact Studio source of the changed file; the other 3 are the V4 copies, unchanged.
 
 ## What changed in V4 (2026-12-06)
 Changed from V3: spawn beside the tent, Robux sign and Buy prompt, water skin, footfall sounds, `Persistent` camel model (StreamingEnabled).
-Folder `CamelRide_V4/` holds the exact Studio source (file names are Studio paths).
+Folder `CamelRide_V5/` holds the exact Studio source (file names are Studio paths).
 
 
-**What it is:** the rideable camel, now the rigged Blender camel with its own animations. Exact Studio source in `CamelRide_V4/`; each file name is its Studio path.
+**What it is:** the rideable camel, now the rigged Blender camel with its own animations. Exact Studio source in `CamelRide_V5/`; each file name is its Studio path.
 
 | File | Type | Role |
 |---|---|---|

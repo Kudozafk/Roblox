@@ -1,6 +1,12 @@
 # ItemsKit — Version History
 
-## ItemsKit_V2 — 2026-12-06 (CURRENT)
+## ItemsKit_V3 — 2026-12-07 (CURRENT)
+- Analytics: loot-container purchases logged as spending (Analytics_V1).
+- Changed 1 script; the other 27 unchanged from V2.
+- Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". Matches Studio by length and checksum.
+- Previous version preserved in `ARCHIVE/ItemsKit_V2/`.
+
+## ItemsKit_V2 — 2026-12-06 (archived)
 - Backpack fixed so players can move things in and out; the bag panel is wider and lists every tool (tap to move it in or out).
 - Hotbar: an unselected slot no longer stays enlarged; gamepads step through the hotbar with L1 / R1; phone, console and tablet sizing.
 - Changed 2 scripts; the other 27 are unchanged from V1.

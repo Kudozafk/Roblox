@@ -1,6 +1,12 @@
 # ThunderCloud — Version History
 
-## ThunderCloud_V2 — 2026-12-06 (CURRENT)
+## ThunderCloud_V3 — 2026-12-07 (CURRENT)
+- Analytics: each bottle release is logged (Analytics_V1).
+- Changed 1 script; the other 6 unchanged from V2.
+- Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". Matches Studio by length and checksum.
+- Previous version preserved in `ARCHIVE/ThunderCloud_V2/`.
+
+## ThunderCloud_V2 — 2026-12-06 (archived)
 - New: **Thunder Cloud in a Bottle**, a separate one-use Robux developer product (the pass is unchanged). Up to 3 saved per player; using one removes it. Exactly two looks, Original Storm (dark blue-gray) and Grey Storm (silver), chosen 50/50 by the server when the bottle is given and saved with the bottle (persists across equip, deploy and rejoin). Same gameplay, animation, VFX and SFX for both. Built from the Blender model `ThunderBottleAssets` (asset 99209275089934).
 - Release: the bottle arcs to the ground, rattles, the cork pops, a cloud escapes and grows, and a 60 s storm of rain, wind, fog and seeded lightning runs at that spot. Cooldown 5 s. Server validates the held tool, cooldown and variant.
 - Purchases: `ProcessReceipt` waits for the save to load, de-duplicates receipts and returns granted only if the save succeeds. A 4th bottle is refused at the cap. Product id is 0 (placeholder price 49): free in Studio, "coming soon" live.

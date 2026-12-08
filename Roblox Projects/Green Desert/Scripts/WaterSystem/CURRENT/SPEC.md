@@ -1,13 +1,14 @@
-# WaterSystem — SPEC (V14, CURRENT)
+# WaterSystem — SPEC (V15, CURRENT)
+
+## What changed in V15 (2026-12-07)
+Changed from V14 (10 files): `Restore`, `PlayerData`, `Use`, `Tools`, `Areas`, `Codes`, `Sources`, `Shop`, `Springs`, `Run`. They now report to Progress (goals, achievements, titles) and Analytics (events and economy).
+**Dependencies added:** `ServerScriptService.Water.Progress` and `ReplicatedStorage.Shared.ProgressDefs` (Progress_V1); `ServerScriptService.Analytics` (Analytics_V1). `PlayerData` still requires `ReplicatedStorage.Shared.ThunderBottle` (ThunderCloud_V3, module unchanged).
+Folder `WaterSystem_V15/` holds all 35 files: the 10 above are exact Studio source; the other 25 are the V14 copies, unchanged.
+Verified (2026-12-07, Studio): the 10 changed files match Studio by length and checksum. The 25 unchanged files were not re-read from Studio this round.
+Not verified: a real phone, two players at once, the storm, hidden-spring and Ruins goal paths (see Progress_V1).
 
 ## What changed in V14 (2026-12-06)
 Changed from V13: `Restore` (Atomic + `PlantedAt` on plants), `GrowthJuice` (no pop for streamed-in plants), `PlayerData` (Thunder bottle inventory and receipts saved with the player; `isLoaded`). **Dependency:** `PlayerData` requires `ReplicatedStorage.Shared.ThunderBottle` (ThunderCloud_V2).
-Folder `WaterSystem_V14/` holds the exact Studio source (file names are Studio paths).
-
-
-Native Luau source of every water-system script in `WaterSystem_V14/` (35 files: the 30 of V12 plus 5 new); each file
-name is its Studio path. Every file matches Studio at save time (2026-12-06; length and checksum of each script,
-re-read from Studio after it was reopened).
 
 ## Changes from V12 (new in V13)
 Saved on the owner's "approved" (2026-12-06), after the meadow and water-impact report. Like V12 it brings in all the

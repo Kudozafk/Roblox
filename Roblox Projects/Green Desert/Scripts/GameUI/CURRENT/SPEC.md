@@ -1,13 +1,15 @@
-# GameUI — SPEC (V7, CURRENT)
+# GameUI — SPEC (V8, CURRENT)
+
+## What changed in V8 (2026-12-07)
+Changed from V7 (1 file): Collection is the only "coming soon" tab; Achievements is live. An Achievements hook opens `ProgressPanel` (four tabs: Achievements, Titles, Daily, Journey) from the nav button and the Y key.
+**Dependency added:** `ReplicatedStorage.Shared.UI.ProgressPanel` (Progress_V1). `FirstSteps` (kept in this folder) is unchanged.
+`GameUI_V8.luau` is the exact Studio source of `StarterPlayer.StarterPlayerScripts.UI.GameUI` (185,257 bytes).
 
 ## What changed in V7 (2026-12-06)
 Changed from V6: shop/coin animation and sound, 5% volume steps, Here/Journal tabs, HD world map using `MapGround`, title-screen `OnTitle`. **Dependency:** `ServerScriptService.World.MapGround` (MapStreaming_V1), optional (falls back).
 `GameUI_V7.luau` is the exact Studio source of `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
 
-
-**What it is:** the main HUD LocalScript `StarterPlayer.StarterPlayerScripts.UI.GameUI`. File: `GameUI_V6.luau` (exact Studio
-source, 171,661 bytes). Also in this folder: `StarterPlayer.StarterPlayerScripts.Features.FirstSteps.luau`
-(LocalScript, new, 7,362 bytes).
+**What it is:** the main HUD LocalScript `StarterPlayer.StarterPlayerScripts.UI.GameUI`. File: `GameUI_V8.luau` (exact Studio source, 185,257 bytes). Also in this folder: `StarterPlayer.StarterPlayerScripts.Features.FirstSteps.luau` (LocalScript, unchanged).
 
 ## Changes from V5 (new in V6)
 - World map drawn from the terrain on the screen, laid out like the owner's zone map (west at the top, south on the left).
