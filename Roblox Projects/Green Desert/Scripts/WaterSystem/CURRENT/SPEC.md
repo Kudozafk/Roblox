@@ -1,4 +1,28 @@
-# WaterSystem — SPEC (V15, CURRENT)
+# WaterSystem — SPEC (V16, CURRENT)
+
+## What changed in V16 (2026-12-09)
+New tool models in game and the Magic Water Staff (future Robux item).
+- **Dual Water Guns** replace the High-Pressure Blaster (Shop slot, price 5,000; saves that own the Blaster get the guns with its
+  upgrades and water, `PlayerData.migrate`). Mode `dual`: left, right, left, right while held, the server picks the gun
+  (`Use`, tool attribute DualNext); one shared reserve; `ToolStats.patches` lands each shot spread/2 to its gun's side;
+  `WaterClient` one firing loop per tool and a FIRE button on touch; `ToolEffects` per-gun burst, sound and kick;
+  `WaterEmitterConfig` profile DualGun. New `Features.DualGunsPose` mirrors the right arm for two-handed tools.
+- **New Blender models** used by `ToolModels`: Dual Water Guns, the 5-gallon jug (Large Water Tank, held with both arms,
+  ToolEffects `jug`), backpack Water Sprayer (tank worn on the back by `Tools.rigBackpack`, hose beam), galvanized Water Bucket,
+  galvanized Watering Can (the Half Cut Water Bottle model is the Items kit's). Every builder reads its model's markers and
+  keeps a part-built stand-in; one failing builder never stops the others (pcall).
+- **Magic Water Staff** (Config `MagicWaterStaff`, mode `oasis`, pass `MagicStaff`): `Tools` gives pass tools to their owners
+  and joins a part with attribute SpinAbout by a Motor6D `OrbSpin`; `Use` casts from the orb; `WaterEmitterConfig` profile
+  Staff with `hold` (flightTime adds it); new `WaterVFX.Modules.MagicStaffFX` (OASIS AWAKENING) and `Features.MagicStaffIdle`
+  (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
+- Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
+  WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
+  unchanged from V15. Folder `WaterSystem_V16/` holds all 38 files.
+- **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
+  (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
+- Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in
+  Studio); play tests listed in each model's SPEC; console clean apart from UI size notices.
+- Not verified: a real phone, two players at once; balance numbers are still TBD (concept-board stats not applied).
 
 ## What changed in V15 (2026-12-07)
 Changed from V14 (10 files): `Restore`, `PlayerData`, `Use`, `Tools`, `Areas`, `Codes`, `Sources`, `Shop`, `Springs`, `Run`. They now report to Progress (goals, achievements, titles) and Analytics (events and economy).

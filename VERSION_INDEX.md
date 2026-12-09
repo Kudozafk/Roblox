@@ -2,7 +2,7 @@
 
 | Game | Asset | CURRENT | Approved | Path |
 |---|---|---|---|---|
-| Green Desert | WaterSystem | WaterSystem_V15 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
+| Green Desert | WaterSystem | WaterSystem_V16 | 2026-12-09 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
 | Green Desert | PondWaterSource | PondWaterSource_V1 | 2026-11-26 | Roblox Projects/Green Desert/Maps/PondWaterSource/CURRENT/ |
 | Green Desert | ItemsConfig | ItemsConfig_V1 | 2026-11-26 | Roblox Projects/Green Desert/Scripts/ItemsConfig/CURRENT/ |
 | Green Desert | FirstPerson | FirstPerson_V3 | 2026-12-05 | Roblox Projects/Green Desert/Scripts/FirstPerson/CURRENT/ |
@@ -23,7 +23,7 @@
 | Green Desert | TerrainLook | TerrainLook_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/TerrainLook/CURRENT/ |
 | Green Desert | RockFormations | RockFormations_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/RockFormations/CURRENT/ |
 | Green Desert | ThunderCloud | ThunderCloud_V3 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/ThunderCloud/CURRENT/ |
-| Green Desert | Monetization | Monetization_V1 | 2026-12-05 | Roblox Projects/Green Desert/Scripts/Monetization/CURRENT/ |
+| Green Desert | Monetization | Monetization_V2 | 2026-12-09 | Roblox Projects/Green Desert/Scripts/Monetization/CURRENT/ |
 | Green Desert | PreLobby | PreLobby_V2 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/PreLobby/CURRENT/ |
 | Green Desert | ItemsKit | ItemsKit_V3 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/ItemsKit/CURRENT/ |
 | Green Desert | MapRuntime | MapRuntime_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/MapRuntime/CURRENT/ |
@@ -31,3 +31,10 @@
 | Green Desert | MapStreaming | MapStreaming_V1 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/MapStreaming/CURRENT/ |
 | Green Desert | Progress | Progress_V1 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/Progress/CURRENT/ |
 | Green Desert | Analytics | Analytics_V1 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/Analytics/CURRENT/ |
+| Green Desert | DualWaterGuns | DualWaterGuns_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/DualWaterGuns/CURRENT/ |
+| Green Desert | WaterJug | WaterJug_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WaterJug/CURRENT/ |
+| Green Desert | WaterSprayer | WaterSprayer_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WaterSprayer/CURRENT/ |
+| Green Desert | WaterBucket | WaterBucket_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WaterBucket/CURRENT/ |
+| Green Desert | HalfWaterBottle | HalfWaterBottle_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/HalfWaterBottle/CURRENT/ |
+| Green Desert | WateringCan | WateringCan_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WateringCan/CURRENT/ |
+| Green Desert | MagicWaterStaff | MagicWaterStaff_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/MagicWaterStaff/CURRENT/ |

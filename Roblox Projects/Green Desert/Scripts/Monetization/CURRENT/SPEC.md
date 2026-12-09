@@ -1,4 +1,10 @@
-# Monetization — SPEC (V1, CURRENT)
+# Monetization — SPEC (V2, CURRENT)
+
+## What changed in V2 (2026-12-09)
+- `ReplicatedStorage.Shared.Monetization`: new pass `MagicStaff` (id 0, price 499 R$ TBD, not free until created), the Magic
+  Water Staff (Models/MagicWaterStaff). Nobody has it until the pass is created on the Creator Hub and its id is set; it is
+  not in the Shop's pass list yet. `ServerScriptService.Monetization` is unchanged from V1.
+- Verified: both files match Studio byte for byte; a Studio play test with the pass locked gives the staff to nobody.
 
 **What it is:** the game passes. Native Luau source in `Monetization_V1/`; each file name is its Studio path.
 

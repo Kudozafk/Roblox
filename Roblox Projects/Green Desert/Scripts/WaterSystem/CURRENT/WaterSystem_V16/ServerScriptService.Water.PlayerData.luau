@@ -1,0 +1,794 @@
+-- PlayerData: saving and loading each player's progress (roadmap Phase 8), and the all-time numbers.
+-- Saved per player (DataStore "GreenDesertPlayers_v1", key "player_<UserId>"):
+--   coins; owned tools (Owns_<id>), upgrade levels (Up_<id>_<stat>), each tool's water and the tool in hand;
+--   statistics (Config.Stats); completed areas (areas: reward claimed, it keeps its AreaBonus; pending: reward
+--   waiting in the journal); hidden springs found; codes
+--   redeemed (Code_<CODE>, Codes); unopened Thunder Cloud bottles and their variants (thunderBottles, from the
+--   attribute ThunderBottles, see ServerScriptService.ThunderBottles) and the bottle purchases already granted
+--   (thunderReceipts, so a purchase is never granted twice); (2026-12-06) progress: achievements, worn title, daily
+--   goals and milestones (ServerScriptService.Water.Progress owns the record; this file only stores it);
+--   up to 3 worlds (save slots, `worlds["1".."3"]`): every 4x4 cell restored in it (a bitset per zone, base64), its
+--   hidden springs found, how green it is and when it was last played (schema 2; a schema 1 save's world is slot 1).
+--   On a party server (made by the lobby, see ServerScriptService.Lobby.Party) the world is the party leader's chosen
+--   slot: it is rebuilt from their save and every cell anyone in the party restores goes into it. Other members keep
+--   their own coins, tools, statistics and rewards. On any other server (Studio) each player's slot 1 is restored, so
+--   the world is everyone present combined, as before.
+-- All-time: the OrderedDataStores "GreenDesertRestorers_v1" (cells restored per player, for the leaderboard board and the
+-- lobby), "GreenDesertAreas_v1" (areas restored) and "GreenDesertWater_v1" (water used), for the lobby's wall, and
+-- the DataStore "GreenDesertGlobal_v1" key "cells" (every cell any player restored, ever; the Workspace attribute
+-- GlobalRestored shows it, refreshed every minute).
+-- Error handling: every call is retried with backoff and waits for request budget; a session lock in the save stops two
+-- servers writing one player at once (a leaving server's last save releases it; a lock older than LOCK_STALE seconds
+-- is taken over); saves every AUTOSAVE seconds, on leaving and at shutdown; data is versioned (schema). If a save cannot
+-- be loaded the player plays on but nothing is written for them, so a good save is never overwritten, and they are
+-- told; the load is tried again every RELOAD seconds, and what they earned meanwhile is kept on top. A player who
+-- leaves while an autosave is running is saved again once it ends (the leaving save also releases the lock). If the
+-- stores cannot be opened on a live server, opening is retried every RELOAD seconds. In Studio without API access the
+-- saves live in memory for the session (a warning says so).
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+
+local Config = require(ReplicatedStorage.Shared.Water.Config)
+local Areas = require(script.Parent.Areas)
+local Restore = require(script.Parent.Restore)
+local Springs = require(script.Parent.Springs)
+local Tools = require(script.Parent.Tools)
+local Party = require(game:GetService("ServerScriptService").Lobby.Party)
+local ThunderBottle = require(ReplicatedStorage.Shared.ThunderBottle)
+local Progress = require(script.Parent.Progress)
+
+local PlayerData = {}
+
+local SCHEMA = 2
+local KEY_PREFIX = "player_"
+local AUTOSAVE = 120
+local LOCK_STALE = 600
+local LOCK_WAIT = { tries = 6, seconds = 5 } -- waiting for another server's last save
+local GLOBAL_REFRESH = 60
+local RELOAD = 30 -- seconds between tries to open the stores or load a player whose save did not load
+local LEAVE_WAIT = 30 -- longest a leaving save waits for an autosave still running
+local CELL = 4
+
+local events
+local sessions = {} -- [player] = { loaded, owner, slot, worlds, cells = { [zoneIndex] = buffer }, springs, countedCells, saving }
+
+-- ---------- the stores (or an in-memory stand-in in Studio without API access) ----------
+local playerStore, boardStore, globalStore, areasStore, waterStore
+local inMemory = false
+
+local MemoryStore = {}
+MemoryStore.__index = MemoryStore
+local function memoryStore(ordered)
+	return setmetatable({ data = {}, ordered = ordered }, MemoryStore)
+end
+function MemoryStore:GetAsync(key)
+	return self.data[key]
+end
+function MemoryStore:SetAsync(key, value)
+	self.data[key] = value
+end
+function MemoryStore:UpdateAsync(key, transform)
+	local result = transform(self.data[key])
+	if result ~= nil then
+		self.data[key] = result
+	end
+	return result
+end
+function MemoryStore:GetSortedAsync(ascending, size)
+	local rows = {}
+	for key, value in self.data do
+		table.insert(rows, { key = key, value = value })
+	end
+	table.sort(rows, function(a, b)
+		return if ascending then a.value < b.value else a.value > b.value
+	end)
+	local page = {}
+	for index = 1, math.min(size, #rows) do
+		page[index] = rows[index]
+	end
+	return { GetCurrentPage = function()
+		return page
+	end }
+end
+
+local function openStores()
+	local ok, err = pcall(function()
+		local players = DataStoreService:GetDataStore("GreenDesertPlayers_v1")
+		local board = DataStoreService:GetOrderedDataStore("GreenDesertRestorers_v1")
+		local global = DataStoreService:GetDataStore("GreenDesertGlobal_v1")
+		-- In Studio a refused read means no API access (use the stand-in); on a live server a failed read is only
+		-- a hiccup that each call's retries cover.
+		local probed, probeError = pcall(global.GetAsync, global, "cells")
+		if not probed and RunService:IsStudio() then
+			error(probeError)
+		end
+		playerStore, boardStore, globalStore = players, board, global
+		areasStore = DataStoreService:GetOrderedDataStore("GreenDesertAreas_v1")
+		waterStore = DataStoreService:GetOrderedDataStore("GreenDesertWater_v1")
+	end)
+	if ok then
+		return true
+	end
+	if RunService:IsStudio() then
+		warn("[PlayerData] DataStores are not reachable in Studio (" .. tostring(err) .. "). Saves are kept in memory for this session only. Turn on Game Settings > Security > Enable Studio Access to API Services to test real saving.")
+		inMemory = true
+		playerStore, boardStore, globalStore = memoryStore(false), memoryStore(true), memoryStore(false)
+		areasStore, waterStore = memoryStore(true), memoryStore(true)
+		return true
+	end
+	warn(`[PlayerData] DataStores could not be opened: {err}. Trying again in {RELOAD} s.`)
+	return false
+end
+
+local function storesOpen()
+	return playerStore ~= nil and boardStore ~= nil and globalStore ~= nil and areasStore ~= nil and waterStore ~= nil
+end
+
+local BUDGET = {
+	get = Enum.DataStoreRequestType.GetAsync,
+	set = Enum.DataStoreRequestType.SetIncrementAsync,
+	update = Enum.DataStoreRequestType.UpdateAsync,
+	sorted = Enum.DataStoreRequestType.GetSortedAsync,
+	sortedSet = Enum.DataStoreRequestType.SetIncrementSortedAsync,
+}
+-- Runs fn with retries and backoff (1, 2, 4, 8 s), waiting for request budget first. Returns ok, results.
+local function try(label, kind, fn)
+	for attempt = 1, 5 do
+		if not inMemory then
+			local waited = 0
+			while DataStoreService:GetRequestBudgetForRequestType(BUDGET[kind]) < 1 and waited < 10 do
+				task.wait(0.5)
+				waited += 0.5
+			end
+		end
+		local ok, a, b = pcall(fn)
+		if ok then
+			return true, a, b
+		end
+		warn(`[PlayerData] {label} failed (attempt {attempt} of 5): {a}`)
+		if attempt < 5 then
+			task.wait(2 ^ (attempt - 1))
+		end
+	end
+	return false
+end
+
+-- ---------- the player's world: a bitset of restored cells per zone ----------
+local ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+local ENC, DEC = {}, {}
+for index = 1, 64 do
+	ENC[index - 1] = ALPHABET:sub(index, index)
+	DEC[ALPHABET:byte(index)] = index - 1
+end
+
+local function encode(buf)
+	local n = buffer.len(buf)
+	local out = table.create(math.ceil(n / 3))
+	for i = 0, n - 1, 3 do
+		local a = buffer.readu8(buf, i)
+		local b = if i + 1 < n then buffer.readu8(buf, i + 1) else 0
+		local c = if i + 2 < n then buffer.readu8(buf, i + 2) else 0
+		local v = a * 65536 + b * 256 + c
+		out[#out + 1] = ENC[v // 262144 % 64] .. ENC[v // 4096 % 64] .. (if i + 1 < n then ENC[v // 64 % 64] else "=") .. (if i + 2 < n then ENC[v % 64] else "=")
+	end
+	return table.concat(out)
+end
+
+local function decodeInto(text, buf)
+	local n = buffer.len(buf)
+	local at = 0
+	for i = 1, #text - 3, 4 do
+		local c1, c2, c3, c4 = text:byte(i, i + 3)
+		local v = (DEC[c1] or 0) * 262144 + (DEC[c2] or 0) * 4096 + (DEC[c3] or 0) * 64 + (DEC[c4] or 0)
+		for shift, byte in { v // 65536 % 256, v // 256 % 256, v % 256 } do
+			if at < n and not (shift == 2 and c3 == 61) and not (shift == 3 and c4 == 61) then
+				buffer.writeu8(buf, at, byte)
+			end
+			at += 1
+		end
+	end
+end
+
+local zoneSize = {}
+for index, def in Config.Restore.Zones do
+	local cols = math.floor((def.max.X - def.min.X) / CELL)
+	local rows = math.floor((def.max.Y - def.min.Y) / CELL)
+	zoneSize[index] = { cols = cols, rows = rows, id = def.id }
+end
+
+local function emptyCells()
+	local cells = {}
+	for index, size in zoneSize do
+		cells[index] = buffer.create(math.ceil(size.cols * size.rows / 8))
+	end
+	return cells
+end
+
+local function bitAt(index, column, row)
+	local size = zoneSize[index]
+	local bit = column * size.rows + row
+	return bit // 8, bit % 8
+end
+
+local function hasCell(cells, index, column, row)
+	local buf = cells[index]
+	if not buf then
+		return false
+	end
+	local byte, bit = bitAt(index, column, row)
+	return byte < buffer.len(buf) and bit32.btest(buffer.readu8(buf, byte), bit32.lshift(1, bit))
+end
+
+local function setCell(cells, index, column, row)
+	local buf = cells[index]
+	if not buf then
+		return
+	end
+	local byte, bit = bitAt(index, column, row)
+	if byte < buffer.len(buf) then
+		buffer.writeu8(buf, byte, bit32.bor(buffer.readu8(buf, byte), bit32.lshift(1, bit)))
+	end
+end
+
+-- ---------- reading and writing a player ----------
+local function fresh()
+	return { schema = SCHEMA, coins = 0, owns = {}, upgrades = {}, water = {}, stats = {}, areas = {}, pending = {}, codes = {}, worlds = {}, thunderBottles = {}, thunderReceipts = {}, progress = {} }
+end
+
+-- Brings an older save up to the current schema. Schema 1 kept one world at the top level (cells, springs): it
+-- becomes save slot 1.
+local function migrate(data)
+	data.schema = data.schema or 1
+	if data.schema < 2 then
+		data.worlds = type(data.worlds) == "table" and data.worlds or {}
+		if data.worlds["1"] == nil and (type(data.cells) == "table" or type(data.springs) == "table") then
+			data.worlds["1"] = { cells = data.cells or {}, springs = data.springs or {}, lastPlayed = data.savedAt }
+		end
+		data.cells, data.springs = nil, nil
+		data.schema = 2
+	end
+	for key, value in fresh() do
+		if data[key] == nil then
+			data[key] = value
+		end
+	end
+	-- Replaced tools: a save that owns the old tool owns the new one, with its upgrades and water.
+	-- (2026-12-05, owner: "change the name ingame and in scripts to Terraformer") Sprinkler -> Terraformer.
+	-- (2026-12-07, owner: "replace the high-pressure tool with these dual guns") WaterBlaster -> DualWaterGuns.
+	for old, new in { Sprinkler = "Terraformer", WaterBlaster = "DualWaterGuns" } do
+		if data.owns[old] then
+			data.owns[new], data.owns[old] = true, nil
+		end
+		for _, stat in { "Capacity", "Power", "Speed" } do
+			local level = data.upgrades[old .. "_" .. stat]
+			if level ~= nil then
+				data.upgrades[new .. "_" .. stat] = math.max(level, data.upgrades[new .. "_" .. stat] or 0)
+				data.upgrades[old .. "_" .. stat] = nil
+			end
+		end
+		if data.water[old] ~= nil then
+			data.water[new], data.water[old] = data.water[old], nil
+		end
+		if data.equipped == old then
+			data.equipped = new
+		end
+	end
+	return data
+end
+
+-- What is saved now, from the player's attributes and the session.
+local function snapshot(player, session)
+	local data = fresh()
+	data.coins = player:GetAttribute("Coins") or 0
+	for name, value in player:GetAttributes() do
+		if name:sub(1, 5) == "Owns_" and value == true then
+			data.owns[name:sub(6)] = true
+		elseif name:sub(1, 3) == "Up_" and type(value) == "number" and value > 0 then
+			data.upgrades[name:sub(4)] = value
+		elseif name:sub(1, 5) == "Code_" and value == true then
+			data.codes[name:sub(6)] = true
+		end
+	end
+	for _, stat in Config.Stats do
+		data.stats[stat.key] = player:GetAttribute(stat.key) or 0
+	end
+	-- (2026-12-06) Thunder Cloud bottles: each one's variant, in order, and the purchases already granted
+	data.thunderBottles = ThunderBottle.decode(player:GetAttribute("ThunderBottles"))
+	for receipt in string.gmatch(player:GetAttribute("ThunderReceipts") or "", "[^,]+") do
+		table.insert(data.thunderReceipts, receipt)
+	end
+	-- (2026-12-06) Progress's record; if it is not in play yet, the saved one is kept as it was loaded
+	data.progress = Progress.snapshot(player) or session.progress or {}
+	data.water = Tools.waterOf(player)
+	data.equipped = Tools.heldId(player)
+	for id in Areas.areasOf(player) do
+		data.areas[id] = true
+	end
+	for id in Areas.pendingOf(player) do
+		data.pending[id] = true
+	end
+	-- every slot is kept as loaded; the world played here is written into its slot by its owner only
+	for key, world in session.worlds or {} do
+		data.worlds[key] = world
+	end
+	if session.owner then
+		local world = { cells = {}, springs = {}, lastPlayed = os.time(), green = workspace:GetAttribute("DesertGreen") or 0 }
+		for id in session.springs do
+			world.springs[id] = true
+		end
+		for index, buf in session.cells do
+			world.cells[zoneSize[index].id] = encode(buf)
+		end
+		data.worlds[tostring(session.slot)] = world
+	end
+	data.savedAt = os.time()
+	return data
+end
+
+-- Puts a loaded save into play. Anything earned while it loaded is kept (added on top).
+local function apply(player, session, data)
+	player:SetAttribute("Coins", (player:GetAttribute("Coins") or 0) + (tonumber(data.coins) or 0))
+	for _, stat in Config.Stats do
+		player:SetAttribute(stat.key, (player:GetAttribute(stat.key) or 0) + (tonumber(data.stats[stat.key]) or 0))
+	end
+	for name, level in data.upgrades do
+		if type(level) == "number" then
+			player:SetAttribute("Up_" .. name, math.clamp(math.floor(level), 0, Config.Upgrades.MaxLevel))
+		end
+	end
+	for id in data.owns do
+		if Config.Tools[id] then
+			player:SetAttribute("Owns_" .. id, true)
+			Tools.give(player, id)
+		end
+	end
+	for id, amount in data.water do
+		if Config.Tools[id] and type(amount) == "number" then
+			Tools.setWater(player, id, amount)
+		end
+	end
+	-- areas saved before rewards were claimed in the journal are in `areas`: their reward was already given
+	for id in data.areas do
+		Areas.giveArea(player, id, false, "claimed")
+	end
+	for id in data.pending do
+		Areas.giveArea(player, id, false, "ready")
+	end
+	for code in data.codes do
+		if type(code) == "string" then
+			player:SetAttribute("Code_" .. code, true)
+		end
+	end
+	-- (2026-12-06) saved Thunder Cloud bottles first, then any bought while the save loaded; receipts merged likewise
+	local bottles = ThunderBottle.decode(if type(data.thunderBottles) == "table" then table.concat(data.thunderBottles, ",") else "")
+	for _, variant in ThunderBottle.decode(player:GetAttribute("ThunderBottles")) do
+		table.insert(bottles, variant)
+	end
+	player:SetAttribute("ThunderBottles", ThunderBottle.encode(bottles))
+	local receipts = {}
+	for _, receipt in if type(data.thunderReceipts) == "table" then data.thunderReceipts else {} do
+		if type(receipt) == "string" then
+			table.insert(receipts, receipt)
+		end
+	end
+	for receipt in string.gmatch(player:GetAttribute("ThunderReceipts") or "", "[^,]+") do
+		if not table.find(receipts, receipt) then
+			table.insert(receipts, receipt)
+		end
+	end
+	while #receipts > 30 do
+		table.remove(receipts, 1)
+	end
+	player:SetAttribute("ThunderReceipts", table.concat(receipts, ","))
+	Tools.refreshCapacity(player)
+	session.worlds = data.worlds
+	-- (2026-12-06) achievements, titles, daily goals: the hidden springs found in any of the player's worlds count
+	session.progress = data.progress
+	local found = {}
+	for _, world in if type(data.worlds) == "table" then data.worlds else {} do
+		if type(world) == "table" and type(world.springs) == "table" then
+			for id, value in world.springs do
+				found[id] = value
+			end
+		end
+	end
+	Progress.load(player, data.progress, found)
+	if type(data.equipped) == "string" and Config.Tools[data.equipped] then
+		task.spawn(function()
+			for _ = 1, 20 do
+				if Tools.equip(player, data.equipped) then
+					break
+				end
+				task.wait(0.5)
+			end
+		end)
+	end
+	session.countedCells = player:GetAttribute("StatCells") or 0
+	if not session.owner then
+		return -- a party member: the world here is the leader's
+	end
+	local world = data.worlds[tostring(session.slot)]
+	world = if type(world) == "table" then world else {}
+	local springs = type(world.springs) == "table" and world.springs or {}
+	local cells = type(world.cells) == "table" and world.cells or {}
+	for id in springs do
+		session.springs[id] = true
+	end
+	Springs.revealSaved(springs)
+	for index, size in zoneSize do
+		local text = cells[size.id]
+		if type(text) == "string" and #text > 0 then
+			local saved = buffer.create(buffer.len(session.cells[index]))
+			decodeInto(text, saved)
+			for at = 0, buffer.len(saved) - 1 do
+				buffer.writeu8(session.cells[index], at, bit32.bor(buffer.readu8(session.cells[index], at), buffer.readu8(saved, at)))
+			end
+		end
+	end
+	-- The world comes back on this server, nearest to them first (yields while it rebuilds).
+	task.spawn(Restore.restoreSaved, function(index, column, row)
+		return hasCell(session.cells, index, column, row)
+	end, function()
+		local character = player.Character
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if root then
+			return root.Position
+		end
+		local spawn = workspace:FindFirstChildWhichIsA("SpawnLocation", true)
+		return spawn and spawn.Position
+	end)
+end
+
+local function load(player, session)
+	if not storesOpen() then
+		return nil
+	end
+	local key = KEY_PREFIX .. player.UserId
+	for attempt = 1, LOCK_WAIT.tries + 1 do
+		local data, locked
+		local ok = try("load " .. key, "update", function()
+			playerStore:UpdateAsync(key, function(old)
+				old = migrate(old or fresh())
+				local lock = old.lock
+				locked = lock ~= nil and lock.job ~= game.JobId and os.time() - (lock.time or 0) < LOCK_STALE and attempt <= LOCK_WAIT.tries
+				if locked then
+					return nil -- leave it: another server is still saving this player
+				end
+				old.lock = { job = game.JobId, time = os.time() }
+				data = old
+				return old
+			end)
+		end)
+		if not ok then
+			return nil
+		end
+		if not locked then
+			return data
+		end
+		task.wait(LOCK_WAIT.seconds)
+		if not player.Parent then
+			return nil
+		end
+	end
+	return nil
+end
+
+local function save(player, leaving)
+	local session = sessions[player]
+	if not session or not session.loaded or session.left then
+		return false
+	end
+	if session.saving then
+		-- An autosave is still running. A leaving save waits for it, then saves again (with what came since) and
+		-- releases the lock; another autosave just skips.
+		if not leaving then
+			return false
+		end
+		local started = os.clock()
+		while session.saving and os.clock() - started < LEAVE_WAIT do
+			task.wait(0.2)
+		end
+		if session.saving then
+			return false
+		end
+	end
+	session.saving = true
+	local key = KEY_PREFIX .. player.UserId
+	local data = snapshot(player, session)
+	data.lock = if leaving then nil else { job = game.JobId, time = os.time() }
+	local wrote = false
+	local ok = try("save " .. key, "update", function()
+		playerStore:UpdateAsync(key, function(old)
+			if old and old.lock and old.lock.job ~= game.JobId then
+				return nil -- another server has taken this player over; do not write over it
+			end
+			wrote = true
+			return data
+		end)
+	end)
+	session.saving = false
+	if not ok or not wrote then
+		return false
+	end
+	if leaving then
+		session.left = true -- the lock is released; nothing more is written from this server
+	end
+	-- The all-time numbers: this player's total, and what was added to everyone's.
+	local cells = player:GetAttribute("StatCells") or 0
+	try("leaderboard " .. key, "sortedSet", function()
+		boardStore:SetAsync(tostring(player.UserId), math.floor(cells))
+	end)
+	local areas = 0
+	for _, list in { data.areas, data.pending } do
+		for _ in list do
+			areas += 1
+		end
+	end
+	try("areas board " .. key, "sortedSet", function()
+		areasStore:SetAsync(tostring(player.UserId), areas)
+	end)
+	try("water board " .. key, "sortedSet", function()
+		waterStore:SetAsync(tostring(player.UserId), math.floor(player:GetAttribute("StatWater") or 0))
+	end)
+	local added = cells - (session.countedCells or cells)
+	if added > 0 then
+		local counted = try("global cells", "update", function()
+			globalStore:UpdateAsync("cells", function(total)
+				return (tonumber(total) or 0) + added
+			end)
+		end)
+		if counted then
+			session.countedCells = cells
+		end
+	end
+	return true
+end
+
+-- ---------- the session ----------
+-- Loads the player's save into the session. Returns whether it loaded.
+local function tryLoad(player, session)
+	if session.loaded or session.loading then
+		return session.loaded
+	end
+	session.loading = true
+	local data = load(player, session)
+	session.loading = false
+	if not player.Parent or sessions[player] ~= session then
+		return false
+	end
+	if data then
+		apply(player, session, data)
+		session.loaded = true
+		player:SetAttribute("DataLoaded", true)
+		return true
+	end
+	return false
+end
+
+local function onPlayer(player)
+	local party = Party.fromPlayer(player)
+	local session = {
+		loaded = false, loading = false, cells = emptyCells(), springs = {}, countedCells = 0,
+		owner = party == nil or party.leader == player.UserId,
+		slot = if party then party.slot else 1,
+	}
+	sessions[player] = session
+	player:SetAttribute("DataLoaded", false)
+	if not tryLoad(player, session) and player.Parent and sessions[player] == session then
+		events.Feedback:FireClient(player, "nosave")
+	end
+end
+
+-- Counts the cells in a player's world (for checks).
+local function countCells(cells)
+	local total = 0
+	for _, buf in cells do
+		for at = 0, buffer.len(buf) - 1 do
+			local byte = buffer.readu8(buf, at)
+			while byte > 0 do
+				total += byte % 2
+				byte //= 2
+			end
+		end
+	end
+	return total
+end
+
+-- Studio-only test hook (ServerStorage.PlayerDataDebug, a BindableFunction; clients cannot reach it; not made on live servers):
+--   ("status", player) -> a summary; ("save", player) -> saved?; ("rejoin", player) saves the player as if they left,
+--   wipes their progress from the server, and loads it back as if they joined again; returns before and after;
+--   ("party", player, data) pretends this server was made for a party (save slots); ("water", player, position,
+--   radius) restores ground there as the player.
+local function summary(player)
+	local session = sessions[player]
+	local owns, ups = 0, 0
+	for name, value in player:GetAttributes() do
+		if name:sub(1, 5) == "Owns_" and value == true then
+			owns += 1
+		elseif name:sub(1, 3) == "Up_" then
+			ups += value
+		end
+	end
+	local springs = 0
+	for _ in (session and session.springs or {}) do
+		springs += 1
+	end
+	local areas = 0
+	for _ in Areas.areasOf(player) do
+		areas += 1
+	end
+	return string.format("owner=%s slot=%s ", tostring(session and session.owner), tostring(session and session.slot)) .. string.format("loaded=%s memory=%s coins=%d tools=%d upgradeLevels=%d cells=%d statCells=%d pours=%d springs=%d areas=%d areaBonus=%d held=%s",
+		tostring(session and session.loaded), tostring(inMemory), player:GetAttribute("Coins") or 0, owns, ups,
+		session and countCells(session.cells) or -1, player:GetAttribute("StatCells") or 0, player:GetAttribute("StatPours") or 0,
+		springs, areas, player:GetAttribute("AreaBonus") or 0, tostring(Tools.heldId(player)))
+end
+
+local function debugHook()
+	local hook = Instance.new("BindableFunction")
+	hook.Name = "PlayerDataDebug"
+	hook.OnInvoke = function(command, player, extra, radius)
+		if typeof(player) ~= "Instance" or not player:IsA("Player") then
+			return "no player"
+		end
+		if command == "party" then
+			-- ("party", player, { leader, slot, members } or nil): pretend this server was made for that party
+			Party.setForTest(extra)
+			return "party " .. (if Party.get() then `leader {Party.get().leader} slot {Party.get().slot}` else "none")
+		elseif command == "water" then
+			-- ("water", player, position, radius): water lands there as if poured by the player
+			return Restore.water(extra, radius or 3, player)
+		elseif command == "status" then
+			return summary(player)
+		elseif command == "save" then
+			return save(player, false)
+		elseif command == "rejoin" then
+			local before = summary(player)
+			if not save(player, true) then
+				return "save failed: " .. before
+			end
+			sessions[player] = nil
+			for name in player:GetAttributes() do
+				if name == "Coins" or name:sub(1, 5) == "Owns_" or name:sub(1, 3) == "Up_" or name:sub(1, 5) == "Code_" or name:sub(1, 4) == "Stat" then
+					player:SetAttribute(name, if name:sub(1, 5) == "Owns_" or name:sub(1, 3) == "Up_" or name:sub(1, 5) == "Code_" then nil else 0)
+				end
+			end
+			Areas.forget(player)
+			local wiped = summary(player)
+			onPlayer(player)
+			return "BEFORE " .. before .. "\nWIPED  " .. wiped .. "\nAFTER  " .. summary(player)
+		end
+		return "unknown command"
+	end
+	hook.Parent = game:GetService("ServerStorage")
+end
+
+function PlayerData.start(waterEvents)
+	events = waterEvents
+	local opened = openStores()
+	if RunService:IsStudio() then
+		debugHook() -- test commands exist in Studio only
+	end
+	-- Stores that could not be opened, and players whose save did not load, are tried again every RELOAD seconds.
+	task.spawn(function()
+		while true do
+			task.wait(RELOAD)
+			if not opened then
+				opened = openStores()
+			end
+			if opened then
+				for player, session in sessions do
+					if not session.loaded and not session.loading and player.Parent then
+						task.spawn(function()
+							if tryLoad(player, session) then
+								events.Feedback:FireClient(player, "loaded")
+							end
+						end)
+					end
+				end
+			end
+		end
+	end)
+	-- Every cell a player restores goes into their own world; every spring they find is remembered.
+	-- Every cell restored goes into the world being played: on a party server the leader's slot, otherwise the
+	-- restorer's own slot 1. Springs found likewise.
+	local function worldOf(player)
+		local party = Party.get()
+		if party then
+			local leader = Players:GetPlayerByUserId(party.leader)
+			return leader and sessions[leader]
+		end
+		return sessions[player]
+	end
+	Restore.onRestored(function(player, index, column, row, areaId)
+		local session = worldOf(player)
+		if session then
+			setCell(session.cells, index, column, row)
+		end
+		Progress.cell(player, areaId) -- (2026-12-06) "restore grass in 3 different areas"
+	end)
+	Springs.onFound(function(player, id)
+		local session = worldOf(player)
+		if session then
+			session.springs[id] = true
+		end
+		Progress.springFound(player, id)
+	end)
+	Players.PlayerAdded:Connect(onPlayer)
+	for _, player in Players:GetPlayers() do
+		task.spawn(onPlayer, player)
+	end
+	Players.PlayerRemoving:Connect(function(player)
+		save(player, true)
+		sessions[player] = nil
+	end)
+	game:BindToClose(function()
+		local pending = 0
+		for _, player in Players:GetPlayers() do
+			pending += 1
+			task.spawn(function()
+				save(player, true)
+				pending -= 1
+			end)
+		end
+		local started = os.clock()
+		while pending > 0 and os.clock() - started < 25 do
+			task.wait(0.2)
+		end
+	end)
+	task.spawn(function()
+		while true do
+			task.wait(AUTOSAVE)
+			for _, player in Players:GetPlayers() do
+				task.spawn(save, player, false)
+				task.wait(1)
+			end
+		end
+	end)
+	task.spawn(function()
+		while true do
+			local ok, total = false, nil
+			if storesOpen() then
+				ok, total = try("global read", "get", function()
+					return globalStore:GetAsync("cells")
+				end)
+			end
+			if ok then
+				workspace:SetAttribute("GlobalRestored", tonumber(total) or 0)
+			end
+			task.wait(GLOBAL_REFRESH)
+		end
+	end)
+end
+
+-- For the leaderboard board: the top `count` restorers of all time, { { userId, cells } }.
+function PlayerData.top(count)
+	if not storesOpen() then
+		return {}
+	end
+	local ok, pages = try("leaderboard read", "sorted", function()
+		return boardStore:GetSortedAsync(false, count)
+	end)
+	local rows = {}
+	if ok and pages then
+		for _, entry in pages:GetCurrentPage() do
+			table.insert(rows, { userId = tonumber(entry.key), cells = entry.value })
+		end
+	end
+	return rows
+end
+
+-- For testing and the admin panel: save one player now.
+PlayerData.save = save
+-- (2026-12-06) true once this player's save has loaded (purchases wait for it, so nothing is granted onto a save
+-- that is not in play yet)
+function PlayerData.isLoaded(player)
+	local session = sessions[player]
+	return session ~= nil and session.loaded == true and not session.left
+end
+PlayerData.inMemory = function()
+	return inMemory
+end
+
+return PlayerData

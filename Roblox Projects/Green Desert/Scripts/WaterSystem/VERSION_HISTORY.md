@@ -1,6 +1,15 @@
 # WaterSystem — Version History
 
-## WaterSystem_V15 — 2026-12-07 (CURRENT)
+## WaterSystem_V16 — 2026-12-09 (CURRENT)
+- Dual Water Guns replace the High-Pressure Blaster (alternating server-decided fire, save migration, two-handed pose); the
+  six new Blender tool models wired in (guns, jug, backpack sprayer, bucket, watering can; bottle via ItemsKit); the Magic
+  Water Staff as a future Robux item (OASIS AWAKENING effects, idle orb, hold pose, pass-tool giving, orb spin joint).
+- Changed 9 scripts, added 3 (DualGunsPose, MagicStaffIdle, MagicStaffFX); the other 26 are unchanged from V15.
+- Approved: "approved" (2026-12-07, the six tool models) and "make this for a robux item for the future than approve everything and upload to github" (2026-12-09, the staff and everything else).
+- All 38 files match Studio by git blob checksum. Not verified: a real phone, two players at once.
+- Previous version preserved in `ARCHIVE/WaterSystem_V15/`.
+
+## WaterSystem_V15 — 2026-12-07 (archived)
 - Goals and analytics: trees, refills, tool use, pours, areas, springs, restore coins, tool purchases and codes now report to Progress (Progress_V1) and Analytics (Analytics_V1).
 - Changed 10 scripts: Restore, PlayerData, Use, Tools, Areas, Codes, Sources, Shop, Springs, Run. The other 25 are unchanged from V14.
 - Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". The 10 changed files match Studio by length and checksum. The 25 unchanged files were not re-read from Studio this round.
