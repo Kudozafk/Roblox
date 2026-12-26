@@ -16,7 +16,7 @@
 | Green Desert | WorldAtmosphere | WorldAtmosphere_V4 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/WorldAtmosphere/CURRENT/ |
 | Green Desert | DesertVillager | DesertVillager_V3 | 2026-12-05 | Roblox Projects/Green Desert/NPCs/DesertVillager/CURRENT/ |
 | Green Desert | SecurityFixes | SecurityFixes_V1 (its CamelRide file is superseded by CamelRide_V1) | 2026-11-28 | Roblox Projects/Green Desert/Scripts/SecurityFixes/CURRENT/ |
-| Green Desert | CamelRide | CamelRide_V5 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/CamelRide/CURRENT/ |
+| Green Desert | CamelRide | CamelRide_V6 | 2026-12-26 | Roblox Projects/Green Desert/Scripts/CamelRide/CURRENT/ |
 | Green Desert | DesertMap | DesertMap_V3 | 2026-12-06 | Roblox Projects/Green Desert/Maps/DesertMap/CURRENT/ |
 | Green Desert | Colosseum | Colosseum_V1 | 2026-12-03 | Roblox Projects/Green Desert/Maps/Colosseum/CURRENT/ |
 | Green Desert | RuinTextures | RuinTextures_V1 | 2026-12-03 | Roblox Projects/Green Desert/Maps/RuinTextures/CURRENT/ |
@@ -40,3 +40,4 @@
 | Green Desert | MagicWaterStaff | MagicWaterStaff_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/MagicWaterStaff/CURRENT/ |
 | Green Desert | FlyingWateringDrone | FlyingWateringDrone_V1 | 2026-12-25 | Roblox Projects/Green Desert/Models/FlyingWateringDrone/CURRENT/ |
 | Green Desert | WaterJetpack | WaterJetpack_V1 | 2026-12-25 | Roblox Projects/Green Desert/Models/WaterJetpack/CURRENT/ |
+| Green Desert | WaterCamel | WaterCamel_V1 | 2026-12-26 | Roblox Projects/Green Desert/Models/WaterCamel/CURRENT/ |

@@ -1,49 +1,41 @@
-# CamelRide — SPEC (V5, CURRENT)
+# CamelRide — SPEC (V6, CURRENT)
 
-## What changed in V5 (2026-12-07)
-Changed from V4 (1 file): `ServerScriptService.CamelRide` logs each ride at the seat (`Analytics.camelRide`).
-**Dependency added:** `ServerScriptService.Analytics` (Analytics_V1).
-Folder `CamelRide_V5/` holds the exact Studio source of the changed file; the other 3 are the V4 copies, unchanged.
-
-## What changed in V4 (2026-12-06)
-Changed from V3: spawn beside the tent, Robux sign and Buy prompt, water skin, footfall sounds, `Persistent` camel model (StreamingEnabled).
-Folder `CamelRide_V5/` holds the exact Studio source (file names are Studio paths).
-
-
-**What it is:** the rideable camel, now the rigged Blender camel with its own animations. Exact Studio source in `CamelRide_V5/`; each file name is its Studio path.
+**What it is:** everything that makes the rideable camel work: riding, animation, drinking, spraying, effects and sounds. The model
+is `Models/WaterCamel` (WaterCamel_V1). Exact Studio source in `CamelRide_V6/`; each file name is its Studio path.
 
 | File | Type | Role |
 |---|---|---|
-| `ServerScriptService.CamelRide.luau` | Script | Builds the camel from `ReplicatedStorage.Assets.Models.Camel` (4.5x scale), seats the rider, moves it with gaits, times the kneel, moves the rider's seat with the kneel |
-| `StarterPlayer.StarterPlayerScripts.Features.CamelRider.luau` | LocalScript | Rider controls (keyboard, gamepad, phone through the PlayerModule controls; Shift / full stick to gallop; Jump gets off), footsteps, bells, snorts, "Unlock Ride" prompt text |
-| `StarterPlayer.StarterPlayerScripts.Features.CamelAnimator.luau` | LocalScript | Plays the Blender clips on every rigged camel on the client (Idle / Walk / Trot / Gallop by the Gait attribute, rate from Speed, backwards when reversing, kneel from KneelAt), cross-fades 0.25 s, skips camels over 260 studs away |
-| `ReplicatedStorage.Shared.CamelAnim.luau` | ModuleScript | Loads the clip data (child folder `Data`), samples / blends poses, binds a rig (`rig`), poses bones (`apply`), world position of a bone (`boneWorld`), kneel timing (`kneelLength`, `kneelPose`) |
+| `ServerScriptService.CamelRide` | Script | Spawns the camel beside the tent, seats the rider, moves it, times the kneel |
+| `ServerScriptService.Camel.CamelReserve` | ModuleScript | The camel's water: gives it to the rider, finds water in reach of the muzzle, drinking, spray build-up and origin |
+| `ReplicatedStorage.Shared.Camel.CamelConfig` | ModuleScript | Every setting: refill, spray timing, effect switches, colours, sounds, size |
+| `ReplicatedStorage.Shared.Camel.CamelSignals` | ModuleScript | The animation events on each screen |
+| `ReplicatedStorage.Shared.Camel.CamelVFX`, `CamelSFX` | ModuleScripts | Effects and sounds |
+| `ReplicatedStorage.Shared.CamelAnim` | ModuleScript | Loads the clips, samples and blends poses, poses the bones |
+| `ReplicatedStorage.Shared.CamelAnim.Data.*` | 14 ModuleScripts | Rest pose and 13 clips made in Blender (children of the folder `CamelAnim.Data`) |
+| `Features.CamelAnimator`, `Features.CamelEffects` | LocalScripts | Pose the camel and fire the events; answer them with effects and sounds |
+| `Features.CamelRider` | LocalScript | Rider controls and the Ride prompt text |
 
-## Behaviour
-- Spawns on the stone bridge centre line at the landing, (308, 0, 227), facing back at the island; walks head first along its LookVector. (V3: moved from (292, 0, 247), which was off the bridge.)
-- `SCALE = 4.5` (V3; V2 was 2). Owner: "increase camel size", then "make him 1.5 times bigger".
-- Gaits: trot 18, gallop 32, back 7 studs/s; accel 16, brake 30; turn 95 deg/s (slower at a gallop). Attributes for clients: `Riding`, `Speed`, `Gait` (Stand / Walk / Trot / Gallop), `Reverse`, `KneelAt`.
-- Kneels for a rider getting on or off (Sit sped up 2.6x, 0.35 s rest, StandUp); the seat follows the saddle down and up.
-- Rider seat: the Blender `RiderSeat` bone is not in the exported Roblox rig (no skin weights), so the seat uses the `Saddle` bone when `RiderSeat` is missing (fix 2026-12-02; before it the script errored and nobody could ride).
-- Collision unchanged from V1: Blockcast sweep with slide, steps up to 3 studs, deep water blocks it, turn probe.
-- Behind the Camel Rider game pass (`Shared.Monetization`, pass "Camel"): pressing Ride without it opens the purchase; a buyer standing by the camel is seated straight away; ownership is re-checked once with `UserOwnsGamePassAsync`.
-- Input remote `GameEvents.CamelInput` (throttle, steer, gallop): numbers only, NaN rejected, only the current rider.
-- One-line lobby guard at the top of every script.
+## What changed in V6 (2026-12-26, camel rework)
+- New model, rig and animations; `RiderSeat` is a real bone now, so the Saddle-bone fallback is gone.
+- The camel sprays from its own mouth (0.45 s build-up, 0.12 s while spraying on) instead of the rider holding a water skin.
+- Refilling is an animation: standing still at water it lowers its head and drinks 25% of the canister per gulp. It drinks only where
+  its muzzle reaches water, or beside a discovered hidden spring.
+- Footsteps and voice moved from CamelRider to CamelEffects with new sounds.
+- Edits to five water scripts: `Models/WaterCamel/CURRENT/WaterCamel_V1/EDITS_TO_GAME_SCRIPTS.md`.
 
-## Camel model (in the place file, not in this save)
-`ReplicatedStorage.Assets.Models.Camel` (attribute `Rigged = true`): 4 MeshParts with SurfaceAppearance, 38 Bones, AnimationController.
-- Camel_Body rbxassetid://88399168647107, Camel_Saddle rbxassetid://127967310984377, Camel_Bridle rbxassetid://90608712605943, Camel_Eyes rbxassetid://75918605162271 (texture rbxassetid://130985462587885).
-- Source on the owner's PC: `Roblox Projects/Green Desert/Camel/` (Blender_Source.blend, Camel.glb, Camel_Body.fbx, Camel_Textures.zip, Camel_Animations.fbx).
-
-## Animation data (in the place file, not in this save)
-`ReplicatedStorage.Shared.CamelAnim.Data`: 8 generated ModuleScripts (Rest, Idle, Walk, Trot, Gallop, Sit, SitIdle, StandUp; about 490 KB of keyframes) sampled from the Blender actions. The same data is on the PC as `Camel/CamelAnimData.rbxmx` (492,601 bytes); insert that file under `Shared.CamelAnim` to restore them.
+## Unchanged
+- Spawn beside the market tent (16, 0, -21) with the Robux sign and Buy prompt; size 4.5x; collision (Blockcast sweep with slide,
+  steps up to 3 studs, deep water blocks it); Camel Rider pass; `GameEvents.CamelInput` accepts numbers only, from the rider only.
+- Water numbers (`Shared.Water.Config`, `Tools.CamelWater`): 150 water, 10 a spray, range 30, radius 15, cooldown 0.5 s. The server checks
+  water, target, cooldown and radius (`Water.Use`).
 
 ## Dependencies
-- WaterSystem_V11 (`Shared.GameMode`), `Shared.Monetization` (game passes; not yet a saved asset), `Shared.World.WorldConfig` (sound IDs), `SoundService.Sfx` + `SfxKit`, DesertMap_V1 (ground it rides over).
+WaterCamel_V1, WaterSystem as in Studio on 2026-12-26 (newer than V16), Monetization, Analytics, PreLobby (`Shared.GameMode`).
 
 ## Verified / not verified
-- Verified 2026-12-02 in a Studio play test: the camel spawns at 2x, animates (idle, walk, trot, gallop, kneel), the rider sits on the saddle with the Saddle-bone fallback, no script errors.
-- Not verified: several riders at once, phones, the real game-pass purchase on a live server.
+- Verified in Studio play tests on 2026-12-26: Ride prompt, kneel, riding, galloping, drinking 30 to 150, no drinking on dry sand, four
+  sprays using 40 water and greening sand, the empty sound, getting off, no script errors.
+- Not verified: phones, several players at once, a real purchase, a live server.
 
 ## Fidelity
-- Native script source; each file matches Studio by length and git blob SHA-1 at save time. The model and the 8 data modules are not in this save (see above).
+Native script source; all 24 files match Studio by length and checksum at save time.

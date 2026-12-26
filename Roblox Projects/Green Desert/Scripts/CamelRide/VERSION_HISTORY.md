@@ -1,6 +1,13 @@
 # CamelRide — Version History
 
-## CamelRide_V5 — 2026-12-07 (CURRENT)
+## CamelRide_V6 — 2026-12-26 (CURRENT)
+- The camel rework: new model (WaterCamel_V1), 13 new animations, drinking with the muzzle at the water, spraying from the mouth,
+  a canister that shows the real water amount, new effects and 16 new sounds. Animation data is saved in the repo for the first time.
+- Changed 4 scripts, added 6 plus 14 animation data modules. Matches Studio by length and checksum.
+- Approved: "approved" (2026-12-26), after the Studio playtests listed in SPEC.md.
+- Previous version preserved in `ARCHIVE/CamelRide_V5/`.
+
+## CamelRide_V5 — 2026-12-07 (archived)
 - Analytics: each ride is logged at the seat (Analytics_V1).
 - Changed 1 script; the other 3 unchanged from V4.
 - Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". Matches Studio by length and checksum.
