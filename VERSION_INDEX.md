@@ -39,3 +39,4 @@
 | Green Desert | WateringCan | WateringCan_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WateringCan/CURRENT/ |
 | Green Desert | MagicWaterStaff | MagicWaterStaff_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/MagicWaterStaff/CURRENT/ |
 | Green Desert | FlyingWateringDrone | FlyingWateringDrone_V1 | 2026-12-25 | Roblox Projects/Green Desert/Models/FlyingWateringDrone/CURRENT/ |
+| Green Desert | WaterJetpack | WaterJetpack_V1 | 2026-12-25 | Roblox Projects/Green Desert/Models/WaterJetpack/CURRENT/ |

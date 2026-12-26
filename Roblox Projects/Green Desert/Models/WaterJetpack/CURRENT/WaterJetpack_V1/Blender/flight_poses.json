@@ -1,0 +1,1227 @@
+{
+ "STRAFE_RIGHT": {
+  "jet": [
+   1.18,
+   0.95,
+   0
+  ],
+  "bob": [
+   0.1,
+   0.5
+  ],
+  "pose": {
+   "Waist": [
+    0,
+    0,
+    6
+   ],
+   "LeftShoulder": [
+    4,
+    0,
+    -44
+   ],
+   "Root": [
+    -5,
+    0,
+    -20
+   ],
+   "RightElbow": [
+    26,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    -22,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    -16,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -16,
+    0,
+    0
+   ],
+   "RightHip": [
+    14,
+    0,
+    -4
+   ],
+   "RightShoulder": [
+    6,
+    0,
+    12
+   ],
+   "RightKnee": [
+    -30,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    16,
+    0,
+    0
+   ],
+   "Neck": [
+    4,
+    0,
+    12
+   ],
+   "LeftHip": [
+    2,
+    0,
+    -9
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    1,
+    1.4,
+    0.45,
+    0
+   ],
+   [
+    "RightHip",
+    1,
+    3,
+    0.5,
+    0
+   ],
+   [
+    "LeftHip",
+    1,
+    3,
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "STRAFE_LEFT": {
+  "jet": [
+   0.95,
+   1.18,
+   0
+  ],
+  "bob": [
+   0.1,
+   0.5
+  ],
+  "pose": {
+   "Waist": [
+    0,
+    0,
+    -6
+   ],
+   "RightKnee": [
+    -16,
+    0,
+    0
+   ],
+   "Root": [
+    -5,
+    0,
+    20
+   ],
+   "RightElbow": [
+    16,
+    0,
+    0
+   ],
+   "RightHip": [
+    2,
+    0,
+    9
+   ],
+   "Neck": [
+    4,
+    0,
+    -12
+   ],
+   "LeftKnee": [
+    -30,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    -22,
+    0,
+    0
+   ],
+   "RightShoulder": [
+    4,
+    0,
+    44
+   ],
+   "LeftShoulder": [
+    6,
+    0,
+    -12
+   ],
+   "LeftElbow": [
+    26,
+    0,
+    0
+   ],
+   "LeftHip": [
+    14,
+    0,
+    4
+   ],
+   "LeftAnkle": [
+    -16,
+    0,
+    0
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    1,
+    1.4,
+    0.45,
+    0
+   ],
+   [
+    "LeftHip",
+    1,
+    3,
+    0.5,
+    0
+   ],
+   [
+    "RightHip",
+    1,
+    3,
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "DESCEND": {
+  "jet": [
+   0.62,
+   0.62,
+   0
+  ],
+  "pose": {
+   "Waist": [
+    -3,
+    0,
+    0
+   ],
+   "LeftShoulder": [
+    2,
+    0,
+    -44
+   ],
+   "Root": [
+    3,
+    0,
+    0
+   ],
+   "RightElbow": [
+    28,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    -2,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    4,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -30,
+    0,
+    0
+   ],
+   "RightHip": [
+    26,
+    0,
+    5
+   ],
+   "RightShoulder": [
+    2,
+    0,
+    44
+   ],
+   "RightKnee": [
+    -42,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    28,
+    0,
+    0
+   ],
+   "Neck": [
+    -14,
+    0,
+    0
+   ],
+   "LeftHip": [
+    14,
+    0,
+    -5
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    3,
+    2,
+    0.4,
+    0
+   ],
+   [
+    "RightShoulder",
+    3,
+    5,
+    0.6,
+    0
+   ],
+   [
+    "LeftShoulder",
+    3,
+    5,
+    0.6,
+    0.4
+   ]
+  ]
+ },
+ "FLY_BACKWARD": {
+  "jet": [
+   1.05,
+   1.05,
+   -4
+  ],
+  "bob": [
+   0.1,
+   0.5
+  ],
+  "pose": {
+   "Waist": [
+    5,
+    0,
+    0
+   ],
+   "LeftShoulder": [
+    34,
+    0,
+    -24
+   ],
+   "Root": [
+    18,
+    0,
+    0
+   ],
+   "RightElbow": [
+    30,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    0,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    4,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -24,
+    0,
+    0
+   ],
+   "RightHip": [
+    26,
+    0,
+    4
+   ],
+   "RightShoulder": [
+    34,
+    0,
+    24
+   ],
+   "RightKnee": [
+    -32,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    30,
+    0,
+    0
+   ],
+   "Neck": [
+    -14,
+    0,
+    0
+   ],
+   "LeftHip": [
+    16,
+    0,
+    -4
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    3,
+    1.6,
+    0.4,
+    0
+   ],
+   [
+    "RightHip",
+    1,
+    3,
+    0.5,
+    0
+   ],
+   [
+    "LeftHip",
+    1,
+    3,
+    0.5,
+    0.5
+   ]
+  ]
+ },
+ "TAKEOFF": {
+  "jet": [
+   1.7,
+   1.7,
+   0
+  ],
+  "pose": {
+   "Waist": [
+    -4,
+    0,
+    0
+   ],
+   "LeftShoulder": [
+    2,
+    0,
+    -32
+   ],
+   "Root": [
+    -7,
+    0,
+    0
+   ],
+   "RightElbow": [
+    14,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    -20,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    -16,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -26,
+    0,
+    0
+   ],
+   "RightHip": [
+    22,
+    0,
+    2
+   ],
+   "RightShoulder": [
+    2,
+    0,
+    32
+   ],
+   "RightKnee": [
+    -40,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    14,
+    0,
+    0
+   ],
+   "Neck": [
+    15,
+    0,
+    0
+   ],
+   "LeftHip": [
+    12,
+    0,
+    -2
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    1,
+    1.2,
+    9,
+    0
+   ],
+   [
+    "RightShoulder",
+    3,
+    2,
+    7,
+    0
+   ],
+   [
+    "LeftShoulder",
+    3,
+    2,
+    7,
+    0.4
+   ]
+  ]
+ },
+ "FLY_FORWARD": {
+  "jet": [
+   1.15,
+   1.15,
+   16
+  ],
+  "bob": [
+   0.08,
+   0.8
+  ],
+  "pose": {
+   "Waist": [
+    -5,
+    0,
+    0
+   ],
+   "LeftShoulder": [
+    6,
+    0,
+    -13
+   ],
+   "Root": [
+    -50,
+    0,
+    0
+   ],
+   "RightElbow": [
+    12,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    -32,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    -32,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -26,
+    0,
+    0
+   ],
+   "RightHip": [
+    -3,
+    0,
+    2
+   ],
+   "RightShoulder": [
+    6,
+    0,
+    13
+   ],
+   "RightKnee": [
+    -14,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    12,
+    0,
+    0
+   ],
+   "Neck": [
+    38,
+    0,
+    0
+   ],
+   "LeftHip": [
+    5,
+    0,
+    -2
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    3,
+    1.6,
+    0.6,
+    0
+   ],
+   [
+    "Root",
+    1,
+    1.2,
+    0.8,
+    0.3
+   ],
+   [
+    "RightHip",
+    1,
+    4,
+    1.1,
+    0
+   ],
+   [
+    "LeftHip",
+    1,
+    4,
+    1.1,
+    0.5
+   ],
+   [
+    "RightKnee",
+    1,
+    4,
+    1.1,
+    0.15
+   ],
+   [
+    "LeftKnee",
+    1,
+    4,
+    1.1,
+    0.65
+   ],
+   [
+    "RightShoulder",
+    3,
+    3,
+    1.3,
+    0
+   ],
+   [
+    "LeftShoulder",
+    3,
+    3,
+    1.3,
+    0.3
+   ]
+  ]
+ },
+ "ASCEND": {
+  "jet": [
+   1.4,
+   1.4,
+   4
+  ],
+  "pose": {
+   "Waist": [
+    0,
+    0,
+    0
+   ],
+   "LeftShoulder": [
+    4,
+    0,
+    -11
+   ],
+   "Root": [
+    -9,
+    0,
+    0
+   ],
+   "RightElbow": [
+    8,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    -38,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    -38,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -16,
+    0,
+    0
+   ],
+   "RightHip": [
+    -3,
+    0,
+    1
+   ],
+   "RightShoulder": [
+    4,
+    0,
+    11
+   ],
+   "RightKnee": [
+    -10,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    8,
+    0,
+    0
+   ],
+   "Neck": [
+    16,
+    0,
+    0
+   ],
+   "LeftHip": [
+    1,
+    0,
+    -1
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    3,
+    1.2,
+    0.7,
+    0
+   ],
+   [
+    "RightHip",
+    1,
+    2.5,
+    0.9,
+    0
+   ],
+   [
+    "LeftHip",
+    1,
+    2.5,
+    0.9,
+    0.5
+   ]
+  ]
+ },
+ "SHARP_TURN_LEFT": {
+  "jet": [
+   0.8,
+   1.5,
+   8
+  ],
+  "pose": {
+   "Waist": [
+    -2,
+    8,
+    -5
+   ],
+   "RightKnee": [
+    -14,
+    0,
+    0
+   ],
+   "Root": [
+    -22,
+    6,
+    34
+   ],
+   "RightElbow": [
+    12,
+    0,
+    0
+   ],
+   "RightHip": [
+    -2,
+    0,
+    10
+   ],
+   "Neck": [
+    16,
+    14,
+    -18
+   ],
+   "LeftKnee": [
+    -36,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    -28,
+    0,
+    0
+   ],
+   "RightShoulder": [
+    4,
+    0,
+    56
+   ],
+   "LeftShoulder": [
+    8,
+    0,
+    -9
+   ],
+   "LeftElbow": [
+    34,
+    0,
+    0
+   ],
+   "LeftHip": [
+    16,
+    0,
+    4
+   ],
+   "LeftAnkle": [
+    -18,
+    0,
+    0
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    1,
+    1.2,
+    0.8,
+    0
+   ]
+  ]
+ },
+ "EMERGENCY_DESCENT": {
+  "jet": [
+   0.38,
+   0.38,
+   0
+  ],
+  "pose": {
+   "Waist": [
+    -8,
+    0,
+    0
+   ],
+   "LeftShoulder": [
+    6,
+    0,
+    -62
+   ],
+   "Root": [
+    6,
+    0,
+    0
+   ],
+   "RightElbow": [
+    20,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    -8,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    2,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -26,
+    0,
+    0
+   ],
+   "RightHip": [
+    22,
+    0,
+    6
+   ],
+   "RightShoulder": [
+    6,
+    0,
+    62
+   ],
+   "RightKnee": [
+    -44,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    20,
+    0,
+    0
+   ],
+   "Neck": [
+    -18,
+    0,
+    0
+   ],
+   "LeftHip": [
+    2,
+    0,
+    -6
+   ]
+  },
+  "sway": [
+   [
+    "RightShoulder",
+    3,
+    11,
+    1.5,
+    0
+   ],
+   [
+    "LeftShoulder",
+    3,
+    11,
+    1.5,
+    0.45
+   ],
+   [
+    "RightHip",
+    1,
+    9,
+    1.1,
+    0
+   ],
+   [
+    "LeftHip",
+    1,
+    9,
+    1.1,
+    0.5
+   ],
+   [
+    "Root",
+    3,
+    3,
+    0.7,
+    0
+   ]
+  ]
+ },
+ "HOVER": {
+  "jet": [
+   1,
+   1,
+   0
+  ],
+  "bob": [
+   0.16,
+   0.5
+  ],
+  "pose": {
+   "Waist": [
+    -2,
+    0,
+    0
+   ],
+   "LeftShoulder": [
+    5,
+    0,
+    -26
+   ],
+   "Root": [
+    -4,
+    0,
+    0
+   ],
+   "RightElbow": [
+    24,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    -24,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    -16,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -20,
+    0,
+    0
+   ],
+   "RightHip": [
+    17,
+    0,
+    3
+   ],
+   "RightShoulder": [
+    5,
+    0,
+    26
+   ],
+   "RightKnee": [
+    -34,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    24,
+    0,
+    0
+   ],
+   "Neck": [
+    5,
+    0,
+    0
+   ],
+   "LeftHip": [
+    3,
+    0,
+    -3
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    1,
+    1.6,
+    0.42,
+    0
+   ],
+   [
+    "Root",
+    3,
+    2,
+    0.31,
+    0.2
+   ],
+   [
+    "RightShoulder",
+    3,
+    5,
+    0.42,
+    0.1
+   ],
+   [
+    "LeftShoulder",
+    3,
+    5,
+    0.42,
+    0.55
+   ],
+   [
+    "RightHip",
+    1,
+    4,
+    0.36,
+    0
+   ],
+   [
+    "LeftHip",
+    1,
+    4,
+    0.36,
+    0.5
+   ],
+   [
+    "RightKnee",
+    1,
+    5,
+    0.36,
+    0.1
+   ],
+   [
+    "LeftKnee",
+    1,
+    5,
+    0.36,
+    0.6
+   ],
+   [
+    "Neck",
+    2,
+    3,
+    0.17,
+    0
+   ]
+  ]
+ },
+ "LANDING": {
+  "jet": [
+   0.5,
+   0.5,
+   0
+  ],
+  "pose": {
+   "Waist": [
+    -8,
+    0,
+    0
+   ],
+   "LeftShoulder": [
+    8,
+    0,
+    -32
+   ],
+   "Root": [
+    3,
+    0,
+    0
+   ],
+   "RightElbow": [
+    26,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    12,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    14,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -42,
+    0,
+    0
+   ],
+   "RightHip": [
+    30,
+    0,
+    3
+   ],
+   "RightShoulder": [
+    8,
+    0,
+    32
+   ],
+   "RightKnee": [
+    -48,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    26,
+    0,
+    0
+   ],
+   "Neck": [
+    -6,
+    0,
+    0
+   ],
+   "LeftHip": [
+    24,
+    0,
+    -3
+   ]
+  },
+  "sway": []
+ },
+ "SHARP_TURN_RIGHT": {
+  "jet": [
+   1.5,
+   0.8,
+   8
+  ],
+  "pose": {
+   "Waist": [
+    -2,
+    -8,
+    5
+   ],
+   "LeftShoulder": [
+    4,
+    0,
+    -56
+   ],
+   "Root": [
+    -22,
+    -6,
+    -34
+   ],
+   "RightElbow": [
+    34,
+    0,
+    0
+   ],
+   "LeftAnkle": [
+    -28,
+    0,
+    0
+   ],
+   "RightAnkle": [
+    -18,
+    0,
+    0
+   ],
+   "LeftKnee": [
+    -14,
+    0,
+    0
+   ],
+   "RightHip": [
+    16,
+    0,
+    -4
+   ],
+   "RightShoulder": [
+    8,
+    0,
+    9
+   ],
+   "RightKnee": [
+    -36,
+    0,
+    0
+   ],
+   "LeftElbow": [
+    12,
+    0,
+    0
+   ],
+   "Neck": [
+    16,
+    -14,
+    18
+   ],
+   "LeftHip": [
+    -2,
+    0,
+    -10
+   ]
+  },
+  "sway": [
+   [
+    "Root",
+    1,
+    1.2,
+    0.8,
+    0
+   ]
+  ]
+ }
+}
