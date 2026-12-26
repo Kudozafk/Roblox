@@ -1,6 +1,14 @@
 # MagicWaterStaff — Version History
 
-## MagicWaterStaff_V1 — 2026-12-09 (CURRENT)
+## MagicWaterStaff_V2 — 2026-12-26 (CURRENT)
+- New Blender model, 6 animations, original effects and 20 original sounds; new charged spell, the Verdant Oasis Seal (five orbs,
+  server-checked impacts, permanent green). Edits to five existing scripts. Can be tried in Studio; still locked for live players.
+- Owner request: "this staff will replace the staff already in the game". Approved: "approved" (2026-12-26), after the Studio
+  playtests listed in GUIDE.md.
+- Previous version: MagicWaterStaff_V1 (archived; its model and scripts are also in the place, in
+  `ServerStorage.Archive.MagicWaterStaff_V1`).
+
+## MagicWaterStaff_V1 — 2026-12-09 (archived)
 - The Magic Water Staff (future Robux item, pass MagicStaff not created yet): Blender model (asset 106648840010843) with the
   OASIS AWAKENING effects, idle orb, hold pose and sound set. Scripts in WaterSystem_V16 and Monetization_V2.
 - Approved: "approved" (2026-12-07, the six tool models) and "make this for a robux item for the future than approve everything and upload to github" (2026-12-09, the staff and everything else). Saved as a property list; the .blend, .fbx and .glb stay on the owner's PC.

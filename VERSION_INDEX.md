@@ -37,7 +37,7 @@
 | Green Desert | WaterBucket | WaterBucket_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WaterBucket/CURRENT/ |
 | Green Desert | HalfWaterBottle | HalfWaterBottle_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/HalfWaterBottle/CURRENT/ |
 | Green Desert | WateringCan | WateringCan_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WateringCan/CURRENT/ |
-| Green Desert | MagicWaterStaff | MagicWaterStaff_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/MagicWaterStaff/CURRENT/ |
+| Green Desert | MagicWaterStaff | MagicWaterStaff_V2 | 2026-12-26 | Roblox Projects/Green Desert/Models/MagicWaterStaff/CURRENT/ |
 | Green Desert | FlyingWateringDrone | FlyingWateringDrone_V1 | 2026-12-25 | Roblox Projects/Green Desert/Models/FlyingWateringDrone/CURRENT/ |
 | Green Desert | WaterJetpack | WaterJetpack_V1 | 2026-12-25 | Roblox Projects/Green Desert/Models/WaterJetpack/CURRENT/ |
 | Green Desert | WaterCamel | WaterCamel_V1 | 2026-12-26 | Roblox Projects/Green Desert/Models/WaterCamel/CURRENT/ |
