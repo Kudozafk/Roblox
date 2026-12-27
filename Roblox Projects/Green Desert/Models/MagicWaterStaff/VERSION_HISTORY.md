@@ -1,6 +1,11 @@
 # MagicWaterStaff — Version History
 
-## MagicWaterStaff_V2 — 2026-12-26 (CURRENT)
+## MagicWaterStaff_V3 — 2026-12-27 (CURRENT)
+- The charged spell's circles are twice as wide (radius 11 to 22 an orb). Nothing else changed.
+- Approved: "approve", then "Everything" when asked which work it covered (2026-12-27).
+- Previous version preserved in `ARCHIVE/MagicWaterStaff_V2/`.
+
+## MagicWaterStaff_V2 — 2026-12-26 (archived)
 - New Blender model, 6 animations, original effects and 20 original sounds; new charged spell, the Verdant Oasis Seal (five orbs,
   server-checked impacts, permanent green). Edits to five existing scripts. Can be tried in Studio; still locked for live players.
 - Owner request: "this staff will replace the staff already in the game". Approved: "approved" (2026-12-26), after the Studio

@@ -13,7 +13,7 @@
 | Green Desert | WaterToolsPanels | WaterToolsPanels_V1 (superseded by GameUI_V1) | 2026-11-27 | Roblox Projects/Green Desert/Scripts/WaterToolsPanels/CURRENT/ |
 | Green Desert | GameUI | GameUI_V8 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/GameUI/CURRENT/ |
 | Green Desert | RefillIndicator | RefillIndicator_V3 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/RefillIndicator/CURRENT/ |
-| Green Desert | WorldAtmosphere | WorldAtmosphere_V4 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/WorldAtmosphere/CURRENT/ |
+| Green Desert | WorldAtmosphere | WorldAtmosphere_V5 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/WorldAtmosphere/CURRENT/ |
 | Green Desert | DesertVillager | DesertVillager_V3 | 2026-12-05 | Roblox Projects/Green Desert/NPCs/DesertVillager/CURRENT/ |
 | Green Desert | SecurityFixes | SecurityFixes_V1 (its CamelRide file is superseded by CamelRide_V1) | 2026-11-28 | Roblox Projects/Green Desert/Scripts/SecurityFixes/CURRENT/ |
 | Green Desert | CamelRide | CamelRide_V6 | 2026-12-26 | Roblox Projects/Green Desert/Scripts/CamelRide/CURRENT/ |
@@ -37,7 +37,12 @@
 | Green Desert | WaterBucket | WaterBucket_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WaterBucket/CURRENT/ |
 | Green Desert | HalfWaterBottle | HalfWaterBottle_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/HalfWaterBottle/CURRENT/ |
 | Green Desert | WateringCan | WateringCan_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WateringCan/CURRENT/ |
-| Green Desert | MagicWaterStaff | MagicWaterStaff_V2 | 2026-12-26 | Roblox Projects/Green Desert/Models/MagicWaterStaff/CURRENT/ |
+| Green Desert | MagicWaterStaff | MagicWaterStaff_V3 | 2026-12-27 | Roblox Projects/Green Desert/Models/MagicWaterStaff/CURRENT/ |
 | Green Desert | FlyingWateringDrone | FlyingWateringDrone_V1 | 2026-12-25 | Roblox Projects/Green Desert/Models/FlyingWateringDrone/CURRENT/ |
 | Green Desert | WaterJetpack | WaterJetpack_V1 | 2026-12-25 | Roblox Projects/Green Desert/Models/WaterJetpack/CURRENT/ |
 | Green Desert | WaterCamel | WaterCamel_V1 | 2026-12-26 | Roblox Projects/Green Desert/Models/WaterCamel/CURRENT/ |
+| Green Desert | WornGear | WornGear_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/WornGear/CURRENT/ |
+| Green Desert | ToolBalance | ToolBalance_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/ToolBalance/CURRENT/ |
+| Green Desert | OasisLantern | OasisLantern_V1 | 2026-12-27 | Roblox Projects/Green Desert/Models/OasisLantern/CURRENT/ |
+| Green Desert | ScoutGoggles | ScoutGoggles_V1 | 2026-12-27 | Roblox Projects/Green Desert/Models/ScoutGoggles/CURRENT/ |
+| Green Desert | DesertSandBoots | DesertSandBoots_V1 | 2026-12-27 | Roblox Projects/Green Desert/Models/DesertSandBoots/CURRENT/ |

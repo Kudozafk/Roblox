@@ -1,6 +1,12 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V4 — 2026-12-06 (CURRENT)
+## WorldAtmosphere_V5 — 2026-12-27 (CURRENT)
+- Darker night, new moon and stars, a sandstorm that really hides the view, a hotter heatwave, stronger storm slowdown (6, or 12 with boots).
+- Cause fixed: Lighting had no Sky, so the Atmosphere never drew. Adds `Lighting.DesertSky`.
+- Approved: "approve", then "Everything" when asked which work it covered (2026-12-27). All 7 scripts match Studio by length and checksum.
+- Previous version preserved in `ARCHIVE/WorldAtmosphere_V4/`.
+
+## WorldAtmosphere_V4 — 2026-12-06 (archived)
 - Day 7 minutes, night 5 minutes (12 in all); storms are random every 15-23 minutes after a 10-minute calm buffer; walking players are slowed in a sandstorm.
 - Streaming: the market tent's night light is re-added whenever the tent streams in; the pond light finds `PondWaterSource` inside the persistent `WaterSources` model.
 - Approved: "approved" (2026-12-06), scope chosen as "Everything in Studio" (streaming plus all other unsaved work). Each file matches Studio by byte length and checksum. Not verified: a real phone, two players at once.

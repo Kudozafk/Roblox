@@ -1,4 +1,24 @@
-# WorldAtmosphere — SPEC (V4, CURRENT)
+# WorldAtmosphere — SPEC (V5, CURRENT)
+
+## What changed in V5 (2026-12-27)
+Folder `WorldAtmosphere_V5/` holds the exact Studio source (file names are Studio paths). Changed from V4: `WorldConfig`, `Atmosphere`,
+`WorldClient`, `Features.Revival`. New: `Build_DesertSky.luau`, `NightMoon/`.
+- **Lighting.DesertSky is required.** Lighting had no Sky, and without one the Atmosphere drew nothing, so earlier density, haze and glare numbers
+  never showed. By day they are now 0, which keeps the clear day as it looked.
+- **Night:** darker (brightness 2 to 1.3, exposure 0.4 to 0.05, ambient about half). **Moon:** own picture (image 72422186711333), size 34, 5,000 stars.
+- **Sandstorm:** density 0.83 with gusts, tan by day and dark at night, new streaks and sand clouds. Walk speed share 0.375 (6 of 16); boots give 12.
+- **Heatwave:** orange haze, bigger sun, bloom, sun rays, a burning screen edge that throbs, hot air wisps and embers. ReducedEffects drops most of it.
+- **Oasis Lantern:** its light takes 40% of the storm haze away on the wearer's screen.
+- The storm's sound is now the desert wind (the old one was not allowed to play). The clock stops while the Workspace attribute `ClockFrozen` is set (DEV panel).
+- `area.noRestore` became `area.alive`, the name `Water.Config` uses in Studio since 2026-12-22 (that Config is not saved in the repo yet).
+
+**Depends on:** WornGear_V1 (`Shared.Gear.GearConfig`), OasisLantern_V1, DesertSandBoots_V1, `Water.Config` as in Studio on 2026-12-27.
+**Verified (Studio Play):** speeds 16 / 6 / 12, all looks seen in captures, effects off again in clear weather, 60 fps on the owner's PC in the heatwave.
+**Not verified:** a phone, two players, ReducedEffects by eye, a weather starting on its own.
+Numbers in the older sections below are V4's or earlier where they differ from this list.
+
+---
+## Previous SPEC (V4)
 
 ## What changed in V4 (2026-12-06)
 Changed from V3: day/night lengths, storm timing with buffer, sandstorm slow, streaming-safe night lights.
