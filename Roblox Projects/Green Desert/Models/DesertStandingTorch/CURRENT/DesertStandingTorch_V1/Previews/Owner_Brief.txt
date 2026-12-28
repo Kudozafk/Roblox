@@ -1,0 +1,135 @@
+DESERT STANDING TORCH — BLENDER BUILD BRIEF
+============================================
+
+GOAL
+Create a tall, freestanding desert-themed torch that is planted directly into the ground. This is NOT a handheld torch. It should stand upright like an outdoor path marker, courtyard torch, or desert camp brazier. Use the accompanying reference image as the visual design guide.
+
+OVERALL SIZE AND SILHOUETTE
+- Approximate total height: 180 cm (6 ft), measured from the pointed bottom tip to the top of the iron fire basket.
+- Long vertical wooden post with a sharpened lower stake that penetrates the ground.
+- The lower point must be clearly visible in the modeling views, but partly buried when shown in a ground presentation render.
+- Keep the torch upright, stable-looking, and vertically aligned.
+- The upper fire basket is a compact iron cage/crown with pointed forged spikes.
+- Keep the silhouette readable from a distance.
+
+IMPORTANT DESIGN REQUIREMENT
+The torch must be a ground-planted standing prop:
+- No hand grip, no hand, no wall bracket, no base plate, and no tabletop stand.
+- The shaft continues down into a tapered, sharpened stake.
+- Add a reinforced metal collar/bands near the lower end to suggest durability.
+- In the main presentation render, show the pointed stake inserted into sandy desert ground, with a little sand gathered around the entry point.
+- In orthographic modeling views, show the entire pointed stake clearly.
+
+PRIMARY PARTS
+
+1. WOODEN POST / SHAFT
+- Approximate exposed shaft length: about 145–155 cm, with the remaining length forming the upper head assembly and lower ground stake; adjust proportions to match the reference silhouette.
+- Aged, dry, cracked hardwood.
+- Slightly irregular, weathered shape; avoid a perfectly smooth factory-made cylinder.
+- Add long grain grooves, chipped edges, small splits, dents, and darker worn areas.
+- Use sun-dried dark brown / burnt umber with warm exposed grain.
+- Keep the post straight enough to read as a stable standing object.
+
+2. LOWER GROUND SPIKE
+- Taper the bottom of the wooden post into a long, sharpened stake, or build a dark iron pointed sleeve over the end.
+- The tip should be narrow and clearly designed to push into dirt or sand.
+- Add a thick forged-iron collar above the point, secured with visible rivets.
+- Show scratches, dents, dark oxidation, and worn edges.
+- Do not add a flat foot or decorative floor stand.
+- For the ground render, bury only the bottom portion so the torch appears firmly planted.
+
+3. IRON FLAME BASKET
+- Dark forged-iron cage surrounding the flame at the top.
+- Build from several vertical bars and horizontal reinforcing bands.
+- Add pointed, irregular spear-like tips around the upper rim.
+- Include visible rivets/bolts at bar intersections.
+- Metal should look hand-forged, pitted, scratched, and oxidized, not clean or polished.
+- Leave enough open space between bars for the flame to read clearly.
+- Make the basket securely attached to the top of the wooden post.
+
+4. CLOTH AND LEATHER WRAPS
+- Layer rough, dusty fabric around the upper shaft below the iron head.
+- Include one or two longer hanging strips with faded geometric desert textile motifs.
+- Use frayed, torn, uneven edges and visible folds.
+- Add narrow leather straps and simple knots where they help secure the wraps.
+- Keep cloth shapes separate enough from the shaft to create readable layered depth.
+- Use dusty sand, faded rust red, and muted ochre.
+
+5. ROPE
+- Add coarse rope wound around the upper post beneath the fire basket.
+- Add a few smaller rope wraps at selected points if they improve the design.
+- Show twisted strands where practical.
+- Rope is dusty tan/brown, slightly frayed, and irregularly tensioned.
+
+6. METAL SHAFT BANDS
+- Add a few dark iron reinforcement bands around the post, including a substantial collar near the lower stake.
+- Use uneven forged edges, scratches, and raised rivets.
+- Do not make every band identical or perfectly aligned.
+
+7. FLAME
+- Create a stylized orange-yellow flame rising from inside the cage.
+- Use layered flame mesh, curves, or Blender fire/simulation approach as appropriate.
+- Keep the flame visually separate from the iron geometry.
+- The flame should be easy to toggle off for a non-emissive asset render.
+
+MATERIAL AND COLOR DIRECTION
+- Wood: sun-bleached dark walnut / burnt umber, with warm exposed grain.
+- Iron: charcoal black, dark brown oxidation, muted metallic highlights.
+- Cloth: dusty sand, faded rust red, muted ochre.
+- Rope: dry tan and dark beige.
+- Leather: worn dark brown.
+- Flame: deep orange at the base, bright orange/yellow toward the center and tip.
+- Sand presentation ground: warm tan / sandstone with small pebbles and sparse dry grass.
+- Use roughness variation. Avoid glossy plastic-looking surfaces.
+
+MODELING PRIORITIES
+- Build major components as separate, sensibly named objects.
+- Apply transforms before beveling where appropriate.
+- Use bevels sparingly on forged metal edges; keep them worn and imperfect.
+- Use weighted normals or suitable smoothing where helpful, while preserving hard-surface edges.
+- Use geometry for the major silhouette features (cage bars, bands, spikes, stake, wraps).
+- Use sculpting, displacement, normal maps, or procedural textures for fine cracks, grain, pitting, and fabric detail.
+- Avoid excessive tiny geometry that does not affect the silhouette or close-up renders.
+- Keep the model centered on its vertical axis.
+- Set the bottom tip at the lowest Z position; the ground plane should intersect the stake slightly above its tip in the presentation scene.
+
+SUGGESTED BLENDER ORGANIZATION
+- Torch_Wood_Post
+- Torch_Ground_Stake
+- Torch_Iron_Cage
+- Torch_Iron_Spikes
+- Torch_Iron_Bands
+- Torch_Rivets
+- Torch_Cloth_Wrap
+- Torch_Cloth_Hanging
+- Torch_Leather_Straps
+- Torch_Rope
+- Torch_Flame
+- Presentation_Desert_Ground
+- Presentation_Pebbles
+- Presentation_Dry_Grass
+
+Suggested materials:
+- MAT_Wood_Aged
+- MAT_Iron_Forged
+- MAT_Cloth_Dusty
+- MAT_Cloth_Rust
+- MAT_Rope
+- MAT_Leather
+- MAT_Flame
+- MAT_Sand
+
+DELIVERABLE / PRESENTATION
+- Produce a clean, detailed, game-ready standing torch model.
+- Provide front, side, and back orthographic views showing the full object, including the pointed stake.
+- Provide a three-quarter beauty render with the stake planted in sandy desert ground.
+- Include one close-up render of the iron fire basket and one of the cloth/rope/wood junction.
+- Include a close-up of the sharpened ground stake and its reinforcement collar.
+- Use neutral studio lighting for material inspection; optionally add a warm flame-lit presentation render.
+- Keep the flame, materials, and decorative wraps easy to adjust independently.
+
+INSTRUCTIONS FOR CLAUDE
+Use the reference image as the visual source of truth for the design language and proportions. The most important correction is that this is a STANDING, GROUND-PLANTED TORCH, not a handheld torch. Plan the object hierarchy and modeling steps before generating Blender Python. If using bpy, create reusable helper functions, name objects clearly, and avoid relying on version-specific operators where possible. Build the main vertical post and pointed ground stake first, then the iron basket, reinforcement bands, cloth, rope, and surface wear. Do not simplify away the pointed iron crown, layered cloth, rope, forged bands, or sharpened lower stake.
+
+IMPORTANT
+This is a visual 3D asset brief, not a physically functional fire device. Prioritize a convincing stylized prop, clean topology where practical, and a well-organized Blender scene.

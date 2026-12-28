@@ -47,9 +47,10 @@
 | Green Desert | ScoutGoggles | ScoutGoggles_V1 | 2026-12-27 | Roblox Projects/Green Desert/Models/ScoutGoggles/CURRENT/ |
 | Green Desert | DesertSandBoots | DesertSandBoots_V1 | 2026-12-27 | Roblox Projects/Green Desert/Models/DesertSandBoots/CURRENT/ |
 | Green Desert | MarketTent | MarketTent_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/MarketTent/CURRENT/ |
-| Green Desert | WornBridges | WornBridges_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/WornBridges/CURRENT/ |
+| Green Desert | WornBridges | WornBridges_V2 (its bridge braziers are replaced by DesertStandingTorch_V1) | 2026-12-27 | Roblox Projects/Green Desert/Maps/WornBridges/CURRENT/ |
 | Green Desert | OasisWater | OasisWater_V1 | 2026-12-27 | Roblox Projects/Green Desert/Maps/OasisWater/CURRENT/ |
 | Green Desert | WellsAndDrones | WellsAndDrones_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/WellsAndDrones/CURRENT/ |
 | Green Desert | GroundReticle | GroundReticle_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/GroundReticle/CURRENT/ |
 | Green Desert | TitleScreen | TitleScreen_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/TitleScreen/CURRENT/ |
 | Green Desert | RestorationBar | RestorationBar_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/RestorationBar/CURRENT/ |
+| Green Desert | DesertStandingTorch | DesertStandingTorch_V1 | 2026-12-28 | Roblox Projects/Green Desert/Models/DesertStandingTorch/CURRENT/ |
