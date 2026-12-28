@@ -1,8 +1,37 @@
-# PreLobby — SPEC (V3, CURRENT)
+# PreLobby — SPEC (V4, CURRENT)
 
-**What it is:** the pre-lobby in the sky where parties form.
+**What it is:** the pre-lobby in the sky where parties form: a big modern desert island, and the scripts that run it.
 
-Files are in `PreLobby_V3/`.
+Files are in `PreLobby_V4/`.
+
+## Changes from V3 (new in V4)
+Owner: "Give this whole sky lobby a look makeover upgrade, still want to have a desert vibe but modern and nicer, make it much bigger and spacious."
+
+| New or changed file | What |
+|---|---|
+| `Lobby.rbxm` | The whole island, `Workspace.Lobby` at (0, 500, 20000), 1,045 parts, with its terrain (`LobbyGround`) inside. The first native copy of the lobby world |
+| `SkyLobbyKit.rbxm` | `ServerStorage.SkyLobbyKit`: meshes, `Layout` (every position) and `Build` (ModuleScript that builds the lobby again) |
+| `GD_SkyMaterials.rbxm` | 5 MaterialVariants. Parent: `MaterialService` |
+| `ServerScriptService.Lobby.Ground.luau` | New: pours the dunes and the water, only where the lobby is used |
+| `ServerScriptService.Lobby.Run.luau` | Calls `Ground` instead of filling the old pool |
+| `ServerScriptService.Lobby.Parties.luau` | The glowing rings (`Accent`) follow the spring's colour |
+| `Source/` | Blender file, textures and the Python that makes them |
+| `Preview/` | Pictures from Studio |
+
+- Round plaza 330 studs across (about 440 with the dunes); it was a 200 x 160 room.
+- Raised start terrace, fountain with a 46-stud golden sprout, 5 party springs as round gates, three leaderboards, infinity pool, four flower shades with sofas (40 seats), 37 arches, dunes, small islands and a sea of clouds. An invisible wall keeps players on.
+- Names the scripts need: Springs.Spring1-5 (Zone, Exit, Water, Sign.Screen), Boards.Cells/Areas/Water (Tablet.Screen), LobbySpawn.
+- Mesh model 118588791695195. In Edit mode the island has no dunes or water; `Ground` pours them.
+- `Lobby.Store` is still V2's file (see below). The other scripts are unchanged from V3 and match Studio.
+
+## Verified (Studio Play, lobby mode, fresh save)
+All 5 springs: step in, sign and colour change, party window opens, cancel. Stairs, pool steps, arches, invisible wall, day and night, 60 fps, no script errors.
+
+## Not verified
+Real phone, two players, published server and real teleport, sandstorm in the lobby, sitting on the sofas.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 ## Changes from V2 (new in V3)
 - `Lobby.Run`: on desert servers the lobby is kept in ServerStorage while the DEV panel is in the game, so its "Sky lobby" button can show it. With the DEV panel deleted it is destroyed as before.
@@ -14,10 +43,10 @@ Files are in `PreLobby_V3/`.
 
 ## What changed in V2 (2026-12-06)
 Changed from V1: `LobbyUI` refills the leaderboard YOU row when a board streams in.
-Folder `PreLobby_V3/` holds the exact Studio source (file names are Studio paths).
+Folder `PreLobby_V4/` holds the exact Studio source (file names are Studio paths).
 
 
-**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V3/`.
+**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V4/`.
 
 | File | Studio location | Bytes |
 |---|---|---|
@@ -35,5 +64,4 @@ Folder `PreLobby_V3/` holds the exact Studio source (file names are Studio paths
 - `Lobby.Store`: reads saves for the lobby (coins, 3 slots, stats; never writes). `Lobby.Boards`: top-10 tablets.
 - `UI.LobbyUI`: the lobby's screens; `Shared.UI.LoadingScreen`: the full-screen loaders (also used by GameUI_V6).
 - Remote: `ReplicatedStorage.LobbyEvents.Lobby`.
-- **Not in this save:** the outpost world itself (`Workspace.Lobby`: springs, boards, buildings) is in the place file only.
 - Verified: all 7 files match Studio by git blob SHA-1. Not verified: reserved servers and teleports (live only).

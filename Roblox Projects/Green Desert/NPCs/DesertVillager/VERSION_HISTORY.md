@@ -1,6 +1,11 @@
 # DesertVillager — Version History
 
-## DesertVillager_V4 — 2026-12-27 (CURRENT)
+## DesertVillager_V5 — 2026-12-27 (CURRENT)
+- Same fix on his clothes and body.
+- Approved: "approved" (2026-12-27), then "Bridge, bar and sky lobby" when asked what to save.
+- Previous version: DesertVillager_V4, kept in `ARCHIVE/DesertVillager_V4/`.
+
+## DesertVillager_V4 — 2026-12-27
 - New shawl, turban jewel and feather; first native model file.
 - Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
 - Previous version: DesertVillager_V3, kept in `ARCHIVE/DesertVillager_V3/`.

@@ -1,8 +1,22 @@
-# TerrainLook — SPEC (V1, CURRENT)
+# TerrainLook — SPEC (V2, CURRENT)
+
+**What it is:** the terrain textures made in Blender to match the owner's reference photos.
+
+Files are in `TerrainLook_V2/`.
+
+## Changes from V1 (new in V2)
+- `GDT_Ground` has `MetalnessMap = rbxassetid://73273480123976` (plain black), so it no longer uses a broken texture pack. The cause is explained in RuinTextures_V3.
+- New file `GD_TerrainMaterials.rbxm`: native copy of the 5 variants. Parent: `MaterialService`.
+- `ServerStorage.ModelBuilders.TerrainLook.luau` is V1's and does not set the MetalnessMap. If `apply()` is run again, set it on GDT_Ground again.
+
+Not verified: phone, published server.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 **What it is:** new terrain textures made in Blender to match the owner's reference photos (layered salmon/cream sandstone, pale peach sand with wind ripples, orange cracked granite, red Bayanzag clay with runnels, dry ground with pebbles). They go on the terrain as MaterialService base-material overrides, so the terrain shape is unchanged.
 
-## Files in `TerrainLook_V1/`
+## Files in `TerrainLook_V2/`
 | File | What |
 |---|---|
 | `ServerStorage.ModelBuilders.TerrainLook.luau` | ModuleScript: `apply()` makes the 5 MaterialVariants, sets the overrides and terrain colours; `revert()` puts the old colours and overrides back. Also rebuilds `MaterialService.GD_TerrainMaterials` (the variants are made by `apply()`). |

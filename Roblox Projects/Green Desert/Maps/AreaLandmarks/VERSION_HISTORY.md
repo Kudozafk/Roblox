@@ -1,6 +1,11 @@
 # AreaLandmarks — Version History
 
-## AreaLandmarks_V2 — 2026-12-27 (CURRENT)
+## AreaLandmarks_V3 — 2026-12-27 (CURRENT)
+- Same gray-stone fix on the springs and the well.
+- Approved: "approved" (2026-12-27), then "Bridge, bar and sky lobby" when asked what to save.
+- Previous version: AreaLandmarks_V2, kept in `ARCHIVE/AreaLandmarks_V2/`.
+
+## AreaLandmarks_V2 — 2026-12-27
 - Desert-stone well and springs, no studs; one spring moved; see-through rocks fixed. Secret springs are saved here too.
 - Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
 - Previous version: AreaLandmarks_V1, kept in `ARCHIVE/AreaLandmarks_V1/`.

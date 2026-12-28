@@ -1,8 +1,17 @@
-# DesertVillager — SPEC (V4, CURRENT)
+# DesertVillager — SPEC (V5, CURRENT)
 
-**What it is:** the Desert Villager merchant, better dressed. In Studio: `Workspace.Map.Market.DesertVillager`.
+**What it is:** the Desert Villager merchant. In Studio: `Workspace.Map.Market.DesertVillager`.
 
-Files are in `DesertVillager_V4/`.
+Files are in `DesertVillager_V5/`.
+
+## Changes from V4 (new in V5)
+- `Market.rbxm`: `MetalnessMap = rbxassetid://73273480123976` (plain black) on the old-stone, wood and cloth SurfaceAppearances, so they no longer show gray. The cause is explained in RuinTextures_V3.
+- 15 SurfaceAppearances on the villager. Nothing else changed.
+
+Verified in Play: he shows his full colours. Not verified: phone, published server.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 | File | What |
 |---|---|

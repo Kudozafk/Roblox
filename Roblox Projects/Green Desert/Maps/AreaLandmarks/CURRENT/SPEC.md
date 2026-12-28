@@ -1,8 +1,15 @@
-# AreaLandmarks — SPEC (V2, CURRENT)
+# AreaLandmarks — SPEC (V3, CURRENT)
 
-**What it is:** the five area landmarks with their hidden springs, and the three secret springs, now in desert stone with no studs.
+**What it is:** the five area landmarks with their hidden springs, and the three secret springs, in desert stone.
 
-Files are in `AreaLandmarks_V2/`.
+Files are in `AreaLandmarks_V3/`.
+
+## Changes from V2 (new in V3)
+- `Areas.rbxm` and `Secrets.rbxm`: `MetalnessMap = rbxassetid://73273480123976` (plain black) on the old-stone, wood and cloth SurfaceAppearances, so they no longer show gray. The cause is explained in RuinTextures_V3.
+- Nothing else changed. Not looked at one by one after the fix; the packs load without errors.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 | File | What |
 |---|---|

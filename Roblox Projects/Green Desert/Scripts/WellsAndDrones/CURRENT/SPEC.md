@@ -26,6 +26,6 @@ Buying and upgrading by clicks; a fourth buy and level refused; coins add up; bu
 Real phone and building by touch, two players, published server, a drone drinking at a well.
 
 ## Depends on
-FlyingWateringDrone_V2, WornGear_V1, WaterSystem as in Studio on 2026-12-27 (newer than V16), DesertVillager_V4.
+FlyingWateringDrone_V2, WornGear_V1, WaterSystem as in Studio on 2026-12-27 (newer than V16), DesertVillager_V5.
 
 **Fidelity:** `.rbxm` files are native exports from Studio (drag into Studio to restore); scripts are the exact Studio source.

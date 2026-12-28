@@ -1,6 +1,11 @@
 # Colosseum — Version History
 
-## Colosseum_V2 — 2026-12-27 (CURRENT)
+## Colosseum_V3 — 2026-12-27 (CURRENT)
+- Gray steps and stones fixed.
+- Approved: "approved" (2026-12-27), then "Bridge, bar and sky lobby" when asked what to save.
+- Previous version: Colosseum_V2, kept in `ARCHIVE/Colosseum_V2/`.
+
+## Colosseum_V2 — 2026-12-27
 - Older stone, furnished halls, arena gates, ground closed under the building, floating pieces fixed.
 - Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
 - Previous version: Colosseum_V1, kept in `ARCHIVE/Colosseum_V1/`.

@@ -1,8 +1,17 @@
-# Colosseum — SPEC (V2, CURRENT)
+# Colosseum — SPEC (V3, CURRENT)
 
-**What it is:** the ruined colosseum, now older, with furnished rooms, real sand under it and gates into the arena. In Studio: `Workspace.Map.Landmarks.Colosseum`.
+**What it is:** the ruined colosseum. In Studio: `Workspace.Map.Landmarks.Colosseum`.
 
-Files are in `Colosseum_V2/`.
+Files are in `Colosseum_V3/`.
+
+## Changes from V2 (new in V3)
+- `Colosseum.rbxm`: `MetalnessMap = rbxassetid://73273480123976` (plain black) on the old-stone, wood and cloth SurfaceAppearances, so they no longer show gray. The cause is explained in RuinTextures_V3.
+- 3,054 SurfaceAppearances. Nothing else changed.
+
+Seen sandy in Studio Edit from outside. Not verified: phone, published server.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 | File | What |
 |---|---|
@@ -11,7 +20,7 @@ Files are in `Colosseum_V2/`.
 | `Blender/`, `ServerStorage.ModelBuilders.MapFill.luau` | Carried over unchanged from V1 (the generator of the original building) |
 
 ## New in V2
-- Old-stone textures (RuinTextures_V2), broken top, fallen masonry (`FallenMasonry`). 1,699 wall pieces that could be walked through are solid.
+- Old-stone textures (RuinTextures_V3), broken top, fallen masonry (`FallenMasonry`). 1,699 wall pieces that could be walked through are solid.
 - `Halls`: Armory, HallOfStatues, HoldingCells (11), Barracks.
 - `ArenaGates`: arch or pillars, red banners, two fire bowls and a slab path at all four ways into the arena.
 - Ground raised to the walls (6,321 terrain columns); arena floor and outer drifts are terrain sand, so the arena can turn green.
@@ -24,7 +33,7 @@ Walked from outside into the arena through all four gates; armory, statues, a ce
 Real phone, two players, published server, frame rate with the new gate fires. The gray sand in the owner's screenshot was never reproduced; the change removes its likely cause.
 
 ## Depends on
-RuinTextures_V2 (materials), TerrainLook_V1.
+RuinTextures_V3 (materials), TerrainLook_V2.
 
 Site, placement formula and the original texture ids: see `ARCHIVE/Colosseum_V1/SPEC.md`.
 

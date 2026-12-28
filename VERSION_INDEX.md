@@ -8,23 +8,23 @@
 | Green Desert | FirstPerson | FirstPerson_V4 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/FirstPerson/CURRENT/ |
 | Green Desert | WaterHudCard | WaterHudCard_V1 (superseded by GameUI_V1) | 2026-11-26 | Roblox Projects/Green Desert/Scripts/WaterHudCard/CURRENT/ |
 | Green Desert | AreaHud | AreaHud_V4 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/AreaHud/CURRENT/ |
-| Green Desert | AreaLandmarks | AreaLandmarks_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/AreaLandmarks/CURRENT/ |
+| Green Desert | AreaLandmarks | AreaLandmarks_V3 | 2026-12-27 | Roblox Projects/Green Desert/Maps/AreaLandmarks/CURRENT/ |
 | Green Desert | MapPolish | MapPolish_V1 | 2026-11-27 | Roblox Projects/Green Desert/Maps/MapPolish/CURRENT/ |
 | Green Desert | WaterToolsPanels | WaterToolsPanels_V1 (superseded by GameUI_V1) | 2026-11-27 | Roblox Projects/Green Desert/Scripts/WaterToolsPanels/CURRENT/ |
 | Green Desert | GameUI | GameUI_V8 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/GameUI/CURRENT/ |
 | Green Desert | RefillIndicator | RefillIndicator_V3 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/RefillIndicator/CURRENT/ |
 | Green Desert | WorldAtmosphere | WorldAtmosphere_V6 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/WorldAtmosphere/CURRENT/ |
-| Green Desert | DesertVillager | DesertVillager_V4 | 2026-12-27 | Roblox Projects/Green Desert/NPCs/DesertVillager/CURRENT/ |
+| Green Desert | DesertVillager | DesertVillager_V5 | 2026-12-27 | Roblox Projects/Green Desert/NPCs/DesertVillager/CURRENT/ |
 | Green Desert | SecurityFixes | SecurityFixes_V1 (its CamelRide file is superseded by CamelRide_V1) | 2026-11-28 | Roblox Projects/Green Desert/Scripts/SecurityFixes/CURRENT/ |
 | Green Desert | CamelRide | CamelRide_V7 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/CamelRide/CURRENT/ |
 | Green Desert | DesertMap | DesertMap_V3 | 2026-12-06 | Roblox Projects/Green Desert/Maps/DesertMap/CURRENT/ |
-| Green Desert | Colosseum | Colosseum_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/Colosseum/CURRENT/ |
-| Green Desert | RuinTextures | RuinTextures_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/RuinTextures/CURRENT/ |
-| Green Desert | TerrainLook | TerrainLook_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/TerrainLook/CURRENT/ |
+| Green Desert | Colosseum | Colosseum_V3 | 2026-12-27 | Roblox Projects/Green Desert/Maps/Colosseum/CURRENT/ |
+| Green Desert | RuinTextures | RuinTextures_V3 | 2026-12-27 | Roblox Projects/Green Desert/Maps/RuinTextures/CURRENT/ |
+| Green Desert | TerrainLook | TerrainLook_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/TerrainLook/CURRENT/ |
 | Green Desert | RockFormations | RockFormations_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/RockFormations/CURRENT/ |
 | Green Desert | ThunderCloud | ThunderCloud_V3 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/ThunderCloud/CURRENT/ |
 | Green Desert | Monetization | Monetization_V2 | 2026-12-09 | Roblox Projects/Green Desert/Scripts/Monetization/CURRENT/ |
-| Green Desert | PreLobby | PreLobby_V3 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/PreLobby/CURRENT/ |
+| Green Desert | PreLobby | PreLobby_V4 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/PreLobby/CURRENT/ |
 | Green Desert | ItemsKit | ItemsKit_V3 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/ItemsKit/CURRENT/ |
 | Green Desert | MapRuntime | MapRuntime_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/MapRuntime/CURRENT/ |
 | Green Desert | Terraformer | Terraformer_V1 | 2026-12-05 | Roblox Projects/Green Desert/Models/Terraformer/CURRENT/ |
@@ -46,9 +46,10 @@
 | Green Desert | OasisLantern | OasisLantern_V1 | 2026-12-27 | Roblox Projects/Green Desert/Models/OasisLantern/CURRENT/ |
 | Green Desert | ScoutGoggles | ScoutGoggles_V1 | 2026-12-27 | Roblox Projects/Green Desert/Models/ScoutGoggles/CURRENT/ |
 | Green Desert | DesertSandBoots | DesertSandBoots_V1 | 2026-12-27 | Roblox Projects/Green Desert/Models/DesertSandBoots/CURRENT/ |
-| Green Desert | MarketTent | MarketTent_V1 | 2026-12-27 | Roblox Projects/Green Desert/Maps/MarketTent/CURRENT/ |
-| Green Desert | WornBridges | WornBridges_V1 | 2026-12-27 | Roblox Projects/Green Desert/Maps/WornBridges/CURRENT/ |
+| Green Desert | MarketTent | MarketTent_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/MarketTent/CURRENT/ |
+| Green Desert | WornBridges | WornBridges_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/WornBridges/CURRENT/ |
 | Green Desert | OasisWater | OasisWater_V1 | 2026-12-27 | Roblox Projects/Green Desert/Maps/OasisWater/CURRENT/ |
 | Green Desert | WellsAndDrones | WellsAndDrones_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/WellsAndDrones/CURRENT/ |
 | Green Desert | GroundReticle | GroundReticle_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/GroundReticle/CURRENT/ |
 | Green Desert | TitleScreen | TitleScreen_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/TitleScreen/CURRENT/ |
+| Green Desert | RestorationBar | RestorationBar_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/RestorationBar/CURRENT/ |

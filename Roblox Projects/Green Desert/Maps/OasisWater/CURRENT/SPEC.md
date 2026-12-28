@@ -12,7 +12,7 @@ Files are in `OasisWater_V1/`.
 | `Textures/` | FallBody, FallStrands, FoamLace, MistPuff, RippleRing; `wtex.py` makes them |
 
 Terrain water: WaterColor (12, 92, 104), WaterTransparency 0.46, WaterReflectance 0.5, WaterWaveSize 0.3, WaterWaveSpeed 13.
-`World.Revival` (WorldAtmosphere_V6) blends toward the same numbers as the desert comes back. Plunge pool ground: `Terrain_Regions.rbxm` in AreaLandmarks_V2.
+`World.Revival` (WorldAtmosphere_V6) blends toward the same numbers as the desert comes back. Plunge pool ground: `Terrain_Regions.rbxm` in AreaLandmarks_V3.
 
 ## Verified / not verified
 Refill at a falls pool, under-fall push, swimming, underwater look on and off, 6 of 7 logs float, 60 fps at the lake. Not verified: sounds by ear, phone, two players.
