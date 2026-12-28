@@ -9,7 +9,7 @@
 - PointLight range 24, brightness 1.5, no shadows, seen by everyone.
 - Takes 40% of the storm's haze away on the wearer's own screen (WorldAtmosphere_V5, `WorldClient`). Walk speed is unchanged.
 - Swing, warm glow, fireflies on clear nights, a soft beam and an opening burst in storms; latch click, glass chime, soft hum.
-- First person is locked in this game, so the wearer sees the light and other players see the lantern.
+- In first person the wearer sees the light but not the lantern; third person (C) and other players see it.
 
 ## Model
 5 meshes (Frame, Glass, Drop, Flame, Belt), about 7,000 triangles. It hangs from its origin; scaled to the hip, at most 0.46 of the leg.

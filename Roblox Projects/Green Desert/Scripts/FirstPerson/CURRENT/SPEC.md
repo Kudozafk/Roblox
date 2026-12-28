@@ -1,4 +1,17 @@
-# FirstPerson — SPEC (V3, CURRENT)
+# FirstPerson — SPEC (V4, CURRENT)
+
+**What it is:** the camera script (first person by default, third person on C).
+
+Files are in `FirstPerson_V4/`.
+
+## Changes from V3 (new in V4)
+- What a tool puts on the body (its Model `Backpack`: the Water Sprayer's tank) and the hose beam are hidden with the body in first person.
+- While the player attribute `ThirdPersonOnly` is set (WaterJetpack_V2) no key, button or setting can switch to first person.
+
+Verified: sprayer clean in first person, tank and hose back in third. Not verified: phone.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 File: `FirstPerson_V3.luau` (exact Studio source, 3,362 bytes).
 

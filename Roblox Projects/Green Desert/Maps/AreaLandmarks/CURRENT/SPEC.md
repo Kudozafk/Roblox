@@ -1,23 +1,22 @@
-# AreaLandmarks — SPEC (V1, CURRENT)
+# AreaLandmarks — SPEC (V2, CURRENT)
 
-The world pieces of roadmap Phase 3: `Workspace.Map.Areas`, one Folder per area holding three Models.
-Saved as `AreaLandmarks_V1.luau`, a rebuild script generated from the live place (run it in the Studio command bar, Edit mode; it replaces any existing `Workspace.Map.Areas`). Tested: rebuilt into a scratch folder, 123 of 123 parts matched (names, materials, colours, transparency, collision, surfaces) within 0.0004 studs, all 5 springs tagged with a PrimaryPart.
+**What it is:** the five area landmarks with their hidden springs, and the three secret springs, now in desert stone with no studs.
 
-## Contents (123 parts)
-| Area | Landmark | Hidden spring (pool centre) | Cairn |
-|---|---|---|---|
-| PondBasin | ring of 7 standing stones at (89, -75), clear of the pond, spawn and market | (-74, 3) | 12 studs from the spring |
-| LavenderDunes | sandstone arch with rubble at (-454, -269); pillars reach the same top, lintel rests on them | (-487, -296) | yes |
-| BirchHollow | giant dead stump with 5 roots and a fallen birch log at (306, -342) | (488, -425) | yes |
-| PineRidge | 5 grey rock spires at (-329, 315) | (-486, 413) | yes |
-| SunflowerMeadow | stone well at (419, 249): closed level rim of 12 blocks, dark water, two posts, beam and rope | (491, 288) | yes |
+Files are in `AreaLandmarks_V2/`.
 
-- **HiddenSpring** Model: tag `WaterSource`; attributes `Hidden = true`, `AreaId`, `SourceName` ("<Area> Spring"), `RefillDistance = 14`; PrimaryPart `Pool` (cylinder, transparent until found, `RevealTransparency = 0.15`); 12 `RimStone` blocks forming a closed ring (outer corners meet, 0.000 stud gaps), hidden until found (`RevealTransparency = 0`, `RevealCollide = true`).
-- Every part is anchored, plastic with studs on all six faces (the map's stud finish), except the spring pools and the well water (smooth).
-- Every piece stands on its own ground height (feet sunk into the terrain), placed on the flattest open sand near each area's centre.
+| File | What |
+|---|---|
+| `Areas.rbxm` | `Workspace.Map.Areas` |
+| `Secrets.rbxm` | `Workspace.Map.Secrets` |
+| `Terrain_Regions.rbxm` | Ground regions of this upgrade (each has the attribute `Corner`, in cells): the five and three spring basins, tent ground, fall pools, colosseum |
+| `Blender/` | `GD_World_Kit.blend` / `.glb` (every new mesh of this upgrade), `GD_SpringRim_Fix.glb`, and the scripts that build them |
 
-## Dependencies
-WaterSystem_V4 (Sources and Springs use the spring models; Restore leaves the ground under these parts without decoration).
+- New well in SunflowerMeadow. The five area springs have a stone `Rim` and pool; the three secret springs have `Dressing` (rim, boulders, lion spout, reeds).
+- The PondBasin spring and its cairn moved to flat ground at (-195, 145).
+- See-through rocks: 3 of the 15 stones in the ring mesh were inside out. The fixed mesh 110012630694042 (model 75666899814648) is on all 8 springs.
+- Attributes, tags and refill rules are V1's (see `ARCHIVE/AreaLandmarks_V1/SPEC.md`).
 
-## Fidelity
-A rebuild script, not a native .rbxm. To get a native file: in Studio right-click `Workspace.Map.Areas` > Save to File.
+## Verified
+Refill at secret springs (0 to 7), a secret spring counted as found, ring solid at 24 of 24 points. Not verified: phone, two players.
+
+**Fidelity:** `.rbxm` files are native exports from Studio (drag into Studio to restore); scripts are the exact Studio source.

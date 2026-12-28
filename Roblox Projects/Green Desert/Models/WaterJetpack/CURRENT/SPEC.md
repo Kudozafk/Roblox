@@ -1,10 +1,23 @@
-# WaterJetpack — SPEC (V1, CURRENT)
+# WaterJetpack — SPEC (V2, CURRENT)
+
+**What it is:** the water jetpack, third person only.
+
+Files are in `WaterJetpack_V2/`.
+
+## Changes from V1 (new in V2)
+- `JetpackConfig.ThirdPersonOnly = true` replaces `AutoThirdPerson`: while the jetpack is worn the view is third person. C and Settings cannot change it (player attribute `ThirdPersonOnly`, FirstPerson_V4).
+- Taking it off or dying gives the player's own view back.
+
+Verified: third person on wearing, C and the setting refused, takeoff and hover, first person back after swapping tool and after dying. Not verified: the state after landing.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 **What it is:** a water-powered jetpack worn on the back (owner brief and reference board, 2026-12-25). The player flies freely
 and its two water jets turn the ground below green. Separate from the watering drone.
-How to use and tune it, and what was tested: [GUIDE.md](WaterJetpack_V1/GUIDE.md).
+How to use and tune it, and what was tested: [GUIDE.md](WaterJetpack_V2/GUIDE.md).
 
-## Files in `WaterJetpack_V1/`
+## Files in `WaterJetpack_V2/`
 | File | Role |
 |---|---|
 | `*.luau` with a Studio path as its name | Exact Studio source (10 scripts, checked by checksum) |

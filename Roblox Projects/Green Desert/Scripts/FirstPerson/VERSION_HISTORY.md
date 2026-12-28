@@ -1,6 +1,11 @@
 # FirstPerson — Version History
 
-## FirstPerson_V3 — 2026-12-05 (CURRENT)
+## FirstPerson_V4 — 2026-12-27 (CURRENT)
+- Sprayer tank and hose no longer fill the first-person view; lock for the jetpack.
+- Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
+- Previous version: FirstPerson_V3, kept in `ARCHIVE/FirstPerson_V3/`.
+
+## FirstPerson_V3 — 2026-12-05
 - Lobby guard only.
 - Approved: "approved", then "save everything where it belongs" (2026-12-05). Matches Studio by git blob SHA-1.
 - Previous version preserved in `ARCHIVE/FirstPerson_V2/`.

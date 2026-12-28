@@ -1,10 +1,26 @@
-# FlyingWateringDrone — SPEC (V1, CURRENT)
+# FlyingWateringDrone — SPEC (V2, CURRENT)
+
+**What it is:** the watering drone, now bought in the shop and upgraded by its owner.
+
+Files are in `FlyingWateringDrone_V2/`.
+
+## Changes from V1 (new in V2)
+- `DroneConfig`: `WorldDrones` 0 (the free server drone is gone), `MaxDrones` 12.
+- `DroneController`: an owner's upgrades set tank, spray and speed; a bought drone pays its owner `HelperConfig.DroneCoinShare` of the usual coins, in one sum per patch; drones that share a shore or a home keep apart.
+- `DroneNavigation`: speed follows the Motor upgrade. `DroneWaterManager`: tank follows the Tank upgrade; wells count as water.
+- Selling, prices and upgrades: WellsAndDrones_V1. The model is V1's, unchanged.
+
+## Verified / not verified
+Three maxed drones flew and refilled in Play. Not verified: a drone actually drinking at a well (only that it picks it as nearest), two players, phone.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above; "Not finished" is done now)
 
 **What it is:** an autonomous agricultural watering drone (owner brief and reference board, 2026-12-25). It patrols the map,
 finds dry sand, waters it with eight nozzles, flies to water when its tank is low, refills and resumes its mission.
-How to use and tune it: [GUIDE.md](FlyingWateringDrone_V1/GUIDE.md).
+How to use and tune it: [GUIDE.md](FlyingWateringDrone_V2/GUIDE.md).
 
-## Files in `FlyingWateringDrone_V1/`
+## Files in `FlyingWateringDrone_V2/`
 | File | Role |
 |---|---|
 | `*.luau` with a Studio path as its name | Exact Studio source (10 scripts, checked by checksum) |

@@ -1,11 +1,23 @@
-# PreLobby — SPEC (V2, CURRENT)
+# PreLobby — SPEC (V3, CURRENT)
+
+**What it is:** the pre-lobby in the sky where parties form.
+
+Files are in `PreLobby_V3/`.
+
+## Changes from V2 (new in V3)
+- `Lobby.Run`: on desert servers the lobby is kept in ServerStorage while the DEV panel is in the game, so its "Sky lobby" button can show it. With the DEV panel deleted it is destroyed as before.
+- `Lobby.Store` is V2's file. In Studio it also has a five-line test-mode check that is not approved yet.
+- The DEV panel itself is not saved: it is removed before release.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 ## What changed in V2 (2026-12-06)
 Changed from V1: `LobbyUI` refills the leaderboard YOU row when a board streams in.
-Folder `PreLobby_V2/` holds the exact Studio source (file names are Studio paths).
+Folder `PreLobby_V3/` holds the exact Studio source (file names are Studio paths).
 
 
-**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V2/`.
+**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V3/`.
 
 | File | Studio location | Bytes |
 |---|---|---|

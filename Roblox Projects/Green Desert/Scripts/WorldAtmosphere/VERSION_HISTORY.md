@@ -1,6 +1,11 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V5 — 2026-12-27 (CURRENT)
+## WorldAtmosphere_V6 — 2026-12-27 (CURRENT)
+- Water colours and falls match OasisWater_V1; tumbleweeds are real twig meshes.
+- Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
+- Previous version: WorldAtmosphere_V5, kept in `ARCHIVE/WorldAtmosphere_V5/`.
+
+## WorldAtmosphere_V5 — 2026-12-27
 - Darker night, new moon and stars, a sandstorm that really hides the view, a hotter heatwave, stronger storm slowdown (6, or 12 with boots).
 - Cause fixed: Lighting had no Sky, so the Atmosphere never drew. Adds `Lighting.DesertSky`.
 - Approved: "approve", then "Everything" when asked which work it covered (2026-12-27). All 7 scripts match Studio by length and checksum.

@@ -1,0 +1,570 @@
+{
+ "WaterJetpack": {
+  "pivot": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "parent": null
+ },
+ "JetpackRoot": {
+  "pivot": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "parent": "WaterJetpack"
+ },
+ "MainBackplate": {
+  "pivot": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.0,
+   -0.165,
+   0.43
+  ],
+  "size": [
+   1.44,
+   1.87,
+   0.91
+  ]
+ },
+ "CarryHandle": {
+  "pivot": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.0,
+   0.91216,
+   0.48
+  ],
+  "size": [
+   0.89,
+   0.38432,
+   0.16574
+  ]
+ },
+ "Frame_Right": {
+  "pivot": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.63798,
+   -0.01906,
+   0.54051
+  ],
+  "size": [
+   0.33417,
+   1.60106,
+   0.30102
+  ]
+ },
+ "WaterTank": {
+  "pivot": [
+   0.0,
+   0.0,
+   0.6
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.0,
+   0.0,
+   0.6
+  ],
+  "size": [
+   1.16,
+   0.92,
+   0.49
+  ]
+ },
+ "TankWater_Right": {
+  "pivot": [
+   0.335,
+   -0.02,
+   0.6
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.335,
+   -0.02,
+   0.6
+  ],
+  "size": [
+   0.4,
+   0.84,
+   0.4
+  ]
+ },
+ "TankWater_Left": {
+  "pivot": [
+   -0.335,
+   -0.02,
+   0.6
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   -0.335,
+   -0.02,
+   0.6
+  ],
+  "size": [
+   0.4,
+   0.84,
+   0.4
+  ]
+ },
+ "TankWaterSurface": {
+  "pivot": [
+   0.0,
+   0.4,
+   0.6
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.0,
+   0.4,
+   0.6
+  ],
+  "size": [
+   1.09,
+   0.024,
+   0.42
+  ]
+ },
+ "TankCap": {
+  "pivot": [
+   0.0,
+   0.75,
+   0.56
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.0,
+   0.8425,
+   0.56
+  ],
+  "size": [
+   1.04,
+   0.185,
+   0.36438
+  ]
+ },
+ "TankGauge": {
+  "pivot": [
+   0.0,
+   0.02,
+   0.72
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.0,
+   0.02,
+   0.7325
+  ],
+  "size": [
+   0.21,
+   1.06,
+   0.155
+  ]
+ },
+ "TankGaugeScreen": {
+  "pivot": [
+   0.0,
+   0.02,
+   0.803
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.0,
+   0.1,
+   0.803
+  ],
+  "size": [
+   0.105,
+   0.56,
+   0.016
+  ]
+ },
+ "ThrusterMount_Right": {
+  "pivot": [
+   1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   1.04674,
+   0.83559,
+   0.60337
+  ],
+  "size": [
+   1.48652,
+   0.76075,
+   0.77327
+  ]
+ },
+ "Hose_Right": {
+  "pivot": [
+   1.0,
+   0.0,
+   0.7
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.68061,
+   -0.06751,
+   0.59932
+  ],
+  "size": [
+   0.8242,
+   1.93587,
+   0.37695
+  ]
+ },
+ "Valve_Right": {
+  "pivot": [
+   0.44,
+   -0.86,
+   0.8
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.44,
+   -0.86,
+   0.7375
+  ],
+  "size": [
+   0.2,
+   0.19021,
+   0.235
+  ]
+ },
+ "ThrusterGimbal_Right": {
+  "pivot": [
+   1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "JetpackRoot"
+ },
+ "ThrusterGimbal_Left": {
+  "pivot": [
+   -1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "JetpackRoot"
+ },
+ "ThrusterHousing_Right": {
+  "pivot": [
+   1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Right",
+  "center": [
+   1.52,
+   0.1925,
+   0.73375
+  ],
+  "size": [
+   0.855,
+   0.8094,
+   0.8825
+  ]
+ },
+ "ThrusterNozzle_Right": {
+  "pivot": [
+   1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Right",
+  "center": [
+   1.52,
+   -0.3604,
+   0.72
+  ],
+  "size": [
+   0.798,
+   0.3192,
+   0.798
+  ]
+ },
+ "ThrusterInnerRing_Right": {
+  "pivot": [
+   1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Right",
+  "center": [
+   1.52,
+   -0.38377,
+   0.72
+  ],
+  "size": [
+   0.69312,
+   0.20634,
+   0.69312
+  ]
+ },
+ "ThrusterInnerRing_Left": {
+  "pivot": [
+   -1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Left",
+  "center": [
+   -1.52,
+   -0.38377,
+   0.72
+  ],
+  "size": [
+   0.69312,
+   0.20634,
+   0.69312
+  ]
+ },
+ "StatusLight_Right": {
+  "pivot": [
+   1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Right",
+  "center": [
+   1.52,
+   0.1405,
+   1.12128
+  ],
+  "size": [
+   0.24,
+   0.553,
+   0.03
+  ]
+ },
+ "StatusLight_Left": {
+  "pivot": [
+   -1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Left",
+  "center": [
+   -1.52,
+   0.1405,
+   1.12128
+  ],
+  "size": [
+   0.24,
+   0.553,
+   0.03
+  ]
+ },
+ "WaterJetOrigin_Right": {
+  "pivot": [
+   1.52,
+   -0.4972,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Right"
+ },
+ "WaterMistOrigin_Right": {
+  "pivot": [
+   1.52,
+   -0.6568,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Right"
+ },
+ "WaterJetOrigin_Left": {
+  "pivot": [
+   -1.52,
+   -0.4972,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Left"
+ },
+ "WaterMistOrigin_Left": {
+  "pivot": [
+   -1.52,
+   -0.6568,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Left"
+ },
+ "ShoulderStrap_Right": {
+  "pivot": [
+   0.5,
+   0.3,
+   -0.5
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.51491,
+   0.17681,
+   -0.52375
+  ],
+  "size": [
+   0.27982,
+   1.48638,
+   1.1625
+  ]
+ },
+ "WaistStrap": {
+  "pivot": [
+   0.0,
+   -0.6,
+   -0.5
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   0.0,
+   -0.6,
+   -0.53
+  ],
+  "size": [
+   2.12,
+   0.27,
+   1.18
+  ]
+ },
+ "Frame_Left": {
+  "pivot": [
+   0.0,
+   0.0,
+   -0.0
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   -0.63798,
+   -0.01906,
+   0.54051
+  ],
+  "size": [
+   0.33417,
+   1.60106,
+   0.30102
+  ]
+ },
+ "ThrusterMount_Left": {
+  "pivot": [
+   -1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   -1.04674,
+   0.83559,
+   0.60337
+  ],
+  "size": [
+   1.48652,
+   0.76075,
+   0.77327
+  ]
+ },
+ "Hose_Left": {
+  "pivot": [
+   -1.0,
+   0.0,
+   0.7
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   -0.68061,
+   -0.06751,
+   0.59932
+  ],
+  "size": [
+   0.8242,
+   1.93587,
+   0.37695
+  ]
+ },
+ "Valve_Left": {
+  "pivot": [
+   -0.44,
+   -0.86,
+   0.8
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   -0.44,
+   -0.86,
+   0.7375
+  ],
+  "size": [
+   0.2,
+   0.19021,
+   0.235
+  ]
+ },
+ "ThrusterHousing_Left": {
+  "pivot": [
+   -1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Left",
+  "center": [
+   -1.52,
+   0.1925,
+   0.73375
+  ],
+  "size": [
+   0.855,
+   0.8094,
+   0.8825
+  ]
+ },
+ "ThrusterNozzle_Left": {
+  "pivot": [
+   -1.52,
+   0.62,
+   0.72
+  ],
+  "parent": "ThrusterGimbal_Left",
+  "center": [
+   -1.52,
+   -0.3604,
+   0.72
+  ],
+  "size": [
+   0.798,
+   0.3192,
+   0.798
+  ]
+ },
+ "ShoulderStrap_Left": {
+  "pivot": [
+   -0.5,
+   0.3,
+   -0.5
+  ],
+  "parent": "JetpackRoot",
+  "center": [
+   -0.51491,
+   0.17681,
+   -0.52375
+  ],
+  "size": [
+   0.27982,
+   1.48638,
+   1.1625
+  ]
+ }
+}

@@ -1,6 +1,11 @@
 # DesertVillager — Version History
 
-## DesertVillager_V3 — 2026-12-05 (CURRENT)
+## DesertVillager_V4 — 2026-12-27 (CURRENT)
+- New shawl, turban jewel and feather; first native model file.
+- Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
+- Previous version: DesertVillager_V3, kept in `ARCHIVE/DesertVillager_V3/`.
+
+## DesertVillager_V3 — 2026-12-05
 - Voice lines (new VillagerVoice, text-to-speech) and a greeting; lobby guard.
 - Approved: "approved", then "save everything where it belongs" (2026-12-05). Both scripts match Studio by git blob SHA-1. Model property list carried over from V2, not re-exported.
 - Previous version preserved in `ARCHIVE/DesertVillager_V2/`.

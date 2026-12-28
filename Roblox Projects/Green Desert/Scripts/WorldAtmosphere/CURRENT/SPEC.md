@@ -1,4 +1,16 @@
-# WorldAtmosphere — SPEC (V5, CURRENT)
+# WorldAtmosphere — SPEC (V6, CURRENT)
+
+**What it is:** day, night, weather, sky and how the desert comes back to life.
+
+Files are in `WorldAtmosphere_V6/`.
+
+## Changes from V5 (new in V6)
+- `World.Revival`: deeper water colours that mirror the sky (dead (40,86,88) to living (12,92,104), clear 0.34 to 0.46); the falls run at 62% from the start instead of 30%.
+- `Features.Revival`: a tumbleweed is one mesh of tangled twigs (`Tumbleweed.rbxm`, parent `ReplicatedStorage.Assets.Models`; mesh 135779536706628, model 110855333065949) instead of see-through balls with planks.
+- Everything else is V5's, unchanged.
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 ## What changed in V5 (2026-12-27)
 Folder `WorldAtmosphere_V5/` holds the exact Studio source (file names are Studio paths). Changed from V4: `WorldConfig`, `Atmosphere`,

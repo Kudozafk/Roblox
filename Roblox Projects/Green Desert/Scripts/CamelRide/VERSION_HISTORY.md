@@ -1,6 +1,11 @@
 # CamelRide — Version History
 
-## CamelRide_V6 — 2026-12-26 (CURRENT)
+## CamelRide_V7 — 2026-12-27 (CURRENT)
+- The camel's water is not a hotbar item any more (owner: "remove camel skin item").
+- Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
+- Previous version: CamelRide_V6, kept in `ARCHIVE/CamelRide_V6/`.
+
+## CamelRide_V6 — 2026-12-26
 - The camel rework: new model (WaterCamel_V1), 13 new animations, drinking with the muzzle at the water, spraying from the mouth,
   a canister that shows the real water amount, new effects and 16 new sounds. Animation data is saved in the repo for the first time.
 - Changed 4 scripts, added 6 plus 14 animation data modules. Matches Studio by length and checksum.
@@ -28,7 +33,7 @@
 - Tested in Studio play: a full gallop crossed the bridge to the island. Owner: "approved camel" (2026-12-05).
 - Previous version archived at `ARCHIVE/CamelRide_V2/`.
 
-## CamelRide_V2 — 2026-12-03 (CURRENT)
+## CamelRide_V2 — 2026-12-03
 - The camel is now the rigged Blender camel (one hump, textured, fixed eyes) with Blender animations played on its bones: idle, walk, trot, gallop, kneel to sit and stand up (new `Features.CamelAnimator` and `Shared.CamelAnim`; clip data in `Shared.CamelAnim.Data`, kept in the place file).
 - Size 2x the template (`SCALE = 2`), owner: "make the camel bigger than a roblox model" (about 9 studs tall).
 - Rider seat fix: falls back to the Saddle bone when the RiderSeat bone is missing from the imported rig (before this nobody could ride).

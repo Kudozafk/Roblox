@@ -1,0 +1,41 @@
+# CamelRide — SPEC (V6, CURRENT)
+
+**What it is:** everything that makes the rideable camel work: riding, animation, drinking, spraying, effects and sounds. The model
+is `Models/WaterCamel` (WaterCamel_V1). Exact Studio source in `CamelRide_V6/`; each file name is its Studio path.
+
+| File | Type | Role |
+|---|---|---|
+| `ServerScriptService.CamelRide` | Script | Spawns the camel beside the tent, seats the rider, moves it, times the kneel |
+| `ServerScriptService.Camel.CamelReserve` | ModuleScript | The camel's water: gives it to the rider, finds water in reach of the muzzle, drinking, spray build-up and origin |
+| `ReplicatedStorage.Shared.Camel.CamelConfig` | ModuleScript | Every setting: refill, spray timing, effect switches, colours, sounds, size |
+| `ReplicatedStorage.Shared.Camel.CamelSignals` | ModuleScript | The animation events on each screen |
+| `ReplicatedStorage.Shared.Camel.CamelVFX`, `CamelSFX` | ModuleScripts | Effects and sounds |
+| `ReplicatedStorage.Shared.CamelAnim` | ModuleScript | Loads the clips, samples and blends poses, poses the bones |
+| `ReplicatedStorage.Shared.CamelAnim.Data.*` | 14 ModuleScripts | Rest pose and 13 clips made in Blender (children of the folder `CamelAnim.Data`) |
+| `Features.CamelAnimator`, `Features.CamelEffects` | LocalScripts | Pose the camel and fire the events; answer them with effects and sounds |
+| `Features.CamelRider` | LocalScript | Rider controls and the Ride prompt text |
+
+## What changed in V6 (2026-12-26, camel rework)
+- New model, rig and animations; `RiderSeat` is a real bone now, so the Saddle-bone fallback is gone.
+- The camel sprays from its own mouth (0.45 s build-up, 0.12 s while spraying on) instead of the rider holding a water skin.
+- Refilling is an animation: standing still at water it lowers its head and drinks 25% of the canister per gulp. It drinks only where
+  its muzzle reaches water, or beside a discovered hidden spring.
+- Footsteps and voice moved from CamelRider to CamelEffects with new sounds.
+- Edits to five water scripts: `Models/WaterCamel/CURRENT/WaterCamel_V1/EDITS_TO_GAME_SCRIPTS.md`.
+
+## Unchanged
+- Spawn beside the market tent (16, 0, -21) with the Robux sign and Buy prompt; size 4.5x; collision (Blockcast sweep with slide,
+  steps up to 3 studs, deep water blocks it); Camel Rider pass; `GameEvents.CamelInput` accepts numbers only, from the rider only.
+- Water numbers (`Shared.Water.Config`, `Tools.CamelWater`): 150 water, 10 a spray, range 30, radius 15, cooldown 0.5 s. The server checks
+  water, target, cooldown and radius (`Water.Use`).
+
+## Dependencies
+WaterCamel_V1, WaterSystem as in Studio on 2026-12-26 (newer than V16), Monetization, Analytics, PreLobby (`Shared.GameMode`).
+
+## Verified / not verified
+- Verified in Studio play tests on 2026-12-26: Ride prompt, kneel, riding, galloping, drinking 30 to 150, no drinking on dry sand, four
+  sprays using 40 water and greening sand, the empty sound, getting off, no script errors.
+- Not verified: phones, several players at once, a real purchase, a live server.
+
+## Fidelity
+Native script source; all 24 files match Studio by length and checksum at save time.

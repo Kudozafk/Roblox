@@ -1,7 +1,22 @@
-# CamelRide — SPEC (V6, CURRENT)
+# CamelRide — SPEC (V7, CURRENT)
+
+**What it is:** everything that makes the rideable camel work. The camel's water is no longer an item.
+
+Files are in `CamelRide_V7/`.
+
+## Changes from V6 (new in V7)
+- The "Camel Canister" (CamelWater) has no hotbar slot or bag square and cannot be given. It exists only while riding.
+- `CamelReserve`: when the rider's hands are empty the camel's water is in use again.
+- An old save that holds `Owns_CamelWater` loses it when it is next written.
+- Shared script edits: `CamelRide_V7/EDITS_TO_GAME_SCRIPTS.md`. WaterCamel_V1's `Camel_Scripts.rbxm` holds the older CamelReserve: use the file here.
+
+Verified: no slot on foot or riding; ride, spray (150 to 130), bottle out and away again, getting off. Not verified: cleaning a real old save (read in code only).
+
+---
+## Carried over from the previous SPEC (still accurate unless changed above)
 
 **What it is:** everything that makes the rideable camel work: riding, animation, drinking, spraying, effects and sounds. The model
-is `Models/WaterCamel` (WaterCamel_V1). Exact Studio source in `CamelRide_V6/`; each file name is its Studio path.
+is `Models/WaterCamel` (WaterCamel_V1). Exact Studio source in `CamelRide_V7/`; each file name is its Studio path.
 
 | File | Type | Role |
 |---|---|---|
