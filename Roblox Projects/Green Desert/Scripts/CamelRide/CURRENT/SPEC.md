@@ -1,10 +1,37 @@
-# CamelRide — SPEC (V7, CURRENT)
+# CamelRide — SPEC (V8, CURRENT)
 
-**What it is:** everything that makes the rideable camel work. The camel's water is no longer an item.
+**What it is:** everything that makes the rideable camel work: riding, animation, drinking, the water stream, effects and sounds.
 
-Files are in `CamelRide_V7/`.
+Files are in `CamelRide_V8/`.
 
-## Changes from V6 (new in V7)
+## Changes from V7 (new in V8)
+- **No more shaking.** The server and the rider's screen both moved the rider's seat, and the camera read it in between. Now
+  `CamelRide` moves the camel and seat only when they have somewhere new to be, and `CamelAnimator` places everything just before the
+  camera (`BindToRenderStep`, Camera - 1).
+- **Gliding.** Each screen moves the camel smoothly between the server's positions (`glide` in `CamelAnimator`). Looks only: the server
+  still decides where the camel is.
+- Animation changes that interrupt each other, and the kneel, fade from the pose on the screen instead of jumping.
+- **One held stream.** Holding the button pours an unbroken jet that follows the aim, until it is let go, the rider gets off or the
+  canister is empty. A tap gives a short squirt. Build-up 0.30 s (was 0.45).
+- Water: 5 every 0.25 s, growth amount 2 (was 10 every 0.5 s, amount 4), so the same per second. Every second helping counts as a pour.
+- Signals: `StreamStart`, `StreamEnd` and `Hold` replace `WaterRelease`.
+- New looping sound `WaterStream`, asset 94481272868715 (user 4196286786), made from the camel's own spray sound.
+- Shared script edits: `CamelRide_V8/EDITS_TO_GAME_SCRIPTS.md`.
+
+Verified (Studio Play, fresh save, PC): no back-and-forth standing, trotting, turning or braking (one 0.04 stud blip when galloping
+into something); the canister drains to 0 with no break in the jet; letting go, a tap, pouring while trotting, and getting off
+mid-pour all stop it cleanly; no script errors.
+
+Not verified: a phone, a live server or real lag, a second player watching, braking from a full gallop in the open after the last
+smoothing change, the new sound by ear (it loads and plays).
+
+**Where older text below differs, this section is right** (0.45 s build-up, 0.12 s repeats, 10 a spray, cooldown 0.5 s and
+`CamelRide_V7/` paths are the old values).
+
+---
+## Carried over from V7
+
+### Changes from V6 (V7)
 - The "Camel Canister" (CamelWater) has no hotbar slot or bag square and cannot be given. It exists only while riding.
 - `CamelReserve`: when the rider's hands are empty the camel's water is in use again.
 - An old save that holds `Owns_CamelWater` loses it when it is next written.
@@ -53,4 +80,4 @@ WaterCamel_V1, WaterSystem as in Studio on 2026-12-26 (newer than V16), Monetiza
 - Not verified: phones, several players at once, a real purchase, a live server.
 
 ## Fidelity
-Native script source; all 24 files match Studio by length and checksum at save time.
+Native script source; all 24 scripts match Studio by length and checksum at save time (checked again for V8).

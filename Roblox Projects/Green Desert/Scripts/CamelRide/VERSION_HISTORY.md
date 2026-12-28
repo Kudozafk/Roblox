@@ -1,6 +1,13 @@
 # CamelRide — Version History
 
-## CamelRide_V7 — 2026-12-27 (CURRENT)
+## CamelRide_V8 — 2026-12-28 (CURRENT)
+- The ride no longer shakes, and holding the button pours one unbroken water stream until it is let go or the canister is empty.
+- Owner: "whenever someone gets on the camel it starts jittering and shaking" and "holding down the fire button and it keeps shooting
+  water out until it runs out". Approved: "approved" (2026-12-28).
+- Changed 6 scripts, 18 unchanged from V7, one new sound; edits to three shared water scripts.
+- Previous version: CamelRide_V7, kept in `ARCHIVE/CamelRide_V7/`.
+
+## CamelRide_V7 — 2026-12-27 (archived)
 - The camel's water is not a hotbar item any more (owner: "remove camel skin item").
 - Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
 - Previous version: CamelRide_V6, kept in `ARCHIVE/CamelRide_V6/`.
