@@ -57,4 +57,5 @@
 | Green Desert | ScarabPets | ScarabPets_V1 | 2026-12-28 | Roblox Projects/Green Desert/Models/ScarabPets/CURRENT/ |
 | Green Desert | DevPanel | DevPanel_V1 | 2026-12-28 | Roblox Projects/Green Desert/Scripts/DevPanel/CURRENT/ |
 | Green Desert | Artifacts | Artifacts_V1 | 2026-12-28 | Roblox Projects/Green Desert/Scripts/Artifacts/CURRENT/ |
-| Green Desert | TreasureTent | TreasureTent_V1 | 2026-12-28 | Roblox Projects/Green Desert/Models/TreasureTent/CURRENT/ |
+| Green Desert | TreasureTent | TreasureTent_V2 | 2026-12-29 | Roblox Projects/Green Desert/Models/TreasureTent/CURRENT/ |
+| Green Desert | IntroCutscene | IntroCutscene_V1 | 2026-12-29 | Roblox Projects/Green Desert/Scripts/IntroCutscene/CURRENT/ |
