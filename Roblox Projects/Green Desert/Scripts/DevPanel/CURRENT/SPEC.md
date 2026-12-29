@@ -31,8 +31,7 @@ The creator (user 4196286786), rank 255 if the game is ever group-owned, and eve
 - Removing an artifact does not lock its scarab again. Only the reset does.
 
 ## Depends on
-ScarabPets_V1 (the reset), the water system, ItemsKit, PreLobby, WorldAtmosphere, and the artifacts with the Treasure Tent, which are not
-saved in this repo yet.
+ScarabPets_V1 (the reset), Artifacts_V1, TreasureTent_V1, the water system, ItemsKit, PreLobby and WorldAtmosphere.
 
 ## Verified (Studio Play, fresh save, PC)
 Every artifact action, also with wrong names; Add and Remove by clicking; the counts; the shelf emptying; the first press on the reset.

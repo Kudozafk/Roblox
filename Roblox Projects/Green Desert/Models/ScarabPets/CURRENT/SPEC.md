@@ -54,8 +54,7 @@ Gamepad: D-pad up and right. Ride speed 17, running 34.
 Heart 113823433597890, chirp 77697098444691, purr 128022189272307, wings 92208006784724.
 
 ## Depends on
-- **The artifacts and the Treasure Tent (`Artifacts.ArtifactData`, `ArtifactServer`). They are not saved in this repo yet.** Without them
-  no scarab can be unlocked and the server scripts do not start.
+- **Artifacts_V1 and TreasureTent_V1.** Without them no scarab can be unlocked and the server scripts do not start.
 - The water system, WaterJetpack, FlyingWateringDrone, WellsAndDrones, WorldAtmosphere and the player save, through the edits above.
 
 ## Verified (Studio Play, fresh save, PC)
