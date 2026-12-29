@@ -54,3 +54,5 @@
 | Green Desert | TitleScreen | TitleScreen_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/TitleScreen/CURRENT/ |
 | Green Desert | RestorationBar | RestorationBar_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/RestorationBar/CURRENT/ |
 | Green Desert | DesertStandingTorch | DesertStandingTorch_V1 | 2026-12-28 | Roblox Projects/Green Desert/Models/DesertStandingTorch/CURRENT/ |
+| Green Desert | ScarabPets | ScarabPets_V1 | 2026-12-28 | Roblox Projects/Green Desert/Models/ScarabPets/CURRENT/ |
+| Green Desert | DevPanel | DevPanel_V1 | 2026-12-28 | Roblox Projects/Green Desert/Scripts/DevPanel/CURRENT/ |
