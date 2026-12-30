@@ -1,8 +1,15 @@
-# CamelRide — SPEC (V8, CURRENT)
+# CamelRide — SPEC (V9, CURRENT)
+
+## Changed in V9 (2026-12-29)
+- **A herd:** a camel always waits by the tent. When it is ridden off another takes its place, up to 6. A camel left elsewhere for 120 s leaves, and
+  so does a spare one at the tent after 15 s. All camels are named `Camel` in `Workspace.Gameplay`.
+- `CamelReserve` keeps the water of every ridden camel (`clear`, `step` take the camel). The camel sign shows the real "25 stud soak".
+- `WaterClient`: the aim looks past every camel (last part of `EDITS_TO_GAME_SCRIPTS.md`).
+- Tested in Studio: riding off, the new camel, the idle one leaving. Not tested: two riders at once.
 
 **What it is:** everything that makes the rideable camel work: riding, animation, drinking, the water stream, effects and sounds.
 
-Files are in `CamelRide_V8/`.
+Files are in `CamelRide_V9/`.
 
 ## Changes from V7 (new in V8)
 - **No more shaking.** The server and the rider's screen both moved the rider's seat, and the camera read it in between. Now
@@ -16,7 +23,7 @@ Files are in `CamelRide_V8/`.
 - Water: 5 every 0.25 s, growth amount 2 (was 10 every 0.5 s, amount 4), so the same per second. Every second helping counts as a pour.
 - Signals: `StreamStart`, `StreamEnd` and `Hold` replace `WaterRelease`.
 - New looping sound `WaterStream`, asset 94481272868715 (user 4196286786), made from the camel's own spray sound.
-- Shared script edits: `CamelRide_V8/EDITS_TO_GAME_SCRIPTS.md`.
+- Shared script edits: `CamelRide_V9/EDITS_TO_GAME_SCRIPTS.md`.
 
 Verified (Studio Play, fresh save, PC): no back-and-forth standing, trotting, turning or braking (one 0.04 stud blip when galloping
 into something); the canister drains to 0 with no break in the jet; letting go, a tap, pouring while trotting, and getting off

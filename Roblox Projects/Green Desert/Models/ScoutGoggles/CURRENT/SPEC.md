@@ -1,4 +1,7 @@
-# ScoutGoggles — SPEC (V1, CURRENT)
+# ScoutGoggles — SPEC (V2, CURRENT)
+
+## Changed in V2 (2026-12-29)
+- The button sits under the water card on touch screens (`Shared.Gear.GearRow`, WornGear_V2). Nothing else changed. Not tested on a real phone.
 
 **What it is:** the Scout Goggle Wrap from the owner's board (2026-12-27). 10,000 coins (price TBD). Upgrades come later (owner).
 

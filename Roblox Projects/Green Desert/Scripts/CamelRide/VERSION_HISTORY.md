@@ -1,6 +1,12 @@
 # CamelRide — Version History
 
-## CamelRide_V8 — 2026-12-28 (CURRENT)
+## CamelRide_V9 — 2026-12-29 (CURRENT)
+- More than one camel: there is always one by the tent, up to 6, and camels left behind go away.
+- Changed `CamelRide` and `CamelReserve`; one edit to `WaterClient`.
+- Approved: "yes approved" (2026-12-29), to the question whether the no-grass areas and these fixes are approved.
+- Previous version: CamelRide_V8, kept in `ARCHIVE/CamelRide_V8/`.
+
+## CamelRide_V8 — 2026-12-28
 - The ride no longer shakes, and holding the button pours one unbroken water stream until it is let go or the canister is empty.
 - Owner: "whenever someone gets on the camel it starts jittering and shaking" and "holding down the fire button and it keeps shooting
   water out until it runs out". Approved: "approved" (2026-12-28).

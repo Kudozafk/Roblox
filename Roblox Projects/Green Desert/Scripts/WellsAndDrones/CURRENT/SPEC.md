@@ -1,8 +1,13 @@
-# WellsAndDrones — SPEC (V1, CURRENT)
+# WellsAndDrones — SPEC (V2, CURRENT)
+
+## Changed in V2 (2026-12-29)
+- A well cannot be built where more than half of the ground within 10 studs is rock ("Nothing grows on rock. Choose a sandy place.").
+- On joining, a well waits until the saved world is back before it soaks, so old green ground is not paid again.
+- With 3 coins a cell (ToolBalance_V2), drones pay 1.5. Needs `Restore.rockShare` and `Restore.isRebuilding` (PlayTestFixes_V1).
 
 **What it is:** desert wells and watering drones for coins: up to 3 of each, rising prices, shared upgrades.
 
-Files are in `WellsAndDrones_V1/`.
+Files are in `WellsAndDrones_V2/`.
 
 | File | What |
 |---|---|

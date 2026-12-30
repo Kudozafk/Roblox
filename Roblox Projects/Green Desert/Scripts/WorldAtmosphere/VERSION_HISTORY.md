@@ -1,6 +1,12 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V6 — 2026-12-27 (CURRENT)
+## WorldAtmosphere_V7 — 2026-12-29 (CURRENT)
+- The "coming alive" notices are not repeated on every join.
+- Changed `World.Revival`.
+- Approved: "yes approved" (2026-12-29), to the question whether the no-grass areas and these fixes are approved.
+- Previous version: WorldAtmosphere_V6, kept in `ARCHIVE/WorldAtmosphere_V6/`.
+
+## WorldAtmosphere_V6 — 2026-12-27
 - Water colours and falls match OasisWater_V1; tumbleweeds are real twig meshes.
 - Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
 - Previous version: WorldAtmosphere_V5, kept in `ARCHIVE/WorldAtmosphere_V5/`.

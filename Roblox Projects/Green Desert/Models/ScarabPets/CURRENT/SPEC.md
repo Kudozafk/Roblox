@@ -1,4 +1,7 @@
-# ScarabPets — SPEC (V1, CURRENT)
+# ScarabPets — SPEC (V2, CURRENT)
+
+## Changed in V2 (2026-12-29)
+- The button sits under the water card on touch screens (`Shared.Gear.GearRow`, WornGear_V2). Nothing else changed. Not tested on a real phone.
 
 **What it is:** five scarab pets that follow the player and give a bonus, and the stone shrine at the market that shows which ones are
 unlocked. From the owner's two briefs and pictures (2026-12-28).

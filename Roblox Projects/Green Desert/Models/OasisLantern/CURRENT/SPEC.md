@@ -1,4 +1,7 @@
-# OasisLantern — SPEC (V1, CURRENT)
+# OasisLantern — SPEC (V2, CURRENT)
+
+## Changed in V2 (2026-12-29)
+- The button sits under the water card on touch screens (`Shared.Gear.GearRow`, WornGear_V2). Nothing else changed. Not tested on a real phone.
 
 **What it is:** a brass lantern worn on the right hip, from the owner's board and build guide "Oasis Lantern" (2026-12-27).
 6,000 coins in the Desert Villager's book (price TBD).

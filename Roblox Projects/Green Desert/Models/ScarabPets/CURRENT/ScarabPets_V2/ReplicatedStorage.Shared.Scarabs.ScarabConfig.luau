@@ -1,0 +1,72 @@
+-- ScarabConfig: the scarab pets (2026-12-28, owner's "Scarab Models" and "Scarab Shrine" sheets). Every number is here.
+-- Each artifact rarity has its scarab. Finding Need different artifacts of a rarity opens that rarity's scarab for good
+-- (selling them later changes nothing). One scarab walks with a player at a time and gives its bonus while it does.
+-- The server decides what is open and which one is out (ServerScriptService.Scarabs): player attributes
+--   Scarab = the one that is out ("Common" ... "OneOfAKind", nil for none)   ScarabOpen_<id> = true once open
+--   ScarabFound_<id> = how many different artifacts of that rarity were ever found
+local Config = {}
+local rgb = Color3.fromRGB
+local function id(n)
+	return "rbxassetid://" .. n
+end
+
+Config.Need = 2
+-- how much each bonus adds: 0.25 is a quarter more
+Config.Bonus = { Radius = 0.20, Speed = 0.25, Water = 0.30, Coins = 0.25 }
+Config.Order = { "Common", "Uncommon", "Rare", "Legendary", "OneOfAKind" }
+-- gives: its bonuses. scale: studs per model unit (a scarab is about 1.7 units long). beside, ahead: where it walks, in studs
+-- to the player's left and ahead. line: its colour in words and edges. neon, deep: the shrine's lit colours. glow: its eyes, gems and light.
+Config.List = {
+	Common = { name = "Green Scarab", rarity = "Common", gives = { "Radius" }, says = "Your water turns a wider patch green", scale = 1.9, beside = 4.2, ahead = 5.5, neon = rgb(60, 255, 30), line = rgb(140, 255, 70), deep = rgb(24, 120, 14), glow = rgb(255, 176, 60) },
+	Uncommon = { name = "Amber Scarab", rarity = "Uncommon", gives = { "Speed" }, says = "You run faster", scale = 2.2, beside = 4.6, ahead = 5.8, neon = rgb(255, 96, 16), line = rgb(255, 150, 50), deep = rgb(140, 32, 2), glow = rgb(255, 214, 150) },
+	Rare = { name = "Sapphire Scarab", rarity = "Rare", gives = { "Water" }, says = "Your water tools hold more water", scale = 2.5, beside = 5, ahead = 6, neon = rgb(40, 150, 255), line = rgb(90, 200, 255), deep = rgb(12, 70, 190), glow = rgb(110, 214, 255) },
+	Legendary = { name = "Golden Scarab", rarity = "Legendary", gives = { "Coins" }, says = "You earn more coins", scale = 2.9, beside = 5.6, ahead = 6.4, neon = rgb(255, 186, 20), line = rgb(255, 214, 80), deep = rgb(150, 78, 0), glow = rgb(255, 224, 120), sparkle = 3 },
+	OneOfAKind = { name = "Prism Scarab", rarity = "One of a Kind", gives = { "Radius", "Speed", "Water", "Coins" }, says = "All four bonuses at once, and you can ride it", scale = 5.6, beside = 10, ahead = 4, neon = rgb(158, 74, 255), line = rgb(226, 150, 255), deep = rgb(78, 14, 205), glow = rgb(206, 110, 255), sparkle = 9, light = 14, ride = true },
+}
+Config.BonusText = { Radius = "+%d%% water radius", Speed = "+%d%% run speed", Water = "+%d%% water held", Coins = "+%d%% coins" }
+
+Config.MenuKey = Enum.KeyCode.K
+Config.PetKey, Config.PetPad = Enum.KeyCode.P, Enum.KeyCode.DPadUp
+Config.RideKey, Config.RidePad = Enum.KeyCode.H, Enum.KeyCode.DPadRight
+Config.PetReach = 11 -- studs from the scarab's middle, on top of its own size
+Config.PetWait = 1.6 -- seconds between two pats of one scarab
+Config.DrawRange = 260
+
+-- riding (One of a Kind only)
+Config.Ride = { Walk = 17, Run = 34, Back = 8, Turn = 115, Accel = 26, Brake = 44, Step = 3, Sink = 0.9 }
+
+-- model numbers from Blender, in model units (the ground is Rise under the model's zero)
+Config.Rise = 0.115
+Config.Images = { Heart = id("113823433597890") }
+Config.Icons = { Common = id("104158331318345"), Uncommon = id("83397971374953"), Rare = id("115657615707287"), Legendary = id("86163980486817"), OneOfAKind = id("74762544793340") }
+Config.Sounds = { Chirp = id("77697098444691"), Purr = id("128022189272307"), Wings = id("92208006784724") }
+
+-- 1.25 when this player's scarab gives that bonus, else 1. Read by the server (the real values) and by the screens.
+function Config.times(player, bonus)
+	local def = player and Config.List[player:GetAttribute("Scarab") or ""]
+	if def and table.find(def.gives, bonus) then
+		return 1 + Config.Bonus[bonus]
+	end
+	return 1
+end
+
+-- "+20% water radius", one line for each bonus
+function Config.bonusLines(scarabId)
+	local lines = {}
+	for _, bonus in Config.List[scarabId].gives do
+		table.insert(lines, string.format(Config.BonusText[bonus], math.floor(Config.Bonus[bonus] * 100 + 0.5)))
+	end
+	return lines
+end
+
+-- The water's surface over (x, y, z) when that place is under water, else nil (a ray that starts under water cannot see it).
+local terrainOnly = RaycastParams.new()
+terrainOnly.FilterType = Enum.RaycastFilterType.Include
+terrainOnly.FilterDescendantsInstances = { workspace.Terrain }
+terrainOnly.IgnoreWater = false
+function Config.water(x, y, z)
+	local hit = workspace:Raycast(Vector3.new(x, y + 60, z), Vector3.new(0, -60, 0), terrainOnly)
+	return if hit and hit.Material == Enum.Material.Water then hit.Position.Y else nil
+end
+
+return Config

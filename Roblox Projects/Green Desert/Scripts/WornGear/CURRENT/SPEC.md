@@ -1,9 +1,13 @@
-# WornGear — SPEC (V1, CURRENT)
+# WornGear — SPEC (V2, CURRENT)
+
+## Changed in V2 (2026-12-29)
+- New `Shared.Gear.GearRow`: where the row of gear buttons starts. On touch screens it goes under the water card. Used by ScoutGoggles_V2, OasisLantern_V2 and ScarabPets_V2.
+- Not tested: a real phone.
 
 The system behind the gear players wear: Oasis Lantern, Scout Goggle Wrap, Desert Sand Boots. Each item's model, sounds and screen script
 are saved as its own asset in `Models/`.
 
-## Files in `WornGear_V1/` (exact Studio source, checked by checksum)
+## Files in `WornGear_V2/` (exact Studio source, checked by checksum)
 | File | Role |
 |---|---|
 | `ReplicatedStorage.Shared.Gear.GearConfig.luau` | Every number, colour, sound and price; `owns`, `stormShare`, `isNight` |

@@ -1,4 +1,9 @@
-# Artifacts — SPEC (V1, CURRENT)
+# Artifacts — SPEC (V2, CURRENT)
+
+## Changed in V2 (2026-12-29)
+- **The dig is checked:** the screen sends when the player pressed and let go, and the server plays the same game again with those presses (`played`).
+  80% of the meter is enough, so small frame rate differences do not matter. Before, a script could win without playing.
+- Tested in Studio: a faked win was refused, a dig won with real key presses was accepted.
 
 **What it is:** twelve artifacts buried in the desert. The player finds a mound, digs with a small game, sees a reveal, and sells the find
 at the Treasure Tent (TreasureTent_V1).

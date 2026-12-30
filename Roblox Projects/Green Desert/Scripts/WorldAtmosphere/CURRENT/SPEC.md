@@ -1,8 +1,12 @@
-# WorldAtmosphere — SPEC (V6, CURRENT)
+# WorldAtmosphere — SPEC (V7, CURRENT)
+
+## Changed in V7 (2026-12-29)
+- While a saved world comes back (`Workspace.WorldRebuilding`, PlayTestFixes_V1) the look follows at once and the "coming alive" notices stay silent.
+- Tested in Studio: a world rebuilt to 60% gave no notices.
 
 **What it is:** day, night, weather, sky and how the desert comes back to life.
 
-Files are in `WorldAtmosphere_V6/`.
+Files are in `WorldAtmosphere_V7/`.
 
 ## Changes from V5 (new in V6)
 - `World.Revival`: deeper water colours that mirror the sky (dead (40,86,88) to living (12,92,104), clear 0.34 to 0.46); the falls run at 62% from the start instead of 30%.
