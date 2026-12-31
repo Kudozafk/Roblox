@@ -1,6 +1,11 @@
 # WaterSystem — Version History
 
-## WaterSystem_V18 — 2026-12-30 (CURRENT)
+## WaterSystem_V19 — 2026-12-30 (CURRENT)
+- What the outro needs: "is everything green", the ending's flag per world, and no meadow under the new lake.
+- Approved: "approved we'll work more on it tomorrow" (2026-12-30), to the question whether the outro is approved for GitHub.
+- Previous version: WaterSystem_V18, kept in `ARCHIVE/WaterSystem_V18/`.
+
+## WaterSystem_V18 — 2026-12-30
 - The Thunder Cloud's wait is saved.
 - Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.
 - Previous version: WaterSystem_V17, kept in `ARCHIVE/WaterSystem_V17/`.

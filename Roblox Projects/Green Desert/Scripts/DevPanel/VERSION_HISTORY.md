@@ -1,6 +1,11 @@
 # DevPanel — Version History
 
-## DevPanel_V3 — 2026-12-30 (CURRENT)
+## DevPanel_V4 — 2026-12-30 (CURRENT)
+- Outro buttons.
+- Approved: "approved we'll work more on it tomorrow" (2026-12-30), to the question whether the outro is approved for GitHub.
+- Previous version: DevPanel_V3, kept in `ARCHIVE/DevPanel_V3/`.
+
+## DevPanel_V3 — 2026-12-30
 - Thunder Cloud test buttons.
 - Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.
 - Previous version: DevPanel_V2, kept in `ARCHIVE/DevPanel_V2/`.

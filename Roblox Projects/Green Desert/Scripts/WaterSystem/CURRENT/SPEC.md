@@ -1,4 +1,15 @@
-# WaterSystem — SPEC (V18, CURRENT)
+# WaterSystem — SPEC (V19, CURRENT)
+
+## Changed in V19 (2026-12-30)
+For the outro (OutroCutscene_V1):
+- `Water.Areas`: `allFull()` says whether every land is 100% green, `onAllFull(hook)` tells when the last one gets there.
+- `Water.PlayerData`: each world keeps whether its ending was seen (`worlds[slot].outro`, attribute `OutroSeen`); `ownsWorld(player)`.
+- `Water.Restore`: `bareLand(x0, x1, z0, z1)` lists land that is still bare (DEV replay).
+- `Features.GroundDecor`: nothing grows under the canyon's river and lake once they run; the film can say where the meadow must stand and keep small glades free.
+
+`GroundDecor` needs `Shared.Outro.OutroLake` (OutroCutscene_V1).
+
+**Files changed (exact Studio source):** `ServerScriptService.Water.Areas`, `ServerScriptService.Water.PlayerData`, `ServerScriptService.Water.Restore`, `StarterPlayer.StarterPlayerScripts.Features.GroundDecor`.
 
 ## Changed in V18 (2026-12-30)
 - `Water.PlayerData` saves when the next Thunder Cloud can be used (`stormReadyAt`). Nothing else changed.
@@ -39,7 +50,7 @@ New tool models in game and the Magic Water Staff (future Robux item).
   (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
 - Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
   WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
-  unchanged from V15. Folder `WaterSystem_V18/` holds all 38 files.
+  unchanged from V15. Folder `WaterSystem_V19/` holds all 38 files.
 - **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
   (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
 - Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in

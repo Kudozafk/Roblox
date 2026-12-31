@@ -2,7 +2,7 @@
 
 | Game | Asset | CURRENT | Approved | Path |
 |---|---|---|---|---|
-| Green Desert | WaterSystem | WaterSystem_V18 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
+| Green Desert | WaterSystem | WaterSystem_V19 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
 | Green Desert | PondWaterSource | PondWaterSource_V1 | 2026-11-26 | Roblox Projects/Green Desert/Maps/PondWaterSource/CURRENT/ |
 | Green Desert | ItemsConfig | ItemsConfig_V1 | 2026-11-26 | Roblox Projects/Green Desert/Scripts/ItemsConfig/CURRENT/ |
 | Green Desert | FirstPerson | FirstPerson_V4 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/FirstPerson/CURRENT/ |
@@ -55,7 +55,7 @@
 | Green Desert | RestorationBar | RestorationBar_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/RestorationBar/CURRENT/ |
 | Green Desert | DesertStandingTorch | DesertStandingTorch_V1 | 2026-12-28 | Roblox Projects/Green Desert/Models/DesertStandingTorch/CURRENT/ |
 | Green Desert | ScarabPets | ScarabPets_V3 | 2026-12-30 | Roblox Projects/Green Desert/Models/ScarabPets/CURRENT/ |
-| Green Desert | DevPanel | DevPanel_V3 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/DevPanel/CURRENT/ |
+| Green Desert | DevPanel | DevPanel_V4 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/DevPanel/CURRENT/ |
 | Green Desert | Artifacts | Artifacts_V3 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/Artifacts/CURRENT/ |
 | Green Desert | TreasureTent | TreasureTent_V3 | 2026-12-30 | Roblox Projects/Green Desert/Models/TreasureTent/CURRENT/ |
 | Green Desert | IntroCutscene | IntroCutscene_V1 | 2026-12-29 | Roblox Projects/Green Desert/Scripts/IntroCutscene/CURRENT/ |
@@ -71,3 +71,4 @@
 | Green Desert | DesertTrees | DesertTrees_V1 | 2026-12-30 | Roblox Projects/Green Desert/Models/DesertTrees/CURRENT/ |
 | Green Desert | CamelSign | CamelSign_V1 | 2026-12-30 | Roblox Projects/Green Desert/Models/CamelSign/CURRENT/ |
 | Green Desert | ScarabTeleporter | ScarabTeleporter_V1 | 2026-12-30 | Roblox Projects/Green Desert/Models/ScarabTeleporter/CURRENT/ |
+| Green Desert | OutroCutscene | OutroCutscene_V1 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/OutroCutscene/CURRENT/ |

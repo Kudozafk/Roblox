@@ -1,4 +1,9 @@
-# DevPanel — SPEC (V3, CURRENT)
+# DevPanel — SPEC (V4, CURRENT)
+
+## Changed in V4 (2026-12-30)
+- New buttons for the person who presses them: "Play Outro" and "Reset This World's Ending" (OutroCutscene_V1).
+
+**Files changed (exact Studio source):** `ServerScriptService.DevPanel.Client`, `ServerScriptService.DevPanel.Main`.
 
 ## Changed in V3 (2026-12-30)
 - New buttons: "+1 Thunder Cloud" and "Skip Its Wait". The Thunder Cloud pass button is gone.
