@@ -1,6 +1,12 @@
 # ThunderCloud — Version History
 
-## ThunderCloud_V4 — 2026-12-30 (CURRENT)
+## ThunderCloud_V5 — 2026-12-30 (CURRENT)
+- Thunder Clouds can be stocked and used one every 15 minutes; the storm follows the player who opens the bottle. Owner: "make the thunder cloud like the boosts in the sense you can own multiple but you cannot use them all at once, make it have a 15 minute cooldown".
+- Holding the bottle no longer drags the player under the map.
+- Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.
+- Previous version: ThunderCloud_V4, kept in `ARCHIVE/ThunderCloud_V4/`.
+
+## ThunderCloud_V4 — 2026-12-30
 - Behind the Thunder Cloud pass; new storm cloud model.
 - Owner: "thunder cloud lets finally put it behind a paywall and intergrate the model we made".
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.

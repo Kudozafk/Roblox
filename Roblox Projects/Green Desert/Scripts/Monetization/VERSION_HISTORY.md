@@ -1,6 +1,11 @@
 # Monetization — Version History
 
-## Monetization_V3 — 2026-12-30 (CURRENT)
+## Monetization_V4 — 2026-12-30 (CURRENT)
+- Thunder Cloud is no pass any more.
+- Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.
+- Previous version: Monetization_V3, kept in `ARCHIVE/Monetization_V3/`.
+
+## Monetization_V3 — 2026-12-30
 - Four real passes, three 15 minute boosts, and Auto Refill, the jetpack and the staff ready for their pass ids.
 - Prices are placeholders: the owner will set them later.
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.

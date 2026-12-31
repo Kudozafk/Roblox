@@ -1,4 +1,11 @@
-# RobuxShop — SPEC (V1, CURRENT)
+# RobuxShop — SPEC (V2, CURRENT)
+
+## Changed in V2 (2026-12-30)
+- Thunder Cloud moved from Game Passes to Boosts. Its card says how many the player has and when the next can be used. The V1 table below still lists it as a pass.
+- The Luck Boost's "+10%" no longer runs into its description.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.UI.RobuxShop`.
+**Files added:** `Previews/Shop_Thunder_Cloud.jpg`.
 
 **What it is:** the Robux shop page (`Shared.UI.RobuxShop`, moved out of GameUI, which had reached Roblox's script length limit) and `Features.BoostHud`, the timers beside the coins while a 15 minute boost runs.
 

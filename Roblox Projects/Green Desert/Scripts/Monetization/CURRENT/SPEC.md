@@ -1,4 +1,10 @@
-# Monetization — SPEC (V3, CURRENT)
+# Monetization — SPEC (V4, CURRENT)
+
+## Changed in V4 (2026-12-30)
+- The pass `ThunderCloud` is taken out: the Thunder Cloud is a developer product now (ThunderCloud_V5). The Thunder Cloud row in the V3 table below is out of date.
+- Prices are still placeholders.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Monetization`.
 
 ## Changed in V3 (2026-12-30)
 **Prices are not final.** Owner, 2026-12-30: "we'll work on pricing later". The numbers here are placeholders.

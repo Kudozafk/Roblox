@@ -1,0 +1,17 @@
+return {
+	id = "garden-plot",
+	font = Font.new("rbxasset://fonts/families/FredokaOne.json", Enum.FontWeight.Regular, Enum.FontStyle.Normal),
+	panel = Color3.fromRGB(150, 78, 42),
+	panelTransparency = 0,
+	text = Color3.fromRGB(255, 255, 255),
+	muted = Color3.fromRGB(218, 218, 218),
+	stroke = Color3.fromRGB(0, 0, 0),
+	strokeThickness = 2,
+	edge = Color3.fromRGB(48, 22, 10),
+	edgeTransparency = 0,
+	accent = Color3.fromRGB(83, 189, 43),
+	good = Color3.fromRGB(36, 226, 36),
+	warn = Color3.fromRGB(226, 26, 26),
+	track = Color3.fromRGB(38, 18, 8),
+	corner = 3,
+}

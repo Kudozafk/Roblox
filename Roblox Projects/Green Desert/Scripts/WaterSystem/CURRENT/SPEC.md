@@ -1,4 +1,9 @@
-# WaterSystem — SPEC (V17, CURRENT)
+# WaterSystem — SPEC (V18, CURRENT)
+
+## Changed in V18 (2026-12-30)
+- `Water.PlayerData` saves when the next Thunder Cloud can be used (`stormReadyAt`). Nothing else changed.
+
+**Files changed (exact Studio source):** `ServerScriptService.Water.PlayerData`.
 
 ## Changed in V17 (2026-12-30)
 **The whole system as it is in Studio on 2026-12-30.** The newest whole copy here was V16 (2026-12-09); the approved edits since then were saved as notes with other assets (`EDITS_TO_GAME_SCRIPTS.md` of NoGrowGround, PlayTestFixes, GamepadMenus, ScarabPets, CamelRide, ToolBalance and others). They are all inside these files now.
@@ -34,7 +39,7 @@ New tool models in game and the Magic Water Staff (future Robux item).
   (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
 - Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
   WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
-  unchanged from V15. Folder `WaterSystem_V17/` holds all 38 files.
+  unchanged from V15. Folder `WaterSystem_V18/` holds all 38 files.
 - **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
   (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
 - Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in

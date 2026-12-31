@@ -1,6 +1,11 @@
 # WaterSystem — Version History
 
-## WaterSystem_V17 — 2026-12-30 (CURRENT)
+## WaterSystem_V18 — 2026-12-30 (CURRENT)
+- The Thunder Cloud's wait is saved.
+- Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.
+- Previous version: WaterSystem_V17, kept in `ARCHIVE/WaterSystem_V17/`.
+
+## WaterSystem_V17 — 2026-12-30
 - The whole system as in Studio, with every approved edit since V16 inside.
 - New: infinite water, 2x Water, 2x Gold, desert trees, the 100% signal, steady dual guns.
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.

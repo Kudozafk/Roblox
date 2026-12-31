@@ -1,4 +1,9 @@
-# DevPanel — SPEC (V2, CURRENT)
+# DevPanel — SPEC (V3, CURRENT)
+
+## Changed in V3 (2026-12-30)
+- New buttons: "+1 Thunder Cloud" and "Skip Its Wait". The Thunder Cloud pass button is gone.
+
+**Files changed (exact Studio source):** `ServerScriptService.DevPanel.Client`, `ServerScriptService.DevPanel.Main`.
 
 ## Changed in V2 (2026-12-30)
 - New: play the 100% fireworks for any area; replay the intro; lend or take any pass (also Auto Refill, the jetpack and the staff); start or stop any boost.

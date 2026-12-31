@@ -2,7 +2,7 @@
 
 | Game | Asset | CURRENT | Approved | Path |
 |---|---|---|---|---|
-| Green Desert | WaterSystem | WaterSystem_V17 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
+| Green Desert | WaterSystem | WaterSystem_V18 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
 | Green Desert | PondWaterSource | PondWaterSource_V1 | 2026-11-26 | Roblox Projects/Green Desert/Maps/PondWaterSource/CURRENT/ |
 | Green Desert | ItemsConfig | ItemsConfig_V1 | 2026-11-26 | Roblox Projects/Green Desert/Scripts/ItemsConfig/CURRENT/ |
 | Green Desert | FirstPerson | FirstPerson_V4 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/FirstPerson/CURRENT/ |
@@ -22,10 +22,10 @@
 | Green Desert | RuinTextures | RuinTextures_V3 | 2026-12-27 | Roblox Projects/Green Desert/Maps/RuinTextures/CURRENT/ |
 | Green Desert | TerrainLook | TerrainLook_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/TerrainLook/CURRENT/ |
 | Green Desert | RockFormations | RockFormations_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/RockFormations/CURRENT/ |
-| Green Desert | ThunderCloud | ThunderCloud_V4 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/ThunderCloud/CURRENT/ |
-| Green Desert | Monetization | Monetization_V3 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/Monetization/CURRENT/ |
+| Green Desert | ThunderCloud | ThunderCloud_V5 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/ThunderCloud/CURRENT/ |
+| Green Desert | Monetization | Monetization_V4 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/Monetization/CURRENT/ |
 | Green Desert | PreLobby | PreLobby_V5 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/PreLobby/CURRENT/ |
-| Green Desert | ItemsKit | ItemsKit_V3 | 2026-12-07 | Roblox Projects/Green Desert/Scripts/ItemsKit/CURRENT/ |
+| Green Desert | ItemsKit | ItemsKit_V4 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/ItemsKit/CURRENT/ |
 | Green Desert | MapRuntime | MapRuntime_V2 | 2026-12-30 | Roblox Projects/Green Desert/Maps/MapRuntime/CURRENT/ |
 | Green Desert | Terraformer | Terraformer_V1 | 2026-12-05 | Roblox Projects/Green Desert/Models/Terraformer/CURRENT/ |
 | Green Desert | MapStreaming | MapStreaming_V1 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/MapStreaming/CURRENT/ |
@@ -55,7 +55,7 @@
 | Green Desert | RestorationBar | RestorationBar_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/RestorationBar/CURRENT/ |
 | Green Desert | DesertStandingTorch | DesertStandingTorch_V1 | 2026-12-28 | Roblox Projects/Green Desert/Models/DesertStandingTorch/CURRENT/ |
 | Green Desert | ScarabPets | ScarabPets_V3 | 2026-12-30 | Roblox Projects/Green Desert/Models/ScarabPets/CURRENT/ |
-| Green Desert | DevPanel | DevPanel_V2 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/DevPanel/CURRENT/ |
+| Green Desert | DevPanel | DevPanel_V3 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/DevPanel/CURRENT/ |
 | Green Desert | Artifacts | Artifacts_V3 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/Artifacts/CURRENT/ |
 | Green Desert | TreasureTent | TreasureTent_V3 | 2026-12-30 | Roblox Projects/Green Desert/Models/TreasureTent/CURRENT/ |
 | Green Desert | IntroCutscene | IntroCutscene_V1 | 2026-12-29 | Roblox Projects/Green Desert/Scripts/IntroCutscene/CURRENT/ |
@@ -65,7 +65,7 @@
 | Green Desert | HudIcons | HudIcons_V1 | 2026-12-30 | Roblox Projects/Green Desert/UI/HudIcons/CURRENT/ |
 | Green Desert | RestorersJournal | RestorersJournal_V1 | 2026-12-30 | Roblox Projects/Green Desert/UI/RestorersJournal/CURRENT/ |
 | Green Desert | WaterMeter | WaterMeter_V1 | 2026-12-30 | Roblox Projects/Green Desert/UI/WaterMeter/CURRENT/ |
-| Green Desert | RobuxShop | RobuxShop_V1 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/RobuxShop/CURRENT/ |
+| Green Desert | RobuxShop | RobuxShop_V2 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/RobuxShop/CURRENT/ |
 | Green Desert | Footsteps | Footsteps_V1 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/Footsteps/CURRENT/ |
 | Green Desert | AreaCelebration | AreaCelebration_V1 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/AreaCelebration/CURRENT/ |
 | Green Desert | DesertTrees | DesertTrees_V1 | 2026-12-30 | Roblox Projects/Green Desert/Models/DesertTrees/CURRENT/ |

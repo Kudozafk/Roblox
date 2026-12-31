@@ -1,6 +1,11 @@
 # DevPanel — Version History
 
-## DevPanel_V2 — 2026-12-30 (CURRENT)
+## DevPanel_V3 — 2026-12-30 (CURRENT)
+- Thunder Cloud test buttons.
+- Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.
+- Previous version: DevPanel_V2, kept in `ARCHIVE/DevPanel_V2/`.
+
+## DevPanel_V2 — 2026-12-30
 - Buttons for the area fireworks, the intro, every pass and every boost.
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
 - Previous version: DevPanel_V1, kept in `ARCHIVE/DevPanel_V1/`.

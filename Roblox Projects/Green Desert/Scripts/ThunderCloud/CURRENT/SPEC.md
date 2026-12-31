@@ -1,4 +1,20 @@
-# ThunderCloud — SPEC (V4, CURRENT)
+# ThunderCloud — SPEC (V5, CURRENT)
+
+## Changed in V5 (2026-12-30)
+**The Thunder Cloud is bought one storm at a time now; it is no game pass any more.**
+
+- One purchase of the developer product 3756727374 (99 Robux for now, not on sale yet) is one bottle. A player keeps up to 10 (`ThunderBottle.MAX`), saved.
+- All bottles are one tool with a count. Opening one lets out a storm that follows its owner for a minute and waters around them (`ThunderCloud.chase`).
+- **15 minutes** from opening one until the next can be opened (`ThunderBottle.COOLDOWN`). It is kept in the player attribute `StormReadyAt`, saved, and runs on while the player is away. The server decides; an early try uses nothing and says how long is left.
+- `ServerScriptService.ThunderCloud` (storms that came by themselves for pass owners) is gone. The old pass 2107276017 is not used: leave it off sale.
+- **Fixed:** the bottle's meshes were anchored, so holding it dragged the player under the map.
+- `ReplicatedStorage.ThunderBottleAssets.rbxm`, the bottle's model, is saved here for the first time.
+
+**Tested in Studio Play:** using one, the storm following a walk of 80 studs, an early try, the count and countdown, a rejoin (bottles and wait kept), Buy reaching Roblox. **Not tested:** a finished purchase, two players, a phone.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Monetization`, `ReplicatedStorage.Shared.ThunderBottle`, `ReplicatedStorage.Shared.ThunderCloud`, `ServerScriptService.ThunderBottles`, `StarterPlayer.StarterPlayerScripts.Features.ThunderBottleClient`, `StarterPlayer.StarterPlayerScripts.Features.ThunderCloud`.
+**Files added:** `ReplicatedStorage.ThunderBottleAssets.rbxm`, `Previews/Storm_Following.jpg`.
+**Files removed:** `ServerScriptService.ThunderCloud.luau`.
 
 ## Changed in V4 (2026-12-30)
 - The storm is behind its pass now, in Studio too (`PREVIEW_IN_STUDIO = false`).
@@ -11,15 +27,15 @@
 ## What changed in V3 (2026-12-07)
 Changed from V2 (1 file): `ServerScriptService.ThunderBottles` logs each bottle release (`Analytics.thunderBottleReleased`).
 **Dependency added:** `ServerScriptService.Analytics` (Analytics_V1).
-Folder `ThunderCloud_V4/` holds the exact Studio source of the changed file; the other 6 are the V2 copies, unchanged.
+Folder `ThunderCloud_V5/` holds the exact Studio source of the changed file; the other 6 are the V2 copies, unchanged.
 
 ## What changed in V2 (2026-12-06)
 **Added in V2: Thunder Cloud in a Bottle.** New files: `ReplicatedStorage.Shared.ThunderBottle` (settings, palettes, sounds, timing, product), `ServerScriptService.ThunderBottles` (inventory, 50/50 variant, purchase, release, rain), `StarterPlayer.StarterPlayerScripts.Features.ThunderBottleClient` (held effects, release sequence, storm extras). Changed: the three pass files (rain, per-owner timer, palette, cloud lifetime fix, menu hide). Depends on `Water.PlayerData` (WaterSystem_V14) for saving and on `ReplicatedStorage.ThunderBottleAssets` (Studio place, Blender FBX asset 99209275089934; Blender file `Roblox Projects/ThunderBottleProject/ThunderBottle.blend`). **Not finished:** the bottle developer product does not exist (id 0, price 49 is a placeholder).
-Folder `ThunderCloud_V4/` holds the exact Studio source (file names are Studio paths).
+Folder `ThunderCloud_V5/` holds the exact Studio source (file names are Studio paths).
 
 
 **What it is:** the Thunder Cloud game pass (99 Robux). Owners get a blue electric storm over their head every 45 s, and one
-right after they buy it. Every nearby player sees it. Exact Studio source in `ThunderCloud_V4/`; each file name is its Studio path.
+right after they buy it. Every nearby player sees it. Exact Studio source in `ThunderCloud_V5/`; each file name is its Studio path.
 
 | File | Type | Role |
 |---|---|---|

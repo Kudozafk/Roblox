@@ -1,6 +1,12 @@
 # ItemsKit — Version History
 
-## ItemsKit_V3 — 2026-12-07 (CURRENT)
+## ItemsKit_V4 — 2026-12-30 (CURRENT)
+- Counts and long countdowns in the hotbar, for the Thunder Cloud.
+- The eight slot hotbar in the game is saved whole.
+- Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.
+- Previous version: ItemsKit_V3, kept in `ARCHIVE/ItemsKit_V3/`.
+
+## ItemsKit_V3 — 2026-12-07
 - Analytics: loot-container purchases logged as spending (Analytics_V1).
 - Changed 1 script; the other 27 unchanged from V2.
 - Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". Matches Studio by length and checksum.

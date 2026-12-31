@@ -1,16 +1,26 @@
-# ItemsKit — SPEC (V3, CURRENT)
+# ItemsKit — SPEC (V4, CURRENT)
+
+## Changed in V4 (2026-12-30)
+- The hotbar shows a tool's own count (attribute `Count`) and writes long waits as minutes and seconds.
+- **The hotbar as it is in the game is saved here for the first time.** V3 still had the old five slot bar. The restoration hotbar of 2026-12-26 (eight slots with pictures, drag and drop, sizes for every screen) needs three more modules, which are added: `HotbarLayout`, `HotbarTheme`, `ItemDrag`.
+
+## Depends on
+HudIcons_V1 (`Shared.ItemIcons`).
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Kits.Items.BagPanel`, `ReplicatedStorage.Shared.Kits.Items.Config`, `ReplicatedStorage.Shared.Kits.Items.Hotbar`, `ReplicatedStorage.Shared.Kits.Items.Picture`.
+**Files added:** `ReplicatedStorage.Shared.Kits.Items.HotbarLayout`, `ReplicatedStorage.Shared.Kits.Items.HotbarTheme`, `ReplicatedStorage.Shared.Kits.Items.ItemDrag`.
 
 ## What changed in V3 (2026-12-07)
 Changed from V2 (1 file): `ServerScriptService.Kits.Items.Loot` logs loot-container purchases as coin spending (`Analytics.spend`).
 **Dependency added:** `ServerScriptService.Analytics` (Analytics_V1).
-Folder `ItemsKit_V3/` holds the exact Studio source of the changed file; the other 27 are the V2 copies, unchanged.
+Folder `ItemsKit_V4/` holds the exact Studio source of the changed file; the other 27 are the V2 copies, unchanged.
 
 ## What changed in V2 (2026-12-06)
 Changed from V1: `BagPanel` (wider, lists tools, move in/out) and `Hotbar` (selected-size fix, gamepad L1/R1, touch sizing).
-Folder `ItemsKit_V3/` holds the exact Studio source (file names are Studio paths).
+Folder `ItemsKit_V4/` holds the exact Studio source (file names are Studio paths).
 
 
-**What it is:** the Items kit (hotbar, bag, items in hand, pickups, loot, crafting, selling, wearables) that gives players the half water bottle and other items. Native Luau source in `ItemsKit_V3/`.
+**What it is:** the Items kit (hotbar, bag, items in hand, pickups, loot, crafting, selling, wearables) that gives players the half water bottle and other items. Native Luau source in `ItemsKit_V4/`.
 
 | File | Studio location | Bytes |
 |---|---|---|
