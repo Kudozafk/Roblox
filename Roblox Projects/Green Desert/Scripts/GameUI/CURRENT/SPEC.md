@@ -1,4 +1,16 @@
-# GameUI — SPEC (V8, CURRENT)
+# GameUI — SPEC (V9, CURRENT)
+
+## Changed in V9 (2026-12-30)
+**The whole HUD script as it is in Studio on 2026-12-30.** V8 was from 2026-12-07; the approved work since then is inside.
+
+- New look: HudIcons_V1, WaterMeter_V1, RestorersJournal_V1.
+- The Robux shop moved to its own module (RobuxShop_V1): this script had reached Roblox's 200,000 character limit.
+- The water card says "Infinite" with the Auto Refill pass; notices for boosts and the teleporter.
+- `Features.TutorialClient` is saved with it for the first time (new icons and meter).
+- The file is named by its Studio path now, inside `GameUI_V9/`.
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
+**Files added:** `StarterPlayer.StarterPlayerScripts.Features.TutorialClient`.
 
 ## What changed in V8 (2026-12-07)
 Changed from V7 (1 file): Collection is the only "coming soon" tab; Achievements is live. An Achievements hook opens `ProgressPanel` (four tabs: Achievements, Titles, Daily, Journey) from the nav button and the Y key.

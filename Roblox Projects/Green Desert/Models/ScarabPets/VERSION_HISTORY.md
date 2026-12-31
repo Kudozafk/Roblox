@@ -1,6 +1,11 @@
 # ScarabPets — Version History
 
-## ScarabPets_V2 — 2026-12-29 (CURRENT)
+## ScarabPets_V3 — 2026-12-30 (CURRENT)
+- New wing sound; sprint and double gold added to the scarabs' numbers.
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: ScarabPets_V2, kept in `ARCHIVE/ScarabPets_V2/`.
+
+## ScarabPets_V2 — 2026-12-29
 - The button is clear of the water card on touch screens.
 - Changed `ScarabMenu`.
 - Approved: "yes approved" (2026-12-29), to the question whether the no-grass areas and these fixes are approved.

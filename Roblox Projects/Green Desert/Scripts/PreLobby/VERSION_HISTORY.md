@@ -1,6 +1,11 @@
 # PreLobby — Version History
 
-## PreLobby_V4 — 2026-12-27 (CURRENT)
+## PreLobby_V5 — 2026-12-30 (CURRENT)
+- New icons in the lobby.
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: PreLobby_V4, kept in `ARCHIVE/PreLobby_V4/`.
+
+## PreLobby_V4 — 2026-12-27
 - The sky lobby world is new: a big, open, modern desert island. It is also saved here for the first time.
 - The old lobby world was never on GitHub; it is in the place file, `ServerStorage.Archive["SkyLobby_2026-12-27_Before"]`.
 - Approved: "approved" (2026-12-27), then "Bridge, bar and sky lobby" when asked what to save.

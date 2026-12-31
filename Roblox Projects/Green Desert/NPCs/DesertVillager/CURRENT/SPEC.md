@@ -1,8 +1,14 @@
-# DesertVillager — SPEC (V5, CURRENT)
+# DesertVillager — SPEC (V6, CURRENT)
+
+## Changed in V6 (2026-12-30)
+- Every line is a recording now, made phrase by phrase with a neural voice (Kokoro); it was Roblox text-to-speech. One audio file per speaker; `Shared.VillagerVoice` says where each line starts. A line without a recording falls back to text-to-speech.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.VillagerVoice`, `StarterPlayer.StarterPlayerScripts.Features.VillagerLife`.
+**Files added:** `Audio/Voice_DesertVillager.ogg`, `Source/say.py`, `Source/index.json`.
 
 **What it is:** the Desert Villager merchant. In Studio: `Workspace.Map.Market.DesertVillager`.
 
-Files are in `DesertVillager_V5/`.
+Files are in `DesertVillager_V6/`.
 
 ## Changes from V4 (new in V5)
 - `Market.rbxm`: `MetalnessMap = rbxassetid://73273480123976` (plain black) on the old-stone, wood and cloth SurfaceAppearances, so they no longer show gray. The cause is explained in RuinTextures_V3.

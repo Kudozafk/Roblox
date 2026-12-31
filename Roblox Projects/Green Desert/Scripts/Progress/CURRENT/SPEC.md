@@ -1,6 +1,13 @@
-# Progress — SPEC (V1, CURRENT)
+# Progress — SPEC (V2, CURRENT)
 
-**What it is:** achievements, titles and daily goals for Green Desert (spec "Achievements, Titles & Daily Goals", 2026-12-06). Folder `Progress_V1/` holds the exact Studio source.
+## Changed in V2 (2026-12-30)
+- Rewards are doubled by the 2x Gold boost.
+- The panel uses the new icons (HudIcons_V1).
+- Also holds the approved fixes of 2026-12-29 (goals, saving), which were saved as notes in PlayTestFixes_V1.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.UI.ProgressPanel`, `ServerScriptService.Water.Progress`.
+
+**What it is:** achievements, titles and daily goals for Green Desert (spec "Achievements, Titles & Daily Goals", 2026-12-06). Folder `Progress_V2/` holds the exact Studio source.
 
 | File | Studio path | Role |
 |---|---|---|

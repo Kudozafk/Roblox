@@ -1,6 +1,11 @@
 # AreaLandmarks — Version History
 
-## AreaLandmarks_V3 — 2026-12-27 (CURRENT)
+## AreaLandmarks_V4 — 2026-12-30 (CURRENT)
+- The Old Well refills water. Owner: "if it belongs there in the base game fix it".
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: AreaLandmarks_V3, kept in `ARCHIVE/AreaLandmarks_V3/`.
+
+## AreaLandmarks_V3 — 2026-12-27
 - Same gray-stone fix on the springs and the well.
 - Approved: "approved" (2026-12-27), then "Bridge, bar and sky lobby" when asked what to save.
 - Previous version: AreaLandmarks_V2, kept in `ARCHIVE/AreaLandmarks_V2/`.

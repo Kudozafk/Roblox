@@ -1,4 +1,11 @@
-# ScarabPets — SPEC (V2, CURRENT)
+# ScarabPets — SPEC (V3, CURRENT)
+
+## Changed in V3 (2026-12-30)
+- The wings sound like real wings fluttering instead of a hum (new `Audio/ScarabWings_Flutter.ogg`, id 99923226225105; the old file stays beside it).
+- The Sprint Boost pass (15% faster) and 2x Gold work together with the scarabs' bonuses (`ScarabServer`, `ScarabData`).
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Scarabs.ScarabConfig`, `ServerScriptService.Scarabs.ScarabData`, `ServerScriptService.Scarabs.ScarabServer`, `StarterPlayer.StarterPlayerScripts.Features.ScarabClient`.
+**Files added:** `Audio/ScarabWings_Flutter.ogg`, `Audio/wings.py`.
 
 ## Changed in V2 (2026-12-29)
 - The button sits under the water card on touch screens (`Shared.Gear.GearRow`, WornGear_V2). Nothing else changed. Not tested on a real phone.

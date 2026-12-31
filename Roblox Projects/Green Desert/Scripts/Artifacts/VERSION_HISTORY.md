@@ -1,6 +1,11 @@
 # Artifacts — Version History
 
-## Artifacts_V2 — 2026-12-29 (CURRENT)
+## Artifacts_V3 — 2026-12-30 (CURRENT)
+- The Luck Boost. Owner: "10 percent luck", "don't make it overpowered".
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: Artifacts_V2, kept in `ARCHIVE/Artifacts_V2/`.
+
+## Artifacts_V2 — 2026-12-29
 - The server checks that a dig was really played.
 - Changed `ArtifactServer` and `ArtifactClient`.
 - Approved: "yes approved" (2026-12-29), to the question whether the no-grass areas and these fixes are approved.

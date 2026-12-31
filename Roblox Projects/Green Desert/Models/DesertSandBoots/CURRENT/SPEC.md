@@ -1,4 +1,9 @@
-# DesertSandBoots — SPEC (V1, CURRENT)
+# DesertSandBoots — SPEC (V2, CURRENT)
+
+## Changed in V2 (2026-12-30)
+- The boots' steps follow the real footfall (`GroundSense.stepped`, Footsteps_V1) instead of their own timer.
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.Features.BootsClient`.
 
 **What it is:** worn boots from the owner's board "Desert Sand Boots" (2026-12-27). 18,000 coins (price TBD), always on.
 

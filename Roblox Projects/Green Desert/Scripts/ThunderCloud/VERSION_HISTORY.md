@@ -1,6 +1,12 @@
 # ThunderCloud — Version History
 
-## ThunderCloud_V3 — 2026-12-07 (CURRENT)
+## ThunderCloud_V4 — 2026-12-30 (CURRENT)
+- Behind the Thunder Cloud pass; new storm cloud model.
+- Owner: "thunder cloud lets finally put it behind a paywall and intergrate the model we made".
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: ThunderCloud_V3, kept in `ARCHIVE/ThunderCloud_V3/`.
+
+## ThunderCloud_V3 — 2026-12-07
 - Analytics: each bottle release is logged (Analytics_V1).
 - Changed 1 script; the other 6 unchanged from V2.
 - Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". Matches Studio by length and checksum.

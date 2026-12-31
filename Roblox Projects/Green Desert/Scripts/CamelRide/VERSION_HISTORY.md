@@ -1,6 +1,12 @@
 # CamelRide — Version History
 
-## CamelRide_V9 — 2026-12-29 (CURRENT)
+## CamelRide_V10 — 2026-12-30 (CURRENT)
+- The camel is behind its pass. Owner: "don't let anybody ride it unless you buy it".
+- New sign.
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: CamelRide_V9, kept in `ARCHIVE/CamelRide_V9/`.
+
+## CamelRide_V9 — 2026-12-29
 - More than one camel: there is always one by the tent, up to 6, and camels left behind go away.
 - Changed `CamelRide` and `CamelReserve`; one edit to `WaterClient`.
 - Approved: "yes approved" (2026-12-29), to the question whether the no-grass areas and these fixes are approved.

@@ -1,8 +1,14 @@
-# AreaLandmarks — SPEC (V3, CURRENT)
+# AreaLandmarks — SPEC (V4, CURRENT)
+
+## Changed in V4 (2026-12-30)
+- The Old Well in the Sunflower Meadow works: tools and drones can refill there (part `RefillSpot`, 14 studs). `Areas.rbxm` is exported again.
+
+**Files changed (exact Studio source):** none.
+**Files added:** `Areas.rbxm`.
 
 **What it is:** the five area landmarks with their hidden springs, and the three secret springs, in desert stone.
 
-Files are in `AreaLandmarks_V3/`.
+Files are in `AreaLandmarks_V4/`.
 
 ## Changes from V2 (new in V3)
 - `Areas.rbxm` and `Secrets.rbxm`: `MetalnessMap = rbxassetid://73273480123976` (plain black) on the old-stone, wood and cloth SurfaceAppearances, so they no longer show gray. The cause is explained in RuinTextures_V3.

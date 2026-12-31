@@ -1,8 +1,14 @@
-# PreLobby — SPEC (V4, CURRENT)
+# PreLobby — SPEC (V5, CURRENT)
+
+## Changed in V5 (2026-12-30)
+- The lobby's screens use the new icons (HudIcons_V1).
+- `Lobby.Store` holds the Studio test run switch that was already in the game.
+
+**Files changed (exact Studio source):** `ServerScriptService.Lobby.Store`, `StarterPlayer.StarterPlayerScripts.UI.LobbyUI`.
 
 **What it is:** the pre-lobby in the sky where parties form: a big modern desert island, and the scripts that run it.
 
-Files are in `PreLobby_V4/`.
+Files are in `PreLobby_V5/`.
 
 ## Changes from V3 (new in V4)
 Owner: "Give this whole sky lobby a look makeover upgrade, still want to have a desert vibe but modern and nicer, make it much bigger and spacious."
@@ -43,10 +49,10 @@ Real phone, two players, published server and real teleport, sandstorm in the lo
 
 ## What changed in V2 (2026-12-06)
 Changed from V1: `LobbyUI` refills the leaderboard YOU row when a board streams in.
-Folder `PreLobby_V4/` holds the exact Studio source (file names are Studio paths).
+Folder `PreLobby_V5/` holds the exact Studio source (file names are Studio paths).
 
 
-**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V4/`.
+**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V5/`.
 
 | File | Studio location | Bytes |
 |---|---|---|

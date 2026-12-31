@@ -1,6 +1,12 @@
-# MapRuntime — SPEC (V1, CURRENT)
+# MapRuntime — SPEC (V2, CURRENT)
 
-**What it is:** the generated runtime scripts that make the map's library models and meshes appear when the game runs. Native Luau source in `MapRuntime_V1/`.
+## Changed in V2 (2026-12-30)
+- A template with the attribute `StandsOnPivot` (the leaning palms) stands with its trunk's foot on the mark.
+- Also holds the approved fix for floating items on slopes (2026-12-27).
+
+**Files changed (exact Studio source):** `ServerScriptService.PlaceTemplates`.
+
+**What it is:** the generated runtime scripts that make the map's library models and meshes appear when the game runs. Native Luau source in `MapRuntime_V2/`.
 
 | File | Studio location | Bytes |
 |---|---|---|

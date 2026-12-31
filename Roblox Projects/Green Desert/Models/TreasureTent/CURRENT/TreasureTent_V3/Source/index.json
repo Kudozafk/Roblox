@@ -1,0 +1,166 @@
+{
+"villager": [
+[
+"Peace, traveler. Have a look at my wares.",
+0.3,
+3.492
+],
+[
+"Fill your bottle at the pond, then pour it on the dry sand. A better tool waters more.",
+4.292,
+5.817
+],
+[
+"Every drop counts. The more you restore, the more the land gives back.",
+10.609,
+5.14
+],
+[
+"This hourglass keeps the sun's time. Day or night, there's always work to do.",
+16.249,
+5.233
+],
+[
+"Welcome, welcome! Come closer, see what the oasis has to offer.",
+21.982,
+4.72
+],
+[
+"Oh! A restorer! The sands have been waiting for you.",
+27.202,
+4.083
+],
+[
+"Back again, friend? The desert grows greener every day.",
+31.785,
+4.195
+],
+[
+"A fine choice! May it carry much water.",
+36.48,
+3.651
+],
+[
+"Splendid! The dunes won't know what hit them!",
+40.631,
+3.432
+],
+[
+"Stronger already! The desert will thank you.",
+44.563,
+3.575
+],
+[
+"Ha! Now that is a proper tool.",
+48.638,
+3.02
+],
+[
+"Not enough coins yet, friend. Restore more ground and come back.",
+52.158,
+4.737
+],
+[
+"Patience. Every green patch brings a coin.",
+57.395,
+3.806
+],
+[
+"Safe travels, restorer.",
+61.702,
+2.32
+],
+[
+"Mind the sandstorms out there!",
+64.522,
+2.147
+],
+[
+"Go well. Bring the desert back to life.",
+67.168,
+3.597
+]
+],
+"keeper": [
+[
+"Welcome to the Treasure Tent! Come in, look around.",
+0.3,
+3.132
+],
+[
+"Come in, come in! Every shelf here has a story.",
+3.932,
+2.986
+],
+[
+"Oh! What did you dig up? Show me!",
+7.418,
+2.337
+],
+[
+"I see sand on your hands. You found something!",
+10.255,
+2.963
+],
+[
+"Dig up an artifact in the desert and bring it to me. I pay in coins.",
+13.719,
+4.384
+],
+[
+"Look for glints in the sand. The rarest ones hide the best.",
+18.602,
+3.578
+],
+[
+"The first one of each kind goes on your shelf. Can you find all twelve?",
+22.68,
+4.212
+],
+[
+"A dark shape on the shelf? That one's still out there.",
+27.392,
+3.145
+],
+[
+"Beautiful! Here are your coins.",
+31.036,
+2.248
+],
+[
+"A fine piece. The desert was hiding it well.",
+33.785,
+3.11
+],
+[
+"Ha! I knew you had a good eye.",
+37.395,
+2.062
+],
+[
+"A new one! It goes on your shelf right now.",
+39.957,
+2.597
+],
+[
+"I've never had one of these. Look at it shine!",
+43.054,
+2.871
+],
+[
+"All twelve! My friend, your collection is complete!",
+46.425,
+3.374
+],
+[
+"Happy digging!",
+50.3,
+1.02
+],
+[
+"Come back when your bag is heavy!",
+51.819,
+1.77
+]
+]
+}

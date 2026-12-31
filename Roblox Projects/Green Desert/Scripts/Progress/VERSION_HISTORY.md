@@ -1,6 +1,11 @@
 # Progress — Version History
 
-## Progress_V1 — 2026-12-07 (CURRENT)
+## Progress_V2 — 2026-12-30 (CURRENT)
+- 2x Gold on rewards; new icons; earlier approved fixes are in the files now.
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: Progress_V1, kept in `ARCHIVE/Progress_V1/`.
+
+## Progress_V1 — 2026-12-07
 - First approved version: 23 achievements (A19 removed), 23 titles, daily goals (3 a day with a bonus), restoration milestones, and the four-tab screen.
 - Zone goals live: A08, A14, A20, D07 and D17 are wired (D17 not yet tested in Studio).
 - Approved: "delete a19 and approve it all" (2026-12-07), scope "Everything in Studio". Verified: checksums of the three files; play test with a real DataStore save.

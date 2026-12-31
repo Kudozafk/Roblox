@@ -1,6 +1,11 @@
 # DesertVillager — Version History
 
-## DesertVillager_V5 — 2026-12-27 (CURRENT)
+## DesertVillager_V6 — 2026-12-30 (CURRENT)
+- Recorded voice. Owner: "make the villager voice lines less robotic".
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: DesertVillager_V5, kept in `ARCHIVE/DesertVillager_V5/`.
+
+## DesertVillager_V5 — 2026-12-27
 - Same fix on his clothes and body.
 - Approved: "approved" (2026-12-27), then "Bridge, bar and sky lobby" when asked what to save.
 - Previous version: DesertVillager_V4, kept in `ARCHIVE/DesertVillager_V4/`.

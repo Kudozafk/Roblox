@@ -1,4 +1,21 @@
-# WaterSystem — SPEC (V16, CURRENT)
+# WaterSystem — SPEC (V17, CURRENT)
+
+## Changed in V17 (2026-12-30)
+**The whole system as it is in Studio on 2026-12-30.** The newest whole copy here was V16 (2026-12-09); the approved edits since then were saved as notes with other assets (`EDITS_TO_GAME_SCRIPTS.md` of NoGrowGround, PlayTestFixes, GamepadMenus, ScarabPets, CamelRide, ToolBalance and others). They are all inside these files now.
+
+New since the last approval:
+- **Auto Refill** (`Tools`, `Sources`): the tools of a pass owner are full again the moment they spend water. It rests during a refill step of the tutorial, and each tankful counts as one refill for the goals.
+- **2x Water** (`ToolStats`) and **2x Gold** (`Areas`, `Springs`) boosts; boosts are saved (`PlayerData`).
+- The jetpack is a pass tool (`Config`, `ToolStats`).
+- **Desert trees and bushes** (`Decor`, `Restore`): DesertTrees_V1.
+- **100% of an area** tells every screen (`Areas`): AreaCelebration_V1.
+- **Dual Water Guns** no longer stutter while standing still (`DualGunsPose`).
+
+`Features.MagicStaffIdle` is no longer in the game (MagicWaterStaff replaced it) and is left out. `Water.SecretGround`, which `Water` uses, is saved here for the first time.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Water.Config`, `ReplicatedStorage.Shared.Water.Decor`, `ReplicatedStorage.Shared.Water.Refill`, `ReplicatedStorage.Shared.Water.ToolStats`, `ReplicatedStorage.WaterVFX.Modules.WaterEmitterConfig`, `ServerScriptService.Water.Areas`, `ServerScriptService.Water.PlayerData`, `ServerScriptService.Water.Restore`, `ServerScriptService.Water.Run`, `ServerScriptService.Water.Shop`, `ServerScriptService.Water.Sources`, `ServerScriptService.Water.Springs`, `ServerScriptService.Water.ToolModels`, `ServerScriptService.Water.Tools`, `ServerScriptService.Water.Use`, `StarterPlayer.StarterPlayerScripts.Features.DualGunsPose`, `StarterPlayer.StarterPlayerScripts.Features.GroundDecor`, `StarterPlayer.StarterPlayerScripts.Features.RefillPrompt`, `StarterPlayer.StarterPlayerScripts.Features.ToolEffects`, `StarterPlayer.StarterPlayerScripts.Features.WaterClient`.
+**Files added:** `ServerScriptService.Water.SecretGround`.
+**Files removed:** `StarterPlayer.StarterPlayerScripts.Features.MagicStaffIdle.luau`.
 
 ## What changed in V16 (2026-12-09)
 New tool models in game and the Magic Water Staff (future Robux item).
@@ -17,7 +34,7 @@ New tool models in game and the Magic Water Staff (future Robux item).
   (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
 - Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
   WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
-  unchanged from V15. Folder `WaterSystem_V16/` holds all 38 files.
+  unchanged from V15. Folder `WaterSystem_V17/` holds all 38 files.
 - **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
   (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
 - Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in

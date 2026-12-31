@@ -1,4 +1,10 @@
-# TreasureTent — SPEC (V2, CURRENT)
+# TreasureTent — SPEC (V3, CURRENT)
+
+## Changed in V3 (2026-12-30)
+- Every line of the Treasure Keeper is a recording now, made phrase by phrase with a neural voice (Kokoro); it was Roblox text-to-speech. One audio file per speaker; `Shared.VillagerVoice` says where each line starts. A line without a recording falls back to text-to-speech.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.VillagerVoice`, `StarterPlayer.StarterPlayerScripts.Features.TreasureKeeper`.
+**Files added:** `Audio/Voice_TreasureKeeper.ogg`, `Source/say.py`, `Source/index.json`.
 
 **What it is:** the tent on a wooden deck at the edge of the oasis where artifacts are sold. The Treasure Keeper stands behind the counter,
 and twelve spots show each player their own collection.

@@ -1,6 +1,12 @@
 # WaterSystem — Version History
 
-## WaterSystem_V16 — 2026-12-09 (CURRENT)
+## WaterSystem_V17 — 2026-12-30 (CURRENT)
+- The whole system as in Studio, with every approved edit since V16 inside.
+- New: infinite water, 2x Water, 2x Gold, desert trees, the 100% signal, steady dual guns.
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: WaterSystem_V16, kept in `ARCHIVE/WaterSystem_V16/`.
+
+## WaterSystem_V16 — 2026-12-09
 - Dual Water Guns replace the High-Pressure Blaster (alternating server-decided fire, save migration, two-handed pose); the
   six new Blender tool models wired in (guns, jug, backpack sprayer, bucket, watering can; bottle via ItemsKit); the Magic
   Water Staff as a future Robux item (OASIS AWAKENING effects, idle orb, hold pose, pass-tool giving, orb spin joint).

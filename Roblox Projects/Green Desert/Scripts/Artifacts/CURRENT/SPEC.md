@@ -1,4 +1,9 @@
-# Artifacts — SPEC (V2, CURRENT)
+# Artifacts — SPEC (V3, CURRENT)
+
+## Changed in V3 (2026-12-30)
+- **Luck Boost:** every rarity above Common comes 10% more often than normal (measured over 200,000 rolls: 30.7 / 13.2 / 4.96 / 0.54 %). It is rolled once per player and mound, so a mound cannot be tried again. A "Lucky!" message says when it helped.
+
+**Files changed (exact Studio source):** `ServerScriptService.Artifacts.ArtifactData`, `ServerScriptService.Artifacts.ArtifactServer`, `StarterPlayer.StarterPlayerScripts.Features.ArtifactClient`.
 
 ## Changed in V2 (2026-12-29)
 - **The dig is checked:** the screen sends when the player pressed and let go, and the server plays the same game again with those presses (`played`).

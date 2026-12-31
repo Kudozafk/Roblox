@@ -1,8 +1,16 @@
-# WaterJetpack — SPEC (V2, CURRENT)
+# WaterJetpack — SPEC (V3, CURRENT)
+
+## Changed in V3 (2026-12-30)
+- It belongs to the Jetpack pass (Monetization_V3) and is in the Robux shop. `GiveTo` is "Owners" now; before, the game's owner had it for nothing in live servers. The pass is not created yet, so no live player can have it.
+- A gift still works: `Owns_WaterJetpack`, which is saved.
+- With Auto Refill it never runs dry. Tested in Studio: 10 seconds of flight, always full.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Jetpack.JetpackConfig`, `ServerScriptService.Jetpack.JetpackServer`.
+**Files added:** `Previews/Infinite_Water_Flight.jpg`.
 
 **What it is:** the water jetpack, third person only.
 
-Files are in `WaterJetpack_V2/`.
+Files are in `WaterJetpack_V3/`.
 
 ## Changes from V1 (new in V2)
 - `JetpackConfig.ThirdPersonOnly = true` replaces `AutoThirdPerson`: while the jetpack is worn the view is third person. C and Settings cannot change it (player attribute `ThirdPersonOnly`, FirstPerson_V4).
@@ -15,9 +23,9 @@ Verified: third person on wearing, C and the setting refused, takeoff and hover,
 
 **What it is:** a water-powered jetpack worn on the back (owner brief and reference board, 2026-12-25). The player flies freely
 and its two water jets turn the ground below green. Separate from the watering drone.
-How to use and tune it, and what was tested: [GUIDE.md](WaterJetpack_V2/GUIDE.md).
+How to use and tune it, and what was tested: [GUIDE.md](WaterJetpack_V3/GUIDE.md).
 
-## Files in `WaterJetpack_V2/`
+## Files in `WaterJetpack_V3/`
 | File | Role |
 |---|---|
 | `*.luau` with a Studio path as its name | Exact Studio source (10 scripts, checked by checksum) |

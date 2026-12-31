@@ -1,6 +1,11 @@
 # WaterJetpack — Version History
 
-## WaterJetpack_V2 — 2026-12-27 (CURRENT)
+## WaterJetpack_V3 — 2026-12-30 (CURRENT)
+- For sale as a pass. Owner: "We also need to add the jetpack, and staff to the shop for people to buy".
+- Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
+- Previous version: WaterJetpack_V2, kept in `ARCHIVE/WaterJetpack_V2/`.
+
+## WaterJetpack_V2 — 2026-12-27
 - Locked to third person while worn.
 - Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
 - Previous version: WaterJetpack_V1, kept in `ARCHIVE/WaterJetpack_V1/`.

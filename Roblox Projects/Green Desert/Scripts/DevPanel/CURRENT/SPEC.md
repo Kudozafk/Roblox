@@ -1,4 +1,11 @@
-# DevPanel — SPEC (V1, CURRENT)
+# DevPanel — SPEC (V2, CURRENT)
+
+## Changed in V2 (2026-12-30)
+- New: play the 100% fireworks for any area; replay the intro; lend or take any pass (also Auto Refill, the jetpack and the staff); start or stop any boost.
+- Taking a pass away here also takes its tool, so the shop can be seen as a player without it. A pass really owned is back at the next join.
+- It still has to be deleted before the game is released.
+
+**Files changed (exact Studio source):** `ServerScriptService.DevPanel.Client`, `ServerScriptService.DevPanel.Main`.
 
 **What it is:** the owner's test panel, opened with the DEV tab on the left edge of the screen. This version adds the artifact section
 (owner, 2026-12-28); the rest of the panel was already in the game and is saved here for the first time.
