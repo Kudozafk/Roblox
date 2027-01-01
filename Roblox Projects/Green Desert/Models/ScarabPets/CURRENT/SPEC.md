@@ -1,4 +1,7 @@
-# ScarabPets — SPEC (V5, CURRENT)
+# ScarabPets — SPEC (V6, CURRENT)
+
+## Changed in V6 (2027-01-01)
+- News and the menu button wait while a discovery scene plays. The shells glow softly (EmissiveLook_V1).
 
 ## Changed in V5 (2027-01-01)
 **The Prism Scarab can hover** (`ScarabConfig.Hover`). Q (gamepad Y, or the round HOVER / LAND button on touch screens) lifts it about 4.5 studs off the ground or the water; the same again sets it down.

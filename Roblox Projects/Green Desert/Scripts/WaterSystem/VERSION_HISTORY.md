@@ -1,6 +1,16 @@
 # WaterSystem — Version History
 
-## WaterSystem_V21 — 2027-01-01 (CURRENT)
+## WaterSystem_V22 — 2027-01-01 (CURRENT)
+- Bug fixed: refilling with empty hands filled every tool. Only the tool in the hand is filled now.
+- Heatwave: every tool loses 1 water each 6 seconds (not for Auto Refill owners, not on the title or in the story).
+- Goggle upgrades in the shop and the save (up to four tiers).
+- Nothing grows under the stone lake bridge (see NoGrowGround_V2).
+- Hydro Beam and Water Dash join the water tools (see ToolAbility_V1).
+- Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
+- Changed scripts match Studio by length and checksum.
+- Previous version: WaterSystem_V21, kept in `ARCHIVE/WaterSystem_V21/`.
+
+## WaterSystem_V21 — 2027-01-01 (archived)
 - Saved water comes back in full, First Tool is logged, and the save can be started over from the DEV panel. From the release test of 2027-01-01.
 - Approved: "this all approved so save to github" (2027-01-01).
 - Previous version: WaterSystem_V20, kept in `ARCHIVE/WaterSystem_V20/`.

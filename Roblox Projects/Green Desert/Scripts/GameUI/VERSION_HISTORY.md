@@ -1,6 +1,13 @@
 # GameUI — Version History
 
-## GameUI_V11 — 2027-01-01 (CURRENT)
+## GameUI_V12 — 2027-01-01 (CURRENT)
+- The merchant's book has an upgrade page for the Scout Goggles (two paths, up to four tiers).
+- Settings: a row for the discovery scenes.
+- Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
+- Changed scripts match Studio by length and checksum.
+- Previous version: GameUI_V11, kept in `ARCHIVE/GameUI_V11/`.
+
+## GameUI_V11 — 2027-01-01 (archived)
 - The tutorial no longer covers the shop on phones; two shorter notes in Settings. From the release test of 2027-01-01.
 - Approved: "this all approved so save to github" (2027-01-01).
 - Previous version: GameUI_V10, kept in `ARCHIVE/GameUI_V10/`.

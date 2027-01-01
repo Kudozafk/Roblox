@@ -1,6 +1,12 @@
 # FlyingWateringDrone — Version History
 
-## FlyingWateringDrone_V2 — 2026-12-27 (CURRENT)
+## FlyingWateringDrone_V3 — 2027-01-01 (CURRENT)
+- Lights that show its water: yellow when it runs low, red when it is nearly empty. Movement fixes from the owner's brief.
+- Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
+- Changed scripts match Studio by length and checksum.
+- Previous version: FlyingWateringDrone_V2, kept in `ARCHIVE/FlyingWateringDrone_V2/`.
+
+## FlyingWateringDrone_V2 — 2026-12-27 (archived)
 - Sold in the shop: upgrades, coin share for the owner, no free drone.
 - Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
 - Previous version: FlyingWateringDrone_V1, kept in `ARCHIVE/FlyingWateringDrone_V1/`.

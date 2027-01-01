@@ -1,4 +1,7 @@
-# Progress — SPEC (V2, CURRENT)
+# Progress — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- Its news waits while a discovery scene plays.
 
 ## Changed in V2 (2026-12-30)
 - Rewards are doubled by the 2x Gold boost.
@@ -7,7 +10,7 @@
 
 **Files changed (exact Studio source):** `ReplicatedStorage.Shared.UI.ProgressPanel`, `ServerScriptService.Water.Progress`.
 
-**What it is:** achievements, titles and daily goals for Green Desert (spec "Achievements, Titles & Daily Goals", 2026-12-06). Folder `Progress_V2/` holds the exact Studio source.
+**What it is:** achievements, titles and daily goals for Green Desert (spec "Achievements, Titles & Daily Goals", 2026-12-06). Folder `Progress_V3/` holds the exact Studio source.
 
 | File | Studio path | Role |
 |---|---|---|

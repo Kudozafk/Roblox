@@ -1,4 +1,8 @@
-# GameUI — SPEC (V11, CURRENT)
+# GameUI — SPEC (V12, CURRENT)
+
+## Changed in V12 (2027-01-01)
+- The merchant's book has an upgrade page for the Scout Goggles (two paths, up to four tiers).
+- Settings: a row for the discovery scenes.
 
 ## Changed in V11 (2027-01-01)
 - Settings: shorter notes for Music and Camera, which were cut off.
@@ -24,7 +28,7 @@ Tested on an emulated small phone: the first tool was bought by tapping. Not see
 - The Robux shop moved to its own module (RobuxShop_V1): this script had reached Roblox's 200,000 character limit.
 - The water card says "Infinite" with the Auto Refill pass; notices for boosts and the teleporter.
 - `Features.TutorialClient` is saved with it for the first time (new icons and meter).
-- The file is named by its Studio path now, inside `GameUI_V11/`.
+- The file is named by its Studio path now, inside `GameUI_V12/`.
 
 **Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
 **Files added:** `StarterPlayer.StarterPlayerScripts.Features.TutorialClient`.

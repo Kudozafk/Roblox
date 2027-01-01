@@ -1,4 +1,9 @@
-# WornGear — SPEC (V2, CURRENT)
+# WornGear — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- `Gear.Upgrades`: tiers of worn gear, kept as `Up_<gear>_<path>` and saved with the tools' upgrades. Used by ScoutGoggles_V3.
+- `GearServer`: tier parts on the goggles, cooldown and range by tier, scan mode, the artifact ping.
+- `GearRow` also follows ForceMobileHud.
 
 ## Changed in V2 (2026-12-29)
 - New `Shared.Gear.GearRow`: where the row of gear buttons starts. On touch screens it goes under the water card. Used by ScoutGoggles_V2, OasisLantern_V2 and ScarabPets_V2.
@@ -7,7 +12,7 @@
 The system behind the gear players wear: Oasis Lantern, Scout Goggle Wrap, Desert Sand Boots. Each item's model, sounds and screen script
 are saved as its own asset in `Models/`.
 
-## Files in `WornGear_V2/` (exact Studio source, checked by checksum)
+## Files in `WornGear_V3/` (exact Studio source, checked by checksum)
 | File | Role |
 |---|---|
 | `ReplicatedStorage.Shared.Gear.GearConfig.luau` | Every number, colour, sound and price; `owns`, `stormShare`, `isNight` |

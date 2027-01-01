@@ -1,4 +1,8 @@
-# Terraformer — SPEC (V1, CURRENT)
+# Terraformer — SPEC (V2, CURRENT)
+
+## Changed in V2 (2027-01-01)
+- New model from the owner's boards, with full textures, water to be seen in the tanks and glowing parts. Its special move is in ToolAbility_V1.
+- The model itself lives in the place file (`ReplicatedStorage.Assets.Models.Terraformer`); the Blender source is here.
 
 **What it is:** the Terraformer water tool's 3D model, `ReplicatedStorage.Assets.Models.Terraformer`, made in Blender from the
 owner's concept picture (owner: "use blender to make this and replace the sprinkler with this"). The code that uses it is

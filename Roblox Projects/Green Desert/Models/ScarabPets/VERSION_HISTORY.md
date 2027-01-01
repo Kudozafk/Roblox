@@ -1,6 +1,12 @@
 # ScarabPets — Version History
 
-## ScarabPets_V5 — 2027-01-01 (CURRENT)
+## ScarabPets_V6 — 2027-01-01 (CURRENT)
+- News and the menu button wait while a discovery scene plays. The shells glow softly (EmissiveLook_V1).
+- Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
+- Changed scripts match Studio by length and checksum.
+- Previous version: ScarabPets_V5, kept in `ARCHIVE/ScarabPets_V5/`.
+
+## ScarabPets_V5 — 2027-01-01 (archived)
 - The Prism Scarab hovers (Q), with new speeds. Owner: "add a hover mode not too far off the ground while also keeping its ground moving", "it shouldn't be faster than the camel and it can't be better than the jetpack".
 - Approved: "this all approved so save to github" (2027-01-01).
 - Previous version: ScarabPets_V4, kept in `ARCHIVE/ScarabPets_V4/`.

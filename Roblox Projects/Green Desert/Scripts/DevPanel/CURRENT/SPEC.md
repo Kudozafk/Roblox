@@ -1,4 +1,8 @@
-# DevPanel — SPEC (V5, CURRENT)
+# DevPanel — SPEC (V6, CURRENT)
+
+## Changed in V6 (2027-01-01)
+- Discovery scenes: play any rarity or all five, only a show.
+- Scout Goggles: tier buttons and Ping now. Show a shop offer.
 
 ## Changed in V5 (2027-01-01)
 - New button **FreshStartRun**: replaces your own save with a brand-new one and kicks you, so the next join starts from nothing. It asks for a second press within 3 seconds, and works only on yourself. The old save is copied to `freshstartbackup_<UserId>` first (only the latest copy is kept); Robux purchase receipts are kept (`PlayerData.freshStart`, WaterSystem_V21).

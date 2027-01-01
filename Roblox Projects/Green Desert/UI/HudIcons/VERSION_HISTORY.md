@@ -1,6 +1,12 @@
 # HudIcons — Version History
 
-## HudIcons_V1 — 2026-12-30 (CURRENT)
+## HudIcons_V2 — 2027-01-01 (CURRENT)
+- New pictures: Dual Water Guns, Terraformer, Scout Goggles.
+- Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
+- Changed scripts match Studio by length and checksum.
+- Previous version: HudIcons_V1, kept in `ARCHIVE/HudIcons_V1/`.
+
+## HudIcons_V1 — 2026-12-30 (archived)
 - 36 new HUD icons in the desert style, then a new cactus, camel, boot and clover.
 - Owner asked for new icons, then: "fix the icon" (the cactus).
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.

@@ -1,4 +1,8 @@
-# Artifacts — SPEC (V4, CURRENT)
+# Artifacts — SPEC (V5, CURRENT)
+
+## Changed in V5 (2027-01-01)
+- The discovery scenes (ArtifactFinds_V1) play when one is dug up.
+- `ArtifactServer.around`: one of the mounds near a place, by chance, for the goggles' ping.
 
 ## Changed in V4 (2026-12-31)
 **Artifacts are shared.** Whoever digs one up, every player on the server gets one of their own: it counts for their scarabs and shelf, and they sell it for their own coins.

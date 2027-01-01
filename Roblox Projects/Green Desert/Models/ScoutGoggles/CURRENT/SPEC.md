@@ -1,4 +1,11 @@
-# ScoutGoggles — SPEC (V2, CURRENT)
+# ScoutGoggles — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- New model from the owner's concept: linen wrap, brass frame, cyan iris behind glass, and a part for every upgrade tier (Core1-4, Storm1-3, Filter).
+- Two upgrade paths, bought from the Desert Villager. Ability (4,000 / 9,000 / 20,000 / 40,000 coins): 24 s; 18 s and 175 studs; scan mode on G, 225 studs; a chance to ping a buried artifact with a beam. Storm sight (3,000 / 7,000 / 15,000): 5%, 10%, 20% less storm haze.
+- The ping: each look (6 s) has an 8% chance, at least 45 s apart, a mound within 600 studs; the beam stands 40 s or until it is dug up.
+- The wrap is no longer the accessory's Handle: Roblox sized the Handle again with the avatar's head, so it shrank away from the goggles and skin showed through.
+- Uploaded (user 4196286786): model 98323651616284, icon 100394050657271, glow masks 132117463598134 (frame, iris) and 110952029120159 (upgrades), ping target 76398448207686.
 
 ## Changed in V2 (2026-12-29)
 - The button sits under the water card on touch screens (`Shared.Gear.GearRow`, WornGear_V2). Nothing else changed. Not tested on a real phone.

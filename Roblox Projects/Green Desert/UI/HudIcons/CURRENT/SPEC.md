@@ -1,4 +1,7 @@
-# HudIcons — SPEC (V1, CURRENT)
+# HudIcons — SPEC (V2, CURRENT)
+
+## Changed in V2 (2027-01-01)
+- New pictures: Dual Water Guns, Terraformer, Scout Goggles.
 
 **What it is:** the game's own icon set for the HUD, menus and shop (36 desert icons, a flowering cactus for the restoration bar, and a camel, a winged boot and a clover for the shop). All were rendered in Blender for this game.
 

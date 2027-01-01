@@ -1,7 +1,10 @@
-# NoGrowGround — SPEC (V1, CURRENT)
+# NoGrowGround — SPEC (V2, CURRENT)
+
+## Changed in V2 (2027-01-01)
+- The stone lake bridge: no grass under it (owner's marked map). A strip 17 studs to each side of its line, in `Water.Config` NoGrow; the grass painted there is sand now.
 
 **What it is:** ground that never grows grass, from the owner's marked map ("whatever is highlighted in PINK should be changed to not grow grass, it's more
-rocks, mountains, and the colosseum"). It pays no coins and does not count toward any percentage. Files are in `NoGrowGround_V1/`.
+rocks, mountains, and the colosseum"). It pays no coins and does not count toward any percentage. Files are in `NoGrowGround_V2/`.
 
 ## Layers (`Config.Restore.NoGrowLayers`; set one to false and it grows again)
 | Layer | What | Cells that were land before |

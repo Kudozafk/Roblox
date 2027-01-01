@@ -1,6 +1,13 @@
 # DevPanel — Version History
 
-## DevPanel_V5 — 2027-01-01 (CURRENT)
+## DevPanel_V6 — 2027-01-01 (CURRENT)
+- Discovery scenes: play any rarity or all five, only a show.
+- Scout Goggles: tier buttons and Ping now. Show a shop offer.
+- Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
+- Changed scripts match Studio by length and checksum.
+- Previous version: DevPanel_V5, kept in `ARCHIVE/DevPanel_V5/`.
+
+## DevPanel_V5 — 2027-01-01 (archived)
 - FreshStartRun. Owner: "add the to the dev tool a freshstartrun command to reset our games when we want for testing". God ON and OFF fixed.
 - Approved: "this all approved so save to github" (2027-01-01).
 - Previous version: DevPanel_V4, kept in `ARCHIVE/DevPanel_V4/`.

@@ -1,6 +1,13 @@
 # Artifacts — Version History
 
-## Artifacts_V4 — 2026-12-31 (CURRENT)
+## Artifacts_V5 — 2027-01-01 (CURRENT)
+- The discovery scenes (ArtifactFinds_V1) play when one is dug up.
+- `ArtifactServer.around`: one of the mounds near a place, by chance, for the goggles' ping.
+- Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
+- Changed scripts match Studio by length and checksum.
+- Previous version: Artifacts_V4, kept in `ARCHIVE/Artifacts_V4/`.
+
+## Artifacts_V4 — 2026-12-31 (archived)
 - Owner: "each player has their own individual money ... Artifacts are shared and scarabs can be shared upon finding the artifacts".
 - Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
 - Previous version: Artifacts_V3, kept in `ARCHIVE/Artifacts_V3/`.

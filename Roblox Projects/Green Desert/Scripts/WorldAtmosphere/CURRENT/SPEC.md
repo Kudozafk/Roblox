@@ -1,4 +1,10 @@
-# WorldAtmosphere — SPEC (V9, CURRENT)
+# WorldAtmosphere — SPEC (V10, CURRENT)
+
+## Changed in V10 (2027-01-01)
+- The first weather of a server is a sandstorm, 150-210 s after the first player starts playing (+12 s warning). After it the old rhythm goes on.
+- New `WeatherNews`: a banner with a count before any weather, and a wall of sand that rolls in before a sandstorm.
+- Light in the air: a thin Atmosphere by day, sun rays, soft bloom, metal that mirrors the sky (`WorldConfig.Scatter`), and new `LightScatter`: glows round lamps and sun shafts through gaps. Roblox lights have no volumetric switch; this draws what it would do.
+- The goggles' Storm sight thins the storm.
 
 ## Changed in V9 (2027-01-01)
 **A sandstorm slows everything that moves a player.** One rule, `Shared.World.StormSlow`: `share(player, position)` is the share of normal speed in the weather there is now (0.375 in a storm, 0.75 with Desert Sand Boots, 1 in the Ever Oasis and in clear weather).
@@ -22,7 +28,7 @@ This version also takes in the edits to these scripts that were approved on 2026
 
 **What it is:** day, night, weather, sky and how the desert comes back to life.
 
-Files are in `WorldAtmosphere_V9/`.
+Files are in `WorldAtmosphere_V10/`.
 
 ## Changes from V5 (new in V6)
 - `World.Revival`: deeper water colours that mirror the sky (dead (40,86,88) to living (12,92,104), clear 0.34 to 0.46); the falls run at 62% from the start instead of 30%.

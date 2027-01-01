@@ -1,6 +1,15 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V9 — 2027-01-01 (CURRENT)
+## WorldAtmosphere_V10 — 2027-01-01 (CURRENT)
+- The first weather of a server is a sandstorm, 150-210 s after the first player starts playing (+12 s warning). After it the old rhythm goes on.
+- New `WeatherNews`: a banner with a count before any weather, and a wall of sand that rolls in before a sandstorm.
+- Light in the air: a thin Atmosphere by day, sun rays, soft bloom, metal that mirrors the sky (`WorldConfig.Scatter`), and new `LightScatter`: glows round lamps and sun shafts through gaps. Roblox lights have no volumetric switch; this draws what it would do.
+- The goggles' Storm sight thins the storm.
+- Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
+- Changed scripts match Studio by length and checksum.
+- Previous version: WorldAtmosphere_V9, kept in `ARCHIVE/WorldAtmosphere_V9/`.
+
+## WorldAtmosphere_V9 — 2027-01-01 (archived)
 - Sandstorms slow riding and flying too, by one shared rule. Owner: "for the sandstorm it needs to affect everything even if you're riding something".
 - Approved: "this all approved so save to github" (2027-01-01).
 - Previous version: WorldAtmosphere_V8, kept in `ARCHIVE/WorldAtmosphere_V8/`.

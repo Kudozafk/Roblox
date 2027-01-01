@@ -1,4 +1,8 @@
-# DualWaterGuns — SPEC (V1, CURRENT)
+# DualWaterGuns — SPEC (V2, CURRENT)
+
+## Changed in V2 (2027-01-01)
+- New model from the owner's boards, with full textures, water to be seen in the tanks and glowing parts. Its special move is in ToolAbility_V1.
+- The model itself lives in the place file (`ReplicatedStorage.Assets.Models.DualWaterGuns`); the Blender source is here.
 
 **What it is:** Dual Water Guns, the 3D model `ReplicatedStorage.Assets.Models.DualWaterGuns`, made in Blender from the owner's concept board. Two separate toy water guns, one per hand: white shell, safety-orange housing, charcoal grip, see-through cyan reservoir with water, blue cap and a green leaf on each gun's outer side. Right gun = the tool's Handle; left gun = Model LeftGun welded to the left hand on equip (LeftGunGrip).
 

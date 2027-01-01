@@ -1,4 +1,11 @@
-# WaterSystem — SPEC (V21, CURRENT)
+# WaterSystem — SPEC (V22, CURRENT)
+
+## Changed in V22 (2027-01-01)
+- Bug fixed: refilling with empty hands filled every tool. Only the tool in the hand is filled now.
+- Heatwave: every tool loses 1 water each 6 seconds (not for Auto Refill owners, not on the title or in the story).
+- Goggle upgrades in the shop and the save (up to four tiers).
+- Nothing grows under the stone lake bridge (see NoGrowGround_V2).
+- Hydro Beam and Water Dash join the water tools (see ToolAbility_V1).
 
 ## Changed in V21 (2027-01-01)
 From the release test:
@@ -66,7 +73,7 @@ New tool models in game and the Magic Water Staff (future Robux item).
   (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
 - Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
   WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
-  unchanged from V15. Folder `WaterSystem_V21/` holds all 38 files.
+  unchanged from V15. Folder `WaterSystem_V22/` holds all 38 files.
 - **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
   (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
 - Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in

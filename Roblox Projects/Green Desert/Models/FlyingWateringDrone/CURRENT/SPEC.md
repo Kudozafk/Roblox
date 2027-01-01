@@ -1,8 +1,11 @@
-# FlyingWateringDrone — SPEC (V2, CURRENT)
+# FlyingWateringDrone — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- Lights that show its water: yellow when it runs low, red when it is nearly empty. Movement fixes from the owner's brief.
 
 **What it is:** the watering drone, now bought in the shop and upgraded by its owner.
 
-Files are in `FlyingWateringDrone_V2/`.
+Files are in `FlyingWateringDrone_V3/`.
 
 ## Changes from V1 (new in V2)
 - `DroneConfig`: `WorldDrones` 0 (the free server drone is gone), `MaxDrones` 12.
@@ -18,9 +21,9 @@ Three maxed drones flew and refilled in Play. Not verified: a drone actually dri
 
 **What it is:** an autonomous agricultural watering drone (owner brief and reference board, 2026-12-25). It patrols the map,
 finds dry sand, waters it with eight nozzles, flies to water when its tank is low, refills and resumes its mission.
-How to use and tune it: [GUIDE.md](FlyingWateringDrone_V2/GUIDE.md).
+How to use and tune it: [GUIDE.md](FlyingWateringDrone_V3/GUIDE.md).
 
-## Files in `FlyingWateringDrone_V2/`
+## Files in `FlyingWateringDrone_V3/`
 | File | Role |
 |---|---|
 | `*.luau` with a Studio path as its name | Exact Studio source (10 scripts, checked by checksum) |
