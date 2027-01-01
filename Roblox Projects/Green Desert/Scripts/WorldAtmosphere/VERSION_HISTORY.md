@@ -1,6 +1,11 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V7 — 2026-12-29 (CURRENT)
+## WorldAtmosphere_V8 — 2026-12-31 (CURRENT)
+- Light for the sky view.
+- Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
+- Previous version: WorldAtmosphere_V7, kept in `ARCHIVE/WorldAtmosphere_V7/`.
+
+## WorldAtmosphere_V7 — 2026-12-29
 - The "coming alive" notices are not repeated on every join.
 - Changed `World.Revival`.
 - Approved: "yes approved" (2026-12-29), to the question whether the no-grass areas and these fixes are approved.

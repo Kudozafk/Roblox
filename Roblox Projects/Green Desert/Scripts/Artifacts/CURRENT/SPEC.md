@@ -1,4 +1,14 @@
-# Artifacts — SPEC (V3, CURRENT)
+# Artifacts — SPEC (V4, CURRENT)
+
+## Changed in V4 (2026-12-31)
+**Artifacts are shared.** Whoever digs one up, every player on the server gets one of their own: it counts for their scarabs and shelf, and they sell it for their own coins.
+- A One of a Kind goes only to those who never had it (the others read the news line, as before).
+- The others see a card with the artifact, its finder and its price (`ArtifactEvents.Found` "shared").
+- Money, tools and upgrades were already each player's own, and stay so.
+
+Tested with three stand-in friends (one who had the One of a Kinds already, one whose save was still loading); not with real ones.
+
+**Files changed (exact Studio source):** `ServerScriptService.Artifacts.ArtifactServer`, `StarterPlayer.StarterPlayerScripts.Features.ArtifactClient`.
 
 ## Changed in V3 (2026-12-30)
 - **Luck Boost:** every rarity above Common comes 10% more often than normal (measured over 200,000 rolls: 30.7 / 13.2 / 4.96 / 0.54 %). It is rolled once per player and mound, so a mound cannot be tried again. A "Lucky!" message says when it helped.

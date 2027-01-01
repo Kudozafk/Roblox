@@ -1,6 +1,11 @@
 # FirstPerson — Version History
 
-## FirstPerson_V4 — 2026-12-27 (CURRENT)
+## FirstPerson_V5 — 2026-12-31 (CURRENT)
+- The body is seen from the sky view.
+- Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
+- Previous version: FirstPerson_V4, kept in `ARCHIVE/FirstPerson_V4/`.
+
+## FirstPerson_V4 — 2026-12-27
 - Sprayer tank and hose no longer fill the first-person view; lock for the jetpack.
 - Approved: "approve" (2026-12-27), answering a report that said it would save this work and the older fixes with it.
 - Previous version: FirstPerson_V3, kept in `ARCHIVE/FirstPerson_V3/`.

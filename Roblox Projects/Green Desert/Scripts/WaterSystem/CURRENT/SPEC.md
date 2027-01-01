@@ -1,4 +1,10 @@
-# WaterSystem — SPEC (V19, CURRENT)
+# WaterSystem — SPEC (V20, CURRENT)
+
+## Changed in V20 (2026-12-31)
+- `WaterClient`: in the sky view the cursor aims from any height; a touch screen waters the way the player faces.
+- `MagicStaffFX`, `WaterImpactController`: effects near the player still play while the camera is high up (`Shared.SkyView.Eye`).
+
+**Files changed (exact Studio source):** `ReplicatedStorage.WaterVFX.Modules.MagicStaffFX`, `ReplicatedStorage.WaterVFX.Modules.WaterImpactController`, `StarterPlayer.StarterPlayerScripts.Features.WaterClient`.
 
 ## Changed in V19 (2026-12-30)
 For the outro (OutroCutscene_V1):
@@ -50,7 +56,7 @@ New tool models in game and the Magic Water Staff (future Robux item).
   (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
 - Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
   WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
-  unchanged from V15. Folder `WaterSystem_V19/` holds all 38 files.
+  unchanged from V15. Folder `WaterSystem_V20/` holds all 38 files.
 - **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
   (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
 - Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in

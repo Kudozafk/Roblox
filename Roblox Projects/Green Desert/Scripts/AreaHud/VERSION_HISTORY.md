@@ -1,6 +1,11 @@
 # AreaHud — Version History
 
-## AreaHud_V4 — 2026-12-06 (CURRENT)
+## AreaHud_V5 — 2026-12-31 (CURRENT)
+- No banner over the sky view.
+- Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
+- Previous version: AreaHud_V4, kept in `ARCHIVE/AreaHud_V4/`.
+
+## AreaHud_V4 — 2026-12-06
 - The bottom-left card that showed the area you are in and its completion is removed; that information is now the Here tab of the journal (GameUI_V7).
 - Approved: "approved" (2026-12-06), scope chosen as "Everything in Studio" (streaming plus all other unsaved work). Each file matches Studio by byte length and checksum. Not verified: a real phone, two players at once.
 - Previous version preserved in `ARCHIVE/AreaHud_V3/`.

@@ -1,6 +1,11 @@
 # GameUI — Version History
 
-## GameUI_V9 — 2026-12-30 (CURRENT)
+## GameUI_V10 — 2026-12-31 (CURRENT)
+- M, the mini map and the Sky View button; the World Map in a module of its own.
+- Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
+- Previous version: GameUI_V9, kept in `ARCHIVE/GameUI_V9/`.
+
+## GameUI_V9 — 2026-12-30
 - The whole HUD as in Studio: new icons, water meter, journal, and the shop in its own module.
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
 - Previous version: GameUI_V8, kept in `ARCHIVE/GameUI_V8/`.

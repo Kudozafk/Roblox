@@ -1,6 +1,11 @@
 # Artifacts — Version History
 
-## Artifacts_V3 — 2026-12-30 (CURRENT)
+## Artifacts_V4 — 2026-12-31 (CURRENT)
+- Owner: "each player has their own individual money ... Artifacts are shared and scarabs can be shared upon finding the artifacts".
+- Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
+- Previous version: Artifacts_V3, kept in `ARCHIVE/Artifacts_V3/`.
+
+## Artifacts_V3 — 2026-12-30
 - The Luck Boost. Owner: "10 percent luck", "don't make it overpowered".
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
 - Previous version: Artifacts_V2, kept in `ARCHIVE/Artifacts_V2/`.

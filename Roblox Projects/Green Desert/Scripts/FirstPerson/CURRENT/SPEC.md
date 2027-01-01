@@ -1,8 +1,13 @@
-# FirstPerson — SPEC (V4, CURRENT)
+# FirstPerson — SPEC (V5, CURRENT)
+
+## Changed in V5 (2026-12-31)
+The body, worn tools and hose are shown, and the centre dot hidden, while the sky view looks from outside (attribute `SkyBody`).
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.Features.FirstPerson`.
 
 **What it is:** the camera script (first person by default, third person on C).
 
-Files are in `FirstPerson_V4/`.
+Files are in `FirstPerson_V5/`.
 
 ## Changes from V3 (new in V4)
 - What a tool puts on the body (its Model `Backpack`: the Water Sprayer's tank) and the hose beam are hidden with the body in first person.

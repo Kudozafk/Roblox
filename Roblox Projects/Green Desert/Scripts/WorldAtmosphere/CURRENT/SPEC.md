@@ -1,4 +1,11 @@
-# WorldAtmosphere — SPEC (V7, CURRENT)
+# WorldAtmosphere — SPEC (V8, CURRENT)
+
+## Changed in V8 (2026-12-31)
+`WorldClient`: from the sky view (attribute `SkyLift`) haze, clouds, storm tint and night are thinned, so the land stays in sight.
+
+This version also takes in the edits to these scripts that were approved on 2026-12-29 and 2026-12-30 and were saved until now only as notes with other assets.
+
+**Files changed (exact Studio source):** `ServerScriptService.World.Atmosphere`, `StarterPlayer.StarterPlayerScripts.Features.WorldClient`.
 
 ## Changed in V7 (2026-12-29)
 - While a saved world comes back (`Workspace.WorldRebuilding`, PlayTestFixes_V1) the look follows at once and the "coming alive" notices stay silent.
@@ -6,7 +13,7 @@
 
 **What it is:** day, night, weather, sky and how the desert comes back to life.
 
-Files are in `WorldAtmosphere_V7/`.
+Files are in `WorldAtmosphere_V8/`.
 
 ## Changes from V5 (new in V6)
 - `World.Revival`: deeper water colours that mirror the sky (dead (40,86,88) to living (12,92,104), clear 0.34 to 0.46); the falls run at 62% from the start instead of 30%.

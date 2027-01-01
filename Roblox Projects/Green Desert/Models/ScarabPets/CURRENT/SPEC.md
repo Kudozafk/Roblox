@@ -1,4 +1,15 @@
-# ScarabPets — SPEC (V3, CURRENT)
+# ScarabPets — SPEC (V4, CURRENT)
+
+## Changed in V4 (2026-12-31)
+**With friends each scarab gives a little less** (`ScarabConfig.Share`): 100% alone, 80% with 2 players, 65% with 3, 55% with 4, 50% from 5 on. Golden Scarab: +25%, +20%, +16%, +14% coins. Everyone can have the same scarab out.
+- The server counts the players (Workspace attribute `ScarabPlayers`) and refreshes everyone's speed and tanks when somebody comes or goes.
+- The Scarabs menu shows the numbers of now and says why.
+- A friend's find counts for your scarabs too (Artifacts_V4).
+- `ScarabClient`: scarabs near the player stay in sight in the sky view (SkyView_V1).
+
+Tested alone and with pretended head counts of 2 to 5 (speed and tanks followed); not with real friends.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Scarabs.ScarabConfig`, `ServerScriptService.Scarabs.ScarabServer`, `StarterPlayer.StarterPlayerScripts.Features.ScarabClient`, `StarterPlayer.StarterPlayerScripts.Features.ScarabMenu`.
 
 ## Changed in V3 (2026-12-30)
 - The wings sound like real wings fluttering instead of a hum (new `Audio/ScarabWings_Flutter.ogg`, id 99923226225105; the old file stays beside it).

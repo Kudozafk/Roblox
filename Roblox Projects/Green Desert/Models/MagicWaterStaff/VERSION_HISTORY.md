@@ -1,6 +1,11 @@
 # MagicWaterStaff — Version History
 
-## MagicWaterStaff_V3 — 2026-12-27 (CURRENT)
+## MagicWaterStaff_V4 — 2026-12-31 (CURRENT)
+- Spells seen from the sky view.
+- Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
+- Previous version: MagicWaterStaff_V3, kept in `ARCHIVE/MagicWaterStaff_V3/`.
+
+## MagicWaterStaff_V3 — 2026-12-27
 - The charged spell's circles are twice as wide (radius 11 to 22 an orb). Nothing else changed.
 - Approved: "approve", then "Everything" when asked which work it covered (2026-12-27).
 - Previous version preserved in `ARCHIVE/MagicWaterStaff_V2/`.

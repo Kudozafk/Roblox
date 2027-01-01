@@ -1,4 +1,11 @@
-# GameUI — SPEC (V9, CURRENT)
+# GameUI — SPEC (V10, CURRENT)
+
+## Changed in V10 (2026-12-31)
+- **M and the Map button** open the sky view (SkyView_V1) instead of the World Map panel; M still closes the panel when it is open. New BindableEvent `PlayerGui.UIEvents.SkyView` ("next", "close").
+- The World Map moved out of `GameUI` into `Shared.UI.WorldMap`. It is also the **mini map** in the bottom right corner while the sky view is over the player (attribute `SkyStage` 1; not on phones); a click on it opens the panel. The panel has a **Sky View** button.
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
+**Files added:** `ReplicatedStorage.Shared.UI.WorldMap`.
 
 ## Changed in V9 (2026-12-30)
 **The whole HUD script as it is in Studio on 2026-12-30.** V8 was from 2026-12-07; the approved work since then is inside.
@@ -7,7 +14,7 @@
 - The Robux shop moved to its own module (RobuxShop_V1): this script had reached Roblox's 200,000 character limit.
 - The water card says "Infinite" with the Auto Refill pass; notices for boosts and the teleporter.
 - `Features.TutorialClient` is saved with it for the first time (new icons and meter).
-- The file is named by its Studio path now, inside `GameUI_V9/`.
+- The file is named by its Studio path now, inside `GameUI_V10/`.
 
 **Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
 **Files added:** `StarterPlayer.StarterPlayerScripts.Features.TutorialClient`.

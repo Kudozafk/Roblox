@@ -1,6 +1,11 @@
 # WaterSystem — Version History
 
-## WaterSystem_V19 — 2026-12-30 (CURRENT)
+## WaterSystem_V20 — 2026-12-31 (CURRENT)
+- Watering from the sky view.
+- Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
+- Previous version: WaterSystem_V19, kept in `ARCHIVE/WaterSystem_V19/`.
+
+## WaterSystem_V19 — 2026-12-30
 - What the outro needs: "is everything green", the ending's flag per world, and no meadow under the new lake.
 - Approved: "approved we'll work more on it tomorrow" (2026-12-30), to the question whether the outro is approved for GitHub.
 - Previous version: WaterSystem_V18, kept in `ARCHIVE/WaterSystem_V18/`.

@@ -1,4 +1,9 @@
-# AreaHud — SPEC (V4, CURRENT)
+# AreaHud — SPEC (V5, CURRENT)
+
+## Changed in V5 (2026-12-31)
+The banner on entering an area stays away while the sky view is open (attribute `SkyStage`). The file has its full Studio name now: `StarterPlayer.StarterPlayerScripts.Features.AreaHud.luau` (before: `AreaHud_V4.luau`).
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.Features.AreaHud`.
 
 ## What changed in V4 (2026-12-06)
 Changed from V3: the bottom-left area card is gone (moved into the GameUI journal's Here tab).
