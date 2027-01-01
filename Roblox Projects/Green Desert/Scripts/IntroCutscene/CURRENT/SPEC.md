@@ -1,4 +1,15 @@
-# IntroCutscene — SPEC (V1, CURRENT)
+# IntroCutscene — SPEC (V2, CURRENT)
+
+## Changed in V2 (2027-01-01)
+**It can be skipped.** From 10 seconds in (`IntroConfig.SkipAt`) a Skip button fades in at the top right; gamepad B does the same.
+- `Shared.Intro.SkipButton` is used by both films (OutroCutscene_V2).
+- A skipped film counts as seen (`IntroSeen`). The server takes the word "skipped" only once the film has run long enough.
+- This replaces "cannot be skipped" and the 87 s rule below.
+
+Tested in Studio Play as a new player: the button came at 10.0 s, a click ended the film, controls and HUD came back, and it counted as seen. Not tested: gamepad B, a real phone.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Intro.IntroConfig`, `ServerScriptService.Intro.IntroServer`, `StarterPlayer.StarterPlayerScripts.Features.IntroClient`.
+**Files added:** `ReplicatedStorage.Shared.Intro.SkipButton`.
 
 **What it is:** the story film a player sees once, the first time they enter the world. 88.5 seconds, 15 shots, narrated, cannot be skipped.
 

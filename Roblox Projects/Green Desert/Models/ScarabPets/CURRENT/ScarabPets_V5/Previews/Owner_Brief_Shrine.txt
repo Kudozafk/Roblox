@@ -1,0 +1,103 @@
+SCARAB SHRINE — MESSAGE.TXT
+Roblox desert-themed game | Build specification for Claude + Blender
+
+GOAL
+Build the Scarab Shrine shown in the attached updated reference image: a weathered sandstone
+obelisk with five glowing scarab emblems arranged vertically. Each emblem lights up as its rarity
+is unlocked.
+
+FINAL RARITY ORDER — BOTTOM TO TOP
+1. GREEN — COMMON — 1st unlock
+2. ORANGE — UNCOMMON — 2nd unlock
+3. BLUE — RARE — 3rd unlock
+4. GOLD — LEGENDARY — 4th unlock
+5. PRISMATIC PURPLE — ONE OF A KIND — 5th unlock; floats above the obelisk
+
+IMPORTANT
+- Exactly FIVE scarab emblems. Do not add a separate Godly tier.
+- One of a Kind replaces the former Godly/top tier.
+- Legendary is GOLD, not red.
+- One of a Kind is prismatic purple with cyan and gold accents.
+- Only One of a Kind floats. Keep approximately 1.5 Roblox studs of visible separation between it
+  and the obelisk top. Mount the other four emblems on the obelisk's front face.
+
+REFERENCE DIMENSIONS
+- Obelisk target: approximately 2–3 studs wide and 7–9 studs tall, excluding the floating emblem.
+- Floating emblem gap: approximately 1.5 studs.
+- Treat dimensions as visual targets; adjust slightly to fit the game environment and readability.
+
+VISUAL STYLE
+- Tall, slightly tapered ancient sandstone obelisk with rough carved surfaces.
+- Add restrained chips, cracks, worn edges, and subtle stone variation.
+- Add a few rocks, sand, and sparse dry grass around the base.
+- Use one consistent scarab silhouette for all five: rounded beetle shell, small curved horns,
+  central shell division, and short decorative side rays.
+- Keep the emblem shapes crisp and readable from normal Roblox gameplay distance.
+
+RARITY MATERIALS
+COMMON: vivid green glow and green accents.
+UNCOMMON: warm orange / amber glow.
+RARE: bright blue / cyan glow.
+LEGENDARY: rich golden-yellow glow with warm metallic gold accents. Never red.
+ONE OF A KIND: prismatic violet / purple core with shifting cyan and gold highlights; strongest glow,
+subtle magical aura, and optional restrained particles.
+
+BLENDER BUILD STEPS
+1. Model the tapered obelisk as a separate mesh with a broad stable base.
+2. Add modeled surface wear: chipped corners, shallow cracks, and irregular stone edges.
+3. Create one reusable scarab emblem mesh with a clean, recognizable silhouette.
+4. Keep the shell, horns, central division, and side rays as separate pieces if useful for materials.
+5. Duplicate the emblem five times and assign the correct rarity materials.
+6. Place Common, Uncommon, Rare, and Legendary vertically on the front face in bottom-to-top order.
+7. Float One of a Kind above the obelisk with approximately 1.5 studs of visible separation.
+8. Use controlled emissive materials and/or lights behind the emblems. Do not wash out their shapes.
+9. Give One of a Kind a restrained aura and optional small particles.
+10. Build base sand, rocks, and dry grass as separate reusable props.
+11. Use clear object names: Shrine_Obelisk, Scarab_Common, Scarab_Uncommon, Scarab_Rare,
+    Scarab_Legendary, Scarab_OneOfAKind, Shrine_Base_Rock_01.
+12. Apply transforms, use a consistent pivot, and check the model from the intended player camera angle.
+
+ROBLOX IMPLEMENTATION
+- Organize everything inside one Model named ScarabShrine with a clear root / PrimaryPart.
+- Keep all five emblems as separate named parts or submodels so each can be activated independently.
+- Use Neon materials and/or PointLight / SurfaceLight effects for unlocked states.
+- Store and validate player unlock progression on the server; do not trust client-only unlock values.
+- Locked emblems should appear dim or inactive; unlocked emblems should glow in their assigned color.
+- One of a Kind may have a gentle floating animation. Keep movement subtle and preserve the visible gap.
+- Test visibility, scale, lighting, and glow at normal Roblox gameplay distance.
+
+SUGGESTED HIERARCHY
+ScarabShrine
+  Shrine_Root
+  Obelisk
+  Scarab_Common
+  Scarab_Uncommon
+  Scarab_Rare
+  Scarab_Legendary
+  Scarab_OneOfAKind
+  Shrine_Base_Dressing
+  Shrine_Effects
+
+DELIVERABLES
+- Organized Blender source file with named objects and collections.
+- Exported game-ready shrine model.
+- Separate rarity materials / glow settings for all five emblems.
+- Roblox Studio test with locked and unlocked visual states.
+- Simple progression test activating the emblems in the correct order.
+
+MESSAGE FOR CLAUDE
+Please build the Scarab Shrine using the attached updated reference image and this specification.
+Create exactly five rarity scarabs, arranged bottom to top: GREEN Common, ORANGE Uncommon,
+BLUE Rare, GOLD Legendary, and PRISMATIC PURPLE One of a Kind.
+
+Do not create a separate Godly tier. One of a Kind replaces Godly and is the highest rarity.
+Legendary must be GOLD, never red. One of a Kind is the only floating emblem and must sit about
+1.5 Roblox studs above the obelisk. The other four emblems are mounted on the front face.
+
+Build a weathered sandstone obelisk with subtle cracks, chips, and restrained desert dressing.
+Create one clean reusable scarab emblem shape and duplicate it for all five rarities, changing
+materials and emissive colors. Keep all parts organized and independently controllable.
+
+Prepare the model for Roblox Studio with clear names, a consistent pivot, independent unlock states,
+and server-validated progression. Make the One of a Kind glow more special with prismatic color,
+a subtle aura, and gentle floating motion. Test the result at normal gameplay scale and distance.

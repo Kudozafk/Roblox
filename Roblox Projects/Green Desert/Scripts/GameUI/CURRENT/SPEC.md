@@ -1,4 +1,14 @@
-# GameUI — SPEC (V10, CURRENT)
+# GameUI — SPEC (V11, CURRENT)
+
+## Changed in V11 (2027-01-01)
+- Settings: shorter notes for Music and Camera, which were cut off.
+- Tutorial: the step bubble hides while a panel is open. In the merchant's book the "buy" step is one line above the book, so it no longer covers what is being bought.
+- The tutorial's server script and settings are saved with it for the first time (`Tutorial` also writes nothing after a FreshStartRun).
+
+Tested on an emulated small phone: the first tool was bought by tapping. Not seen on screen: the new Camera note.
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`, `StarterPlayer.StarterPlayerScripts.Features.TutorialClient`.
+**Files added:** `ServerScriptService.Tutorial`, `ReplicatedStorage.Shared.TutorialConfig`.
 
 ## Changed in V10 (2026-12-31)
 - **M and the Map button** open the sky view (SkyView_V1) instead of the World Map panel; M still closes the panel when it is open. New BindableEvent `PlayerGui.UIEvents.SkyView` ("next", "close").
@@ -14,7 +24,7 @@
 - The Robux shop moved to its own module (RobuxShop_V1): this script had reached Roblox's 200,000 character limit.
 - The water card says "Infinite" with the Auto Refill pass; notices for boosts and the teleporter.
 - `Features.TutorialClient` is saved with it for the first time (new icons and meter).
-- The file is named by its Studio path now, inside `GameUI_V10/`.
+- The file is named by its Studio path now, inside `GameUI_V11/`.
 
 **Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
 **Files added:** `StarterPlayer.StarterPlayerScripts.Features.TutorialClient`.

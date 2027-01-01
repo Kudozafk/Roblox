@@ -1,6 +1,11 @@
 # GameUI — Version History
 
-## GameUI_V10 — 2026-12-31 (CURRENT)
+## GameUI_V11 — 2027-01-01 (CURRENT)
+- The tutorial no longer covers the shop on phones; two shorter notes in Settings. From the release test of 2027-01-01.
+- Approved: "this all approved so save to github" (2027-01-01).
+- Previous version: GameUI_V10, kept in `ARCHIVE/GameUI_V10/`.
+
+## GameUI_V10 — 2026-12-31
 - M, the mini map and the Sky View button; the World Map in a module of its own.
 - Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
 - Previous version: GameUI_V9, kept in `ARCHIVE/GameUI_V9/`.

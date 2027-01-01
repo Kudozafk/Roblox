@@ -1,6 +1,11 @@
 # ScarabPets — Version History
 
-## ScarabPets_V4 — 2026-12-31 (CURRENT)
+## ScarabPets_V5 — 2027-01-01 (CURRENT)
+- The Prism Scarab hovers (Q), with new speeds. Owner: "add a hover mode not too far off the ground while also keeping its ground moving", "it shouldn't be faster than the camel and it can't be better than the jetpack".
+- Approved: "this all approved so save to github" (2027-01-01).
+- Previous version: ScarabPets_V4, kept in `ARCHIVE/ScarabPets_V4/`.
+
+## ScarabPets_V4 — 2026-12-31
 - Owner: "let's nerf the stacks a bit per player so it's not overpowered, in solo we can leave it the same but the higher the player count the lower that percentage should go".
 - Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
 - Previous version: ScarabPets_V3, kept in `ARCHIVE/ScarabPets_V3/`.

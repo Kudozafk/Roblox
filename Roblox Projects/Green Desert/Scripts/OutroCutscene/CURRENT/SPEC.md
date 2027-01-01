@@ -1,4 +1,13 @@
-# OutroCutscene — SPEC (V1, CURRENT)
+# OutroCutscene — SPEC (V2, CURRENT)
+
+## Changed in V2 (2027-01-01)
+**It can be skipped.** From 10 seconds in (`OutroConfig.SkipAt`) a Skip button fades in at the top right; gamepad B does the same. It is `Shared.Intro.SkipButton` (IntroCutscene_V2).
+- A skipped ending counts as seen for that world. The server takes the word "skipped" only once the film has run long enough.
+- This replaces "cannot be skipped" below.
+
+Tested with the DEV panel's Play Outro on an emulated phone: the button came at 10.0 s and a tap ended the film cleanly. Not tested: skipping after truly reaching 100%, gamepad B.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Outro.OutroConfig`, `ServerScriptService.Outro.OutroServer`, `StarterPlayer.StarterPlayerScripts.Features.OutroClient`.
 
 **What it is:** the ending film of the game. 126 seconds, 28 camera shots, played on the real map over the green the player grew. It cannot be skipped.
 

@@ -1,6 +1,13 @@
-# Analytics — SPEC (V1, CURRENT)
+# Analytics — SPEC (V2, CURRENT)
 
-**What it is:** server-side analytics for Green. One module (`ServerScriptService.Analytics`) and a runner (`ServerScriptService.AnalyticsRunner`) that starts the per-player work. Nothing trusts the client, and no event fires twice for the same thing in one session. Folder `Analytics_V1/` holds the exact Studio source.
+## Changed in V2 (2027-01-01)
+- Coins from pouring are added up and sent every 20 seconds (`POUR_SECONDS`), and before coins are spent or the player leaves. They were sent several times a second, and Roblox silently drops events past its limit.
+
+Tested in Studio: 20 casts became 2 events. Not verified: the Creator Hub dashboard.
+
+**Files changed (exact Studio source):** `ServerScriptService.Analytics`.
+
+**What it is:** server-side analytics for Green. One module (`ServerScriptService.Analytics`) and a runner (`ServerScriptService.AnalyticsRunner`) that starts the per-player work. Nothing trusts the client, and no event fires twice for the same thing in one session. Folder `Analytics_V2/` holds the exact Studio source.
 
 ## Events
 | Event | Kind | Fires when |

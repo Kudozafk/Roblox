@@ -1,4 +1,13 @@
-# WorldAtmosphere — SPEC (V8, CURRENT)
+# WorldAtmosphere — SPEC (V9, CURRENT)
+
+## Changed in V9 (2027-01-01)
+**A sandstorm slows everything that moves a player.** One rule, `Shared.World.StormSlow`: `share(player, position)` is the share of normal speed in the weather there is now (0.375 in a storm, 0.75 with Desert Sand Boots, 1 in the Ever Oasis and in clear weather).
+- Used by walking (`Atmosphere`), the camel (CamelRide_V11), the ridden and hovering scarab (ScarabPets_V5) and the jetpack (WaterJetpack_V4).
+- A rider's own walking speed is slowed too, so getting off in a storm is no short sprint.
+- The Watering Drone is not slowed: nobody rides it.
+
+**Files changed (exact Studio source):** `ServerScriptService.World.Atmosphere`, `ReplicatedStorage.Shared.World.WorldConfig`.
+**Files added:** `ReplicatedStorage.Shared.World.StormSlow`.
 
 ## Changed in V8 (2026-12-31)
 `WorldClient`: from the sky view (attribute `SkyLift`) haze, clouds, storm tint and night are thinned, so the land stays in sight.
@@ -13,7 +22,7 @@ This version also takes in the edits to these scripts that were approved on 2026
 
 **What it is:** day, night, weather, sky and how the desert comes back to life.
 
-Files are in `WorldAtmosphere_V8/`.
+Files are in `WorldAtmosphere_V9/`.
 
 ## Changes from V5 (new in V6)
 - `World.Revival`: deeper water colours that mirror the sky (dead (40,86,88) to living (12,92,104), clear 0.34 to 0.46); the falls run at 62% from the start instead of 30%.

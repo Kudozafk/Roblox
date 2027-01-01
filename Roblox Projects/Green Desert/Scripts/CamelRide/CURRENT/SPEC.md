@@ -1,4 +1,14 @@
-# CamelRide — SPEC (V10, CURRENT)
+# CamelRide — SPEC (V11, CURRENT)
+
+## Changed in V11 (2027-01-01)
+- **Speed:** 24 normal, 40 with boost, 9 backing up (were 18, 32, 7). It speeds up at 21 and brakes at 38 studs/s per second.
+- **Gaits:** it runs from 20.5 studs/s up, trots from 10.5, walks below. At 24 the old trot would have had to scurry.
+- **Sandstorm:** slows the ridden camel by the same share as a walker (`Shared.World.StormSlow`, WorldAtmosphere_V9): 9 and 15, with Sand Boots 18 and 30. Not in the Ever Oasis.
+- The rider sits astride now (RidingPoses_V1).
+
+Measured in Studio Play: 24.2 and 40.5; in a storm 9.0 and 15.1; with the boots 30.3 at full speed. Not tested: a phone, a controller, a second player watching.
+
+**Files changed (exact Studio source):** `ServerScriptService.CamelRide`.
 
 ## Changed in V10 (2026-12-30)
 - Only owners of the Camel Rider pass can ride. Anyone else who gets on the seat is taken off again within about a second.
@@ -16,7 +26,7 @@
 
 **What it is:** everything that makes the rideable camel work: riding, animation, drinking, the water stream, effects and sounds.
 
-Files are in `CamelRide_V10/`.
+Files are in `CamelRide_V11/`.
 
 ## Changes from V7 (new in V8)
 - **No more shaking.** The server and the rider's screen both moved the rider's seat, and the camera read it in between. Now
@@ -30,7 +40,7 @@ Files are in `CamelRide_V10/`.
 - Water: 5 every 0.25 s, growth amount 2 (was 10 every 0.5 s, amount 4), so the same per second. Every second helping counts as a pour.
 - Signals: `StreamStart`, `StreamEnd` and `Hold` replace `WaterRelease`.
 - New looping sound `WaterStream`, asset 94481272868715 (user 4196286786), made from the camel's own spray sound.
-- Shared script edits: `CamelRide_V10/EDITS_TO_GAME_SCRIPTS.md`.
+- Shared script edits: `CamelRide_V11/EDITS_TO_GAME_SCRIPTS.md`.
 
 Verified (Studio Play, fresh save, PC): no back-and-forth standing, trotting, turning or braking (one 0.04 stud blip when galloping
 into something); the canister drains to 0 with no break in the jet; letting go, a tap, pouring while trotting, and getting off

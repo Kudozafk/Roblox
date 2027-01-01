@@ -1,4 +1,13 @@
-# DevPanel — SPEC (V4, CURRENT)
+# DevPanel — SPEC (V5, CURRENT)
+
+## Changed in V5 (2027-01-01)
+- New button **FreshStartRun**: replaces your own save with a brand-new one and kicks you, so the next join starts from nothing. It asks for a second press within 3 seconds, and works only on yourself. The old save is copied to `freshstartbackup_<UserId>` first (only the latest copy is kept); Robux purchase receipts are kept (`PlayerData.freshStart`, WaterSystem_V21).
+- The God ON and OFF buttons do what they say; both used to toggle.
+- It still has to be deleted before the game is released.
+
+Tested in Studio with memory-only saves. Not tested: wiping a real save and joining again, God OFF.
+
+**Files changed (exact Studio source):** `ServerScriptService.DevPanel.Main`, `ServerScriptService.DevPanel.Client`.
 
 ## Changed in V4 (2026-12-30)
 - New buttons for the person who presses them: "Play Outro" and "Reset This World's Ending" (OutroCutscene_V1).

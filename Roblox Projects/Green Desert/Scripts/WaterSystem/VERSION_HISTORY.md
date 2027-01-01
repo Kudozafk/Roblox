@@ -1,6 +1,11 @@
 # WaterSystem — Version History
 
-## WaterSystem_V20 — 2026-12-31 (CURRENT)
+## WaterSystem_V21 — 2027-01-01 (CURRENT)
+- Saved water comes back in full, First Tool is logged, and the save can be started over from the DEV panel. From the release test of 2027-01-01.
+- Approved: "this all approved so save to github" (2027-01-01).
+- Previous version: WaterSystem_V20, kept in `ARCHIVE/WaterSystem_V20/`.
+
+## WaterSystem_V20 — 2026-12-31
 - Watering from the sky view.
 - Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
 - Previous version: WaterSystem_V19, kept in `ARCHIVE/WaterSystem_V19/`.

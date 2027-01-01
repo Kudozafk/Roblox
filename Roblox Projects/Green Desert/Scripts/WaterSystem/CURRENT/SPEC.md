@@ -1,4 +1,14 @@
-# WaterSystem — SPEC (V20, CURRENT)
+# WaterSystem — SPEC (V21, CURRENT)
+
+## Changed in V21 (2027-01-01)
+From the release test:
+- `Water.PlayerData`: the saved water is put back after the area bonuses, so bigger tanks come back full instead of cut off. `Water.Areas` lends it `refreshBonus`.
+- `Water.Shop`: the "First Tool" analytics step is logged now; the free bottle used to count as a bought tool.
+- `Water.PlayerData.freshStart(player)` for the DEV panel's FreshStartRun (DevPanel_V5).
+
+Tested in Studio: 24 of 24 water kept after joining again with a bonus of 8; First Tool logged once.
+
+**Files changed (exact Studio source):** `ServerScriptService.Water.Areas`, `ServerScriptService.Water.Shop`, `ServerScriptService.Water.PlayerData`.
 
 ## Changed in V20 (2026-12-31)
 - `WaterClient`: in the sky view the cursor aims from any height; a touch screen waters the way the player faces.
@@ -56,7 +66,7 @@ New tool models in game and the Magic Water Staff (future Robux item).
   (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
 - Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
   WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
-  unchanged from V15. Folder `WaterSystem_V20/` holds all 38 files.
+  unchanged from V15. Folder `WaterSystem_V21/` holds all 38 files.
 - **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
   (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
 - Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in

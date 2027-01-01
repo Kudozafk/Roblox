@@ -1,6 +1,11 @@
 # DevPanel — Version History
 
-## DevPanel_V4 — 2026-12-30 (CURRENT)
+## DevPanel_V5 — 2027-01-01 (CURRENT)
+- FreshStartRun. Owner: "add the to the dev tool a freshstartrun command to reset our games when we want for testing". God ON and OFF fixed.
+- Approved: "this all approved so save to github" (2027-01-01).
+- Previous version: DevPanel_V4, kept in `ARCHIVE/DevPanel_V4/`.
+
+## DevPanel_V4 — 2026-12-30
 - Outro buttons.
 - Approved: "approved we'll work more on it tomorrow" (2026-12-30), to the question whether the outro is approved for GitHub.
 - Previous version: DevPanel_V3, kept in `ARCHIVE/DevPanel_V3/`.

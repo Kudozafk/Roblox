@@ -1,6 +1,11 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V8 — 2026-12-31 (CURRENT)
+## WorldAtmosphere_V9 — 2027-01-01 (CURRENT)
+- Sandstorms slow riding and flying too, by one shared rule. Owner: "for the sandstorm it needs to affect everything even if you're riding something".
+- Approved: "this all approved so save to github" (2027-01-01).
+- Previous version: WorldAtmosphere_V8, kept in `ARCHIVE/WorldAtmosphere_V8/`.
+
+## WorldAtmosphere_V8 — 2026-12-31
 - Light for the sky view.
 - Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
 - Previous version: WorldAtmosphere_V7, kept in `ARCHIVE/WorldAtmosphere_V7/`.

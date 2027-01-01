@@ -1,4 +1,11 @@
-# WaterJetpack — SPEC (V3, CURRENT)
+# WaterJetpack — SPEC (V4, CURRENT)
+
+## Changed in V4 (2027-01-01)
+- A sandstorm slows level flight by the same share as walking (WorldAtmosphere_V9): 13 and 20 studs/s instead of 34 and 54. Going up and down is unchanged.
+
+Measured in Studio Play: 12.8 and 20.4 in a storm, 54.5 in clear weather.
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.Features.JetpackFlight`.
 
 ## Changed in V3 (2026-12-30)
 - It belongs to the Jetpack pass (Monetization_V3) and is in the Robux shop. `GiveTo` is "Owners" now; before, the game's owner had it for nothing in live servers. The pass is not created yet, so no live player can have it.
@@ -10,7 +17,7 @@
 
 **What it is:** the water jetpack, third person only.
 
-Files are in `WaterJetpack_V3/`.
+Files are in `WaterJetpack_V4/`.
 
 ## Changes from V1 (new in V2)
 - `JetpackConfig.ThirdPersonOnly = true` replaces `AutoThirdPerson`: while the jetpack is worn the view is third person. C and Settings cannot change it (player attribute `ThirdPersonOnly`, FirstPerson_V4).
@@ -25,7 +32,7 @@ Verified: third person on wearing, C and the setting refused, takeoff and hover,
 and its two water jets turn the ground below green. Separate from the watering drone.
 How to use and tune it, and what was tested: [GUIDE.md](WaterJetpack_V3/GUIDE.md).
 
-## Files in `WaterJetpack_V3/`
+## Files in `WaterJetpack_V4/`
 | File | Role |
 |---|---|
 | `*.luau` with a Studio path as its name | Exact Studio source (10 scripts, checked by checksum) |

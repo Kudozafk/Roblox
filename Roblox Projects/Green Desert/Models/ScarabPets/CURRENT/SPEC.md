@@ -1,4 +1,25 @@
-# ScarabPets — SPEC (V4, CURRENT)
+# ScarabPets — SPEC (V5, CURRENT)
+
+## Changed in V5 (2027-01-01)
+**The Prism Scarab can hover** (`ScarabConfig.Hover`). Q (gamepad Y, or the round HOVER / LAND button on touch screens) lifts it about 4.5 studs off the ground or the water; the same again sets it down.
+- It cannot climb, and it waters nothing: that stays the jetpack's. Off a ledge it floats down, faster the higher it is.
+- The shells part, the wings beat from behind the saddle, a violet light and sparks fall from its belly, and it blows up sand (spray over water).
+- Every screen reads the hover from the scarab's height over the ground, so it is not sent over the network.
+
+**Speeds** (studs/s; it is never faster than the camel, 24 / 40, nor the jetpack, 34 / 54):
+| | Normal | Boost |
+|---|---|---|
+| On the ground | 20 (was 17) | 31 (was 34) |
+| Hovering | 22 | 33 |
+
+- On the ground, water still slows it to 60%. Hovering, it does not.
+- A sandstorm slows both by the same share as a walker (WorldAtmosphere_V9).
+- The seat moved a little forward (`Config.Ride.Seat`), and the rider sits astride (RidingPoses_V1).
+
+Measured in Studio Play: 20.0, 31.3, 22.2, 33.3; in a storm 11.7 running and 12.4 hovering. Crossing the lake, landing, the touch button by mouse, and a wall were tried. Not tested: a real phone, a controller, a second player watching, the sound by ear.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Scarabs.ScarabConfig`, `ReplicatedStorage.Shared.Scarabs.ScarabBody`, `ServerScriptService.Scarabs.ScarabServer`, `StarterPlayer.StarterPlayerScripts.Features.ScarabClient`, `StarterPlayer.StarterPlayerScripts.Features.ScarabRider`.
+**Files added:** `ReplicatedStorage.Shared.Scarabs.ScarabHoverFx`, `Previews/Hover_Front.jpg`, `Previews/Hover_Running.jpg`, `Previews/Hover_Side.jpg`.
 
 ## Changed in V4 (2026-12-31)
 **With friends each scarab gives a little less** (`ScarabConfig.Share`): 100% alone, 80% with 2 players, 65% with 3, 55% with 4, 50% from 5 on. Golden Scarab: +25%, +20%, +16%, +14% coins. Everyone can have the same scarab out.

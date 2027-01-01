@@ -1,6 +1,12 @@
 # CamelRide — Version History
 
-## CamelRide_V10 — 2026-12-30 (CURRENT)
+## CamelRide_V11 — 2027-01-01 (CURRENT)
+- 24 normal and 40 in boost, and sandstorms slow it while it is ridden. Owner: "change the camel to 24 normal and 40 in boost", "for the sandstorm it needs to affect everything even if you're riding something".
+- Changed `CamelRide`.
+- Approved: "this all approved so save to github" (2027-01-01).
+- Previous version: CamelRide_V10, kept in `ARCHIVE/CamelRide_V10/`.
+
+## CamelRide_V10 — 2026-12-30
 - The camel is behind its pass. Owner: "don't let anybody ride it unless you buy it".
 - New sign.
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
