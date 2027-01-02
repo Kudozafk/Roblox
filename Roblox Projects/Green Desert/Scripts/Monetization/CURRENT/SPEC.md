@@ -1,4 +1,8 @@
-# Monetization — SPEC (V6, CURRENT)
+# Monetization — SPEC (V7, CURRENT)
+
+## Changed in V7 (2027-01-02)
+- Cheaper boosts (Robux): 2x Gold 49 (was 129), 2x Water 29 (was 99), Luck Boost 29 (was 99), Thunder Cloud 25 (was 99). Set on Roblox as well. The passes are unchanged.
+- Checked: the prices on Roblox and in the shop in Studio.
 
 ## Changed in V6 (2027-01-01)
 - Passes linked: Aqua Exo-Suit 2136573305 (1,299), Magic Water Staff 2136799005 (499), Water Jetpack 2137016337 (399), Infinite Water 2137036339 (249).

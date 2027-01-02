@@ -22,8 +22,8 @@
 | Green Desert | RuinTextures | RuinTextures_V3 | 2026-12-27 | Roblox Projects/Green Desert/Maps/RuinTextures/CURRENT/ |
 | Green Desert | TerrainLook | TerrainLook_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/TerrainLook/CURRENT/ |
 | Green Desert | RockFormations | RockFormations_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/RockFormations/CURRENT/ |
-| Green Desert | ThunderCloud | ThunderCloud_V6 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/ThunderCloud/CURRENT/ |
-| Green Desert | Monetization | Monetization_V6 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/Monetization/CURRENT/ |
+| Green Desert | ThunderCloud | ThunderCloud_V7 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/ThunderCloud/CURRENT/ |
+| Green Desert | Monetization | Monetization_V7 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/Monetization/CURRENT/ |
 | Green Desert | PreLobby | PreLobby_V6 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/PreLobby/CURRENT/ |
 | Green Desert | ItemsKit | ItemsKit_V5 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/ItemsKit/CURRENT/ |
 | Green Desert | MapRuntime | MapRuntime_V2 | 2026-12-30 | Roblox Projects/Green Desert/Maps/MapRuntime/CURRENT/ |

@@ -1,6 +1,13 @@
 # Monetization — Version History
 
-## Monetization_V6 — 2027-01-01 (CURRENT)
+## Monetization_V7 — 2027-01-02 (CURRENT)
+- Cheaper boosts (Robux): 2x Gold 49 (was 129), 2x Water 29 (was 99), Luck Boost 29 (was 99), Thunder Cloud 25 (was 99). Set on Roblox as well. The passes are unchanged.
+- Checked: the prices on Roblox and in the shop in Studio.
+- Approved: "yes save them" (2027-01-02), to the lower boost prices.
+- Changed scripts match Studio by length and checksum.
+- Previous version: Monetization_V6, kept in `ARCHIVE/Monetization_V6/`.
+
+## Monetization_V6 — 2027-01-01 (archived)
 - Passes linked: Aqua Exo-Suit 2136573305 (1,299), Magic Water Staff 2136799005 (499), Water Jetpack 2137016337 (399), Infinite Water 2137036339 (249).
 - On sale since 2027-01-01: those four, Camel 149, Teleport 149, Sprint 99, and the products 2x Gold 129, 2x Water 99, Luck Boost 99, Thunder Cloud 99. The old passes Luck Boost, 2x Gold and Thunder Cloud are not used and stay off sale.
 - Pass icons: `PassIcons/`.

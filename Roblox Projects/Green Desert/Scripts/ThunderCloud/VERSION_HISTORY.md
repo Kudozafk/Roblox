@@ -1,6 +1,13 @@
 # ThunderCloud — Version History
 
-## ThunderCloud_V6 — 2027-01-01 (CURRENT)
+## ThunderCloud_V7 — 2027-01-02 (CURRENT)
+- Cheaper boosts (Robux): 2x Gold 49 (was 129), 2x Water 29 (was 99), Luck Boost 29 (was 99), Thunder Cloud 25 (was 99). Set on Roblox as well. The passes are unchanged.
+- Checked: the prices on Roblox and in the shop in Studio.
+- Approved: "yes save them" (2027-01-02), to the lower boost prices.
+- Changed scripts match Studio by length and checksum.
+- Previous version: ThunderCloud_V6, kept in `ARCHIVE/ThunderCloud_V6/`.
+
+## ThunderCloud_V6 — 2027-01-01 (archived)
 - A receipt that Roblox repeats is confirmed only once the save really worked.
 - Checked by reading; not tested with a real purchase.
 - Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
