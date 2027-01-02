@@ -1,6 +1,6 @@
 # Core game concepts (every game)
 
-Learned from the owner's TikTok videos. Check each one against every game. Skip only when the owner says so for that game.
+Learned from the owner's 12 TikTok videos (on-screen captions read; speech was not transcribed). Full detail and the per-video list live in the anthropic-skills:game-core-concepts skill. Run this checklist on any game work. Skip an item only when the owner says so for that game.
 
 ## 1. Reasons to stay
 - A visible goal: next reward, unlock, or goal bar.
@@ -13,7 +13,7 @@ Learned from the owner's TikTok videos. Check each one against every game. Skip 
 - Engagement countdown: a reward unlocks after about 10 minutes of play.
 
 ## 2. Social
-- Five dev tips, point 4: make the game social. Give friends and players ways to compete, interact, or play together.
+- Make the game social: give friends and players ways to compete, interact, or play together.
 - Friend boost: +10% money per Roblox friend in the server, max +50%. Show it on screen (bottom left). Update when friends join or leave.
 - Easy way to invite friends and share the game. Join a Discord to meet other developers.
 
@@ -40,7 +40,7 @@ Learned from the owner's TikTok videos. Check each one against every game. Skip 
 ## 6. Discovery and Roblox targets
 - Custom thumbnail (required for homepage recommendations).
 - Creator Hub analytics: concurrent users, sessions, impressions.
-- Roblox targets: keep at least 25 highly engaged players to stay eligible, reach 100 engaged users, finish game details, review content rating, turn on 2-step verification.
+- Roblox targets: keep at least 25 highly engaged players to stay eligible, reach 100 engaged users, finish game details, review content rating, turn on 2-step verification. UNCONFIRMED: check current Roblox docs before relying on these numbers.
 - Ad campaigns can bring players in. Watch spend against results.
 
 ## 7. Game feel
