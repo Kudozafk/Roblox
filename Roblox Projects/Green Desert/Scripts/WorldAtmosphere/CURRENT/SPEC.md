@@ -1,4 +1,7 @@
-# WorldAtmosphere — SPEC (V10, CURRENT)
+# WorldAtmosphere — SPEC (V11, CURRENT)
+
+## Changed in V11 (2027-01-01)
+- No storm starts over the fireworks of 50% and 100% nor the final film (`CalmUntil`).
 
 ## Changed in V10 (2027-01-01)
 - The first weather of a server is a sandstorm, 150-210 s after the first player starts playing (+12 s warning). After it the old rhythm goes on.
@@ -28,7 +31,7 @@ This version also takes in the edits to these scripts that were approved on 2026
 
 **What it is:** day, night, weather, sky and how the desert comes back to life.
 
-Files are in `WorldAtmosphere_V10/`.
+Files are in `WorldAtmosphere_V11/`.
 
 ## Changes from V5 (new in V6)
 - `World.Revival`: deeper water colours that mirror the sky (dead (40,86,88) to living (12,92,104), clear 0.34 to 0.46); the falls run at 62% from the start instead of 30%.

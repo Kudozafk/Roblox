@@ -1,4 +1,7 @@
-# MagicWaterStaff — SPEC (V4, CURRENT)
+# MagicWaterStaff — SPEC (V5, CURRENT)
+
+## Changed in V5 (2027-01-01)
+- Half the wait during the milestones' 2x watering speed.
 
 ## Changed in V4 (2026-12-31)
 `StaffEffects`: spells near the player still play while the sky view's camera is high up (`Shared.SkyView.Eye`).
@@ -10,7 +13,7 @@ This version also takes in the edits to these scripts that were approved on 2026
 **What it is:** the Magic Water Staff, rebuilt from the owner's brief and reference board (2026-12-26): a twisted walnut staff with
 antique gold, turquoise gems and a water orb, and its charged spell, the VERDANT OASIS SEAL. Hold to charge, let go, and five
 orbs rise, float, fall one by one and turn the desert green for good. It replaces V1, its model and its charged spell.
-How to use and tune it, event timing, and what was tested: [GUIDE.md](MagicWaterStaff_V4/GUIDE.md).
+How to use and tune it, event timing, and what was tested: [GUIDE.md](MagicWaterStaff_V5/GUIDE.md).
 
 ## What changed in V3 (2026-12-27)
 Only `StaffConfig.Spell.restorationRadius`: 11 to 22, so the charged spell beats three taps with the same water (about 258 cells against 213, worked
@@ -18,7 +21,7 @@ out, **not measured in Play**). An orb let go early stays at 8.5. Quick-cast num
 `Staff_Scripts.rbxm` holds V2's numbers, so it is only in `ARCHIVE/MagicWaterStaff_V2/`. Studio's `StaffServer` also has two newer lines that
 tell the hotbar the cooldown (attributes `ReadyFor`, `ReadyAt`); they belong to the unsaved hotbar work and are not in this version.
 
-## Files in `MagicWaterStaff_V4/`
+## Files in `MagicWaterStaff_V5/`
 | File | Role |
 |---|---|
 | `*.luau` with a Studio path as its name | Exact Studio source (10 scripts, checked by checksum) |

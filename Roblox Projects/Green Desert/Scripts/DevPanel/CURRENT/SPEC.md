@@ -1,4 +1,8 @@
-# DevPanel — SPEC (V6, CURRENT)
+# DevPanel — SPEC (V7, CURRENT)
+
+## Changed in V7 (2027-01-01)
+- Milestone rewards: a button for each (a show and the timers, nothing is saved), stop the timers, water cloak on and off.
+- The Aqua Exo-Suit among the passes and the shop offers.
 
 ## Changed in V6 (2027-01-01)
 - Discovery scenes: play any rarity or all five, only a show.

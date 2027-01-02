@@ -1,6 +1,15 @@
 # WaterSystem — Version History
 
-## WaterSystem_V22 — 2027-01-01 (CURRENT)
+## WaterSystem_V23 — 2027-01-01 (CURRENT)
+- The Aqua Exo-Suit is a water tool (`Config.Tools.AquaExoSuit`, `ToolModels`).
+- The milestones' rewards count here: infinite water, half the wait, 3x ground, 2x coins.
+- Saved with a world: the last milestone it had and how much each guest restored in it; with a player: the seconds left of each reward, and the cloak.
+- Things that are rewards are never sold.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WaterSystem_V22, kept in `ARCHIVE/WaterSystem_V22/`.
+
+## WaterSystem_V22 — 2027-01-01 (archived)
 - Bug fixed: refilling with empty hands filled every tool. Only the tool in the hand is filled now.
 - Heatwave: every tool loses 1 water each 6 seconds (not for Auto Refill owners, not on the title or in the story).
 - Goggle upgrades in the shop and the save (up to four tiers).

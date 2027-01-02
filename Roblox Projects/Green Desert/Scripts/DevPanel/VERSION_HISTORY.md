@@ -1,6 +1,13 @@
 # DevPanel — Version History
 
-## DevPanel_V6 — 2027-01-01 (CURRENT)
+## DevPanel_V7 — 2027-01-01 (CURRENT)
+- Milestone rewards: a button for each (a show and the timers, nothing is saved), stop the timers, water cloak on and off.
+- The Aqua Exo-Suit among the passes and the shop offers.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: DevPanel_V6, kept in `ARCHIVE/DevPanel_V6/`.
+
+## DevPanel_V6 — 2027-01-01 (archived)
 - Discovery scenes: play any rarity or all five, only a show.
 - Scout Goggles: tier buttons and Ping now. Show a shop offer.
 - Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).

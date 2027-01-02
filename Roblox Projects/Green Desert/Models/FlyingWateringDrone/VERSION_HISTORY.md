@@ -1,6 +1,12 @@
 # FlyingWateringDrone — Version History
 
-## FlyingWateringDrone_V3 — 2027-01-01 (CURRENT)
+## FlyingWateringDrone_V4 — 2027-01-01 (CURRENT)
+- Its coins count as coins from restored ground (2x at 50%).
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: FlyingWateringDrone_V3, kept in `ARCHIVE/FlyingWateringDrone_V3/`.
+
+## FlyingWateringDrone_V3 — 2027-01-01 (archived)
 - Lights that show its water: yellow when it runs low, red when it is nearly empty. Movement fixes from the owner's brief.
 - Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
 - Changed scripts match Studio by length and checksum.

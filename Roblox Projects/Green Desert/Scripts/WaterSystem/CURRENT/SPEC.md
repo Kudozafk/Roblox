@@ -1,4 +1,10 @@
-# WaterSystem — SPEC (V22, CURRENT)
+# WaterSystem — SPEC (V23, CURRENT)
+
+## Changed in V23 (2027-01-01)
+- The Aqua Exo-Suit is a water tool (`Config.Tools.AquaExoSuit`, `ToolModels`).
+- The milestones' rewards count here: infinite water, half the wait, 3x ground, 2x coins.
+- Saved with a world: the last milestone it had and how much each guest restored in it; with a player: the seconds left of each reward, and the cloak.
+- Things that are rewards are never sold.
 
 ## Changed in V22 (2027-01-01)
 - Bug fixed: refilling with empty hands filled every tool. Only the tool in the hand is filled now.
@@ -73,7 +79,7 @@ New tool models in game and the Magic Water Staff (future Robux item).
   (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
 - Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
   WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
-  unchanged from V15. Folder `WaterSystem_V22/` holds all 38 files.
+  unchanged from V15. Folder `WaterSystem_V23/` holds all 38 files.
 - **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
   (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
 - Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in

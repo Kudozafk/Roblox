@@ -1,6 +1,14 @@
 # Monetization — Version History
 
-## Monetization_V4 — 2026-12-30 (CURRENT)
+## Monetization_V5 — 2027-01-01 (CURRENT)
+- New pass `ExoSuit` (Aqua Exo-Suit): id 0, price 1,299 as a placeholder, free in Studio only.
+- 2x rewards of 100% count with 2x Gold.
+- ThunderCloud_V5 keeps the copy of `Monetization` it was approved with; the one here is the one in the game.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: Monetization_V4, kept in `ARCHIVE/Monetization_V4/`.
+
+## Monetization_V4 — 2026-12-30 (archived)
 - Thunder Cloud is no pass any more.
 - Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.
 - Previous version: Monetization_V3, kept in `ARCHIVE/Monetization_V3/`.

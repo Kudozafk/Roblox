@@ -1,6 +1,12 @@
 # ScarabPets — Version History
 
-## ScarabPets_V6 — 2027-01-01 (CURRENT)
+## ScarabPets_V7 — 2027-01-01 (CURRENT)
+- `ScarabData.coins(player, amount, ground)`: the milestones' 2x counts; `ground` is for coins from restored ground.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: ScarabPets_V6, kept in `ARCHIVE/ScarabPets_V6/`.
+
+## ScarabPets_V6 — 2027-01-01 (archived)
 - News and the menu button wait while a discovery scene plays. The shells glow softly (EmissiveLook_V1).
 - Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
 - Changed scripts match Studio by length and checksum.

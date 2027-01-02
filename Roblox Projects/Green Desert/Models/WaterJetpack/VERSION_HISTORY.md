@@ -1,6 +1,12 @@
 # WaterJetpack — Version History
 
-## WaterJetpack_V4 — 2027-01-01 (CURRENT)
+## WaterJetpack_V5 — 2027-01-01 (CURRENT)
+- The milestones' 2x speed and 3x power count for the ground it waters, and the 2x coins.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WaterJetpack_V4, kept in `ARCHIVE/WaterJetpack_V4/`.
+
+## WaterJetpack_V4 — 2027-01-01 (archived)
 - Sandstorms slow it. Changed `JetpackFlight`.
 - Approved: "this all approved so save to github" (2027-01-01).
 - Previous version: WaterJetpack_V3, kept in `ARCHIVE/WaterJetpack_V3/`.

@@ -1,4 +1,7 @@
-# ScarabPets — SPEC (V6, CURRENT)
+# ScarabPets — SPEC (V7, CURRENT)
+
+## Changed in V7 (2027-01-01)
+- `ScarabData.coins(player, amount, ground)`: the milestones' 2x counts; `ground` is for coins from restored ground.
 
 ## Changed in V6 (2027-01-01)
 - News and the menu button wait while a discovery scene plays. The shells glow softly (EmissiveLook_V1).

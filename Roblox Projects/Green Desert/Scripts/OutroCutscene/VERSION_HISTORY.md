@@ -1,6 +1,12 @@
 # OutroCutscene — Version History
 
-## OutroCutscene_V2 — 2027-01-01 (CURRENT)
+## OutroCutscene_V3 — 2027-01-01 (CURRENT)
+- `AfterFireworks` is 63 s: the whole minute of fireworks goes before the film.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: OutroCutscene_V2, kept in `ARCHIVE/OutroCutscene_V2/`.
+
+## OutroCutscene_V2 — 2027-01-01 (archived)
 - Skip button from 10 seconds in. Owner: "just add the skip buttons to both the intro and outro at the 10 second mark".
 - Approved: "this all approved so save to github" (2027-01-01).
 - Previous version: OutroCutscene_V1, kept in `ARCHIVE/OutroCutscene_V1/`.

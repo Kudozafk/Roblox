@@ -1,8 +1,11 @@
-# RidingPoses — SPEC (V1, CURRENT)
+# RidingPoses — SPEC (V2, CURRENT)
+
+## Changed in V2 (2027-01-01)
+- The Aqua Exo-Suit counts as empty hands.
 
 **What it is:** how a rider sits on the camel and the Prism Scarab: astride, a leg down each side, both hands on the saddle's handle. Roblox's own sitting animation put them there as if on a chair.
 
-Files are in `RidingPoses_V1/`.
+Files are in `RidingPoses_V2/`.
 
 | File | Type | Role |
 |---|---|---|

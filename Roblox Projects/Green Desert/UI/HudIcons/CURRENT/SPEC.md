@@ -1,4 +1,7 @@
-# HudIcons — SPEC (V2, CURRENT)
+# HudIcons — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- New pictures: Aqua Exo-Suit, Water Cloak.
 
 ## Changed in V2 (2027-01-01)
 - New pictures: Dual Water Guns, Terraformer, Scout Goggles.

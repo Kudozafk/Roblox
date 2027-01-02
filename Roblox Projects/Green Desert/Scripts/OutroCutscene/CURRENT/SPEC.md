@@ -1,4 +1,7 @@
-# OutroCutscene — SPEC (V2, CURRENT)
+# OutroCutscene — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- `AfterFireworks` is 63 s: the whole minute of fireworks goes before the film.
 
 ## Changed in V2 (2027-01-01)
 **It can be skipped.** From 10 seconds in (`OutroConfig.SkipAt`) a Skip button fades in at the top right; gamepad B does the same. It is `Shared.Intro.SkipButton` (IntroCutscene_V2).

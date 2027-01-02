@@ -1,6 +1,12 @@
 # WornGear — Version History
 
-## WornGear_V3 — 2027-01-01 (CURRENT)
+## WornGear_V4 — 2027-01-01 (CURRENT)
+- `Gear.Items.WaterCloak`: a reward without a price. `Gear.Cloak`, `Gear.wearsCloak`.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WornGear_V3, kept in `ARCHIVE/WornGear_V3/`.
+
+## WornGear_V3 — 2027-01-01 (archived)
 - `Gear.Upgrades`: tiers of worn gear, kept as `Up_<gear>_<path>` and saved with the tools' upgrades. Used by ScoutGoggles_V3.
 - `GearServer`: tier parts on the goggles, cooldown and range by tier, scan mode, the artifact ping.
 - `GearRow` also follows ForceMobileHud.

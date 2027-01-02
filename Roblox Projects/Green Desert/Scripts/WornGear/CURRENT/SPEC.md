@@ -1,4 +1,7 @@
-# WornGear — SPEC (V3, CURRENT)
+# WornGear — SPEC (V4, CURRENT)
+
+## Changed in V4 (2027-01-01)
+- `Gear.Items.WaterCloak`: a reward without a price. `Gear.Cloak`, `Gear.wearsCloak`.
 
 ## Changed in V3 (2027-01-01)
 - `Gear.Upgrades`: tiers of worn gear, kept as `Up_<gear>_<path>` and saved with the tools' upgrades. Used by ScoutGoggles_V3.
@@ -12,7 +15,7 @@
 The system behind the gear players wear: Oasis Lantern, Scout Goggle Wrap, Desert Sand Boots. Each item's model, sounds and screen script
 are saved as its own asset in `Models/`.
 
-## Files in `WornGear_V3/` (exact Studio source, checked by checksum)
+## Files in `WornGear_V4/` (exact Studio source, checked by checksum)
 | File | Role |
 |---|---|
 | `ReplicatedStorage.Shared.Gear.GearConfig.luau` | Every number, colour, sound and price; `owns`, `stormShare`, `isNight` |

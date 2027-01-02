@@ -1,6 +1,12 @@
 # ItemsKit — Version History
 
-## ItemsKit_V4 — 2026-12-30 (CURRENT)
+## ItemsKit_V5 — 2027-01-01 (CURRENT)
+- Player attribute `BagOpen` while the backpack is open: the Aqua Exo-Suit lets the mouse go.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: ItemsKit_V4, kept in `ARCHIVE/ItemsKit_V4/`.
+
+## ItemsKit_V4 — 2026-12-30 (archived)
 - Counts and long countdowns in the hotbar, for the Thunder Cloud.
 - The eight slot hotbar in the game is saved whole.
 - Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.

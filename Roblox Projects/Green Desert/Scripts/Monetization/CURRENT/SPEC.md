@@ -1,4 +1,9 @@
-# Monetization — SPEC (V4, CURRENT)
+# Monetization — SPEC (V5, CURRENT)
+
+## Changed in V5 (2027-01-01)
+- New pass `ExoSuit` (Aqua Exo-Suit): id 0, price 1,299 as a placeholder, free in Studio only.
+- 2x rewards of 100% count with 2x Gold.
+- ThunderCloud_V5 keeps the copy of `Monetization` it was approved with; the one here is the one in the game.
 
 ## Changed in V4 (2026-12-30)
 - The pass `ThunderCloud` is taken out: the Thunder Cloud is a developer product now (ThunderCloud_V5). The Thunder Cloud row in the V3 table below is out of date.

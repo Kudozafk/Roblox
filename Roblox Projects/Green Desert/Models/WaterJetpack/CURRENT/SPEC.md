@@ -1,4 +1,7 @@
-# WaterJetpack — SPEC (V4, CURRENT)
+# WaterJetpack — SPEC (V5, CURRENT)
+
+## Changed in V5 (2027-01-01)
+- The milestones' 2x speed and 3x power count for the ground it waters, and the 2x coins.
 
 ## Changed in V4 (2027-01-01)
 - A sandstorm slows level flight by the same share as walking (WorldAtmosphere_V9): 13 and 20 studs/s instead of 34 and 54. Going up and down is unchanged.
@@ -17,7 +20,7 @@ Measured in Studio Play: 12.8 and 20.4 in a storm, 54.5 in clear weather.
 
 **What it is:** the water jetpack, third person only.
 
-Files are in `WaterJetpack_V4/`.
+Files are in `WaterJetpack_V5/`.
 
 ## Changes from V1 (new in V2)
 - `JetpackConfig.ThirdPersonOnly = true` replaces `AutoThirdPerson`: while the jetpack is worn the view is third person. C and Settings cannot change it (player attribute `ThirdPersonOnly`, FirstPerson_V4).
@@ -32,7 +35,7 @@ Verified: third person on wearing, C and the setting refused, takeoff and hover,
 and its two water jets turn the ground below green. Separate from the watering drone.
 How to use and tune it, and what was tested: [GUIDE.md](WaterJetpack_V3/GUIDE.md).
 
-## Files in `WaterJetpack_V4/`
+## Files in `WaterJetpack_V5/`
 | File | Role |
 |---|---|
 | `*.luau` with a Studio path as its name | Exact Studio source (10 scripts, checked by checksum) |

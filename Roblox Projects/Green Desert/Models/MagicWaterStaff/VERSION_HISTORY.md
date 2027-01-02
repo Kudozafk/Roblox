@@ -1,6 +1,12 @@
 # MagicWaterStaff — Version History
 
-## MagicWaterStaff_V4 — 2026-12-31 (CURRENT)
+## MagicWaterStaff_V5 — 2027-01-01 (CURRENT)
+- Half the wait during the milestones' 2x watering speed.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: MagicWaterStaff_V4, kept in `ARCHIVE/MagicWaterStaff_V4/`.
+
+## MagicWaterStaff_V4 — 2026-12-31 (archived)
 - Spells seen from the sky view.
 - Approved: "approved" (2026-12-31), to the sky view, shared artifacts and scarab bonuses with friends.
 - Previous version: MagicWaterStaff_V3, kept in `ARCHIVE/MagicWaterStaff_V3/`.

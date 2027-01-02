@@ -1,6 +1,12 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V10 — 2027-01-01 (CURRENT)
+## WorldAtmosphere_V11 — 2027-01-01 (CURRENT)
+- No storm starts over the fireworks of 50% and 100% nor the final film (`CalmUntil`).
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WorldAtmosphere_V10, kept in `ARCHIVE/WorldAtmosphere_V10/`.
+
+## WorldAtmosphere_V10 — 2027-01-01 (archived)
 - The first weather of a server is a sandstorm, 150-210 s after the first player starts playing (+12 s warning). After it the old rhythm goes on.
 - New `WeatherNews`: a banner with a count before any weather, and a wall of sand that rolls in before a sandstorm.
 - Light in the air: a thin Atmosphere by day, sun rays, soft bloom, metal that mirrors the sky (`WorldConfig.Scatter`), and new `LightScatter`: glows round lamps and sun shafts through gaps. Roblox lights have no volumetric switch; this draws what it would do.

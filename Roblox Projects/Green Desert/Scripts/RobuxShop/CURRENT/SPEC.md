@@ -1,4 +1,8 @@
-# RobuxShop — SPEC (V2, CURRENT)
+# RobuxShop — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- The Aqua Exo-Suit is the first pass in the shop.
+- The milestones' rewards have their clocks beside the coins, with a gold edge.
 
 ## Changed in V2 (2026-12-30)
 - Thunder Cloud moved from Game Passes to Boosts. Its card says how many the player has and when the next can be used. The V1 table below still lists it as a pass.

@@ -1,6 +1,14 @@
 # GameUI — Version History
 
-## GameUI_V12 — 2027-01-01 (CURRENT)
+## GameUI_V13 — 2027-01-01 (CURRENT)
+- The merchant's book shows the Water Cloak last: "At 100%".
+- The water card says Infinite during the minute of infinite water. Long area names get smaller instead of running out of the panel.
+- Player attribute `PanelOpen` while a panel is open: the Aqua Exo-Suit lets the mouse go.
+- Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
+- Changed scripts match Studio by length and checksum.
+- Previous version: GameUI_V12, kept in `ARCHIVE/GameUI_V12/`.
+
+## GameUI_V12 — 2027-01-01 (archived)
 - The merchant's book has an upgrade page for the Scout Goggles (two paths, up to four tiers).
 - Settings: a row for the discovery scenes.
 - Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).

@@ -1,4 +1,9 @@
-# GameUI — SPEC (V12, CURRENT)
+# GameUI — SPEC (V13, CURRENT)
+
+## Changed in V13 (2027-01-01)
+- The merchant's book shows the Water Cloak last: "At 100%".
+- The water card says Infinite during the minute of infinite water. Long area names get smaller instead of running out of the panel.
+- Player attribute `PanelOpen` while a panel is open: the Aqua Exo-Suit lets the mouse go.
 
 ## Changed in V12 (2027-01-01)
 - The merchant's book has an upgrade page for the Scout Goggles (two paths, up to four tiers).
@@ -28,7 +33,7 @@ Tested on an emulated small phone: the first tool was bought by tapping. Not see
 - The Robux shop moved to its own module (RobuxShop_V1): this script had reached Roblox's 200,000 character limit.
 - The water card says "Infinite" with the Auto Refill pass; notices for boosts and the teleporter.
 - `Features.TutorialClient` is saved with it for the first time (new icons and meter).
-- The file is named by its Studio path now, inside `GameUI_V12/`.
+- The file is named by its Studio path now, inside `GameUI_V13/`.
 
 **Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
 **Files added:** `StarterPlayer.StarterPlayerScripts.Features.TutorialClient`.
