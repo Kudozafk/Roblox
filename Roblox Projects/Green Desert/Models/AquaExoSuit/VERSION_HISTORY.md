@@ -7,7 +7,7 @@
 - Aqua Beam (hold): 0.5 s charge, almost no camera shake, and the light goes dim like for the Terraformer's Hydro Beam.
 - Water bomb: a click throws a small one (12 water, radius 24); held, it grows over the raised hand for 1.5 s (up to 45 water, radius 46) and is thrown when let go. Opening a menu cancels it for nothing.
 - The server works out water, ranges, rates, charge time and everything that turns green (`ExoServer`); screens only say what their player does. Every screen draws every suit (`ExoClient`).
-- All numbers are in `ExoConfig` and are TBD. 24 moves made in Blender (`AquaExoSuit.blend`, sampled into `ExoAnims`); all sounds were synthesised for it (`sounds.py`, `sounds2.py`).
+- All numbers are in `ExoConfig` and are TBD. 23 moves made in Blender (`AquaExoSuit.blend`, sampled into `ExoAnims`); all sounds were synthesised for it (`sounds.py`, `sounds2.py`).
 - Tested in Studio: every move, out of water and refilling, menus, little water, the suit as another player's screen shows it; average 7 to 8 ms a frame, no script errors. Not tested: a real phone, a gamepad, two real players, and how the sounds sound.
 - The pass is not created yet (id 0), so in live servers nobody can have it. In Studio it is free.
 - Uploaded (user 4196286786): suit 121112859360114, effects 82973296177401 and 88910109430143, sounds 75140808273882, 107695883239141, 90163776600061, 94370404717123, 120769010075960, 119749208124623, 78352047175559, 103695080125821. Texture ids are in `ExoConfig` and `Build_AquaExoSuit.luau`.
