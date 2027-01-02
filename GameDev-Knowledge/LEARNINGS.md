@@ -14,7 +14,7 @@ UNCONFIRMED = not verified in a real game or on real devices.
 
 ## Avatar gear
 - Goggles wrap shrank away from the face and skin showed through. Cause: Roblox resized the accessory Handle to the avatar head. Fix: the wrap is no longer the Handle; it is its own part. Rule: never put a visible mesh on an accessory Handle that Roblox resizes. [ScoutGoggles_V3 history]
-- Goggles tiers tested in Studio at the first and last tier only. UNCONFIRMED: middle tiers. [ScoutGoggles_V4 history]
+- Goggles tiers tested in Studio at the first and last tier only. Rule (owner, 2027-01-02): test the middle tiers after each update. [ScoutGoggles_V4 history]
 
 ## Saving data
 - Save slots mixed progress. Cause: one shared save. Fix: each slot is its own game. Rule: every new save starts as a fresh run. [commit 6f221d6; owner decision 2027-01-02]

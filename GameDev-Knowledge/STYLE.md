@@ -5,7 +5,7 @@ Source for all lines: owner handoff file and owner rules (2027-01-02), plus the 
 ## Approval
 - Approval phrases: "I approve this.", "Approved.", "I like this change.", "Save this version.", "Make this the current version." [roblox-approval skill]
 - Owner also used "approved", "yes approved", "yes should be linked do everything you haveto", "approve everything". These were recorded as approval. [repo approval history]
-- UNCONFIRMED: a message that mixed "approved everything" with a question ("does the game need to be published?") was recorded as approval. Ask if it is unclear.
+- Owner ruling (2027-01-02): "approved" mixed with a question is NOT approval. Ask the question first, then wait for a clear "approved". Older history entries that mixed them stay as recorded.
 - Not approval: finishing a build, "looks good so far", "nice", a tweak request. Ask one short question first. [roblox-approval skill]
 - Finishing work is never approval. Never replace approved work without explicit approval.
 - Scope matters: if unclear which asset is approved, ask before saving. [roblox-approval skill]

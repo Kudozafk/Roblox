@@ -38,7 +38,7 @@ Learned from the owner's 12 TikTok videos (on-screen captions read; speech was n
 - A clear reason to keep playing toward something.
 
 ## 6. Discovery and Roblox targets
-- Thumbnails: Roblox docs say homepage thumbnail personalization starts when 2+ thumbnails are active. UNCONFIRMED: that a custom thumbnail is required for recommendations. [create.roblox.com thumbnails doc]
+- Thumbnails: Roblox docs say homepage thumbnail personalization starts when 2+ thumbnails are active. Video thumbnails must be authentic and show real in-game content; they are reviewed. Trailer rule from the handoff file: not found as a requirement in Roblox docs (checked 2027-01-02). [create.roblox.com thumbnails docs]
 - Creator Hub analytics: concurrent users, sessions, impressions.
 - Roblox Kids and Select (under-16 audiences) need: account in good standing, ID verification, 2-Step Verification, a content maturity rating, and a publishing fee or Roblox Plus/Premium. [create.roblox.com kids-and-select doc]
 - New games reach only 16+ users until eligibility is met. [Roblox DevForum, publishing requirements, 2026]
