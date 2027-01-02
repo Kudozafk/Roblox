@@ -4,7 +4,7 @@ Read this first. Then open only the file your task needs.
 
 ## Must follow
 1. Nothing is official until the owner approves it. Approval phrases are in STYLE.md. "Looks good", "nice" and tweak requests are not approval.
-2. Never save or publish a place. The owner saves in Studio (Ctrl+S) and publishes. Never change live data or put items on sale.
+2. Never save or publish a place. The owner saves in Studio (Ctrl+S) and publishes. Never change live data or put items on sale. The owner sets prices: propose numbers only.
 3. Never replace, overwrite or delete an approved version. Keep it in ARCHIVE. Version numbers only go up.
 4. Never say a test passed unless you ran it. Label results: Implemented, Verified, Tested, Simulated or Unverified.
 5. Never change the owner's real save in a test. In Green Desert, tick Workspace attribute FreshTestRun before Play and untick after. Never fire the HUD layout save in a test.
