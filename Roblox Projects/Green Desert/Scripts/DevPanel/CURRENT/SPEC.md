@@ -1,4 +1,9 @@
-# DevPanel — SPEC (V10, CURRENT)
+# DevPanel — SPEC (V11, CURRENT)
+
+## Changed in V11 (2027-01-02)
+- On touch the ADMIN tab stands beside the Shop button; it lay on the goggles button. Nothing else changed: same two accounts, same server checks.
+
+**Files changed (exact Studio source):** `ServerScriptService.DevPanel.Client`.
 
 ## Changed in V10 (2027-01-02)
 - It is now the private admin system, and **stays in the released game**. This replaces every older line here that says to delete it before release. The folder must keep the name DevPanel (`Lobby.Run` looks for it).

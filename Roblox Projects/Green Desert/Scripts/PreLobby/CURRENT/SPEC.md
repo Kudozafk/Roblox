@@ -1,4 +1,17 @@
-# PreLobby — SPEC (V7, CURRENT)
+# PreLobby — SPEC (V8, CURRENT)
+
+## Changed in V8 (2027-01-02)
+- The back-to-lobby button: Roblox sent players back into the same server. Each player now goes alone with `ForcePublicServer`, with other ways if that fails.
+- Always the lobby first: a desert only takes players the lobby has just sent; anybody else goes to the lobby.
+- DELETE SAVE button: asks first, waits 3 seconds. Purchases and other slots stay; the last deleted slot is kept in `deletedslot_<UserId>`.
+- The save globe and its bar show the real share. Text for fresh saves and guests.
+- No storms in the lobby. Walking speed 20. New closed invisible wall (144 parts) and a rescue for whoever still gets off.
+- New Year fireworks at night, 30 s every 2 minutes. No end date: set `FIREWORKS = false` in `Lobby.Care` to stop them.
+- `Workspace.Lobby.Colliders.rbxm` replaces the `Colliders` folder inside `Lobby.rbxm`, which is still V4's island.
+- Tested in Studio: 30,240 test balls with no leak, rescue, speed, fireworks, delete with real clicks, arrival rules. Not tested: real teleports, two players, the real DataStore.
+
+**Files changed (exact Studio source):** `ServerScriptService.Lobby.Parties`, `ServerScriptService.Lobby.Party`, `ServerScriptService.Lobby.Run`, `ServerScriptService.Lobby.Store`, `StarterPlayer.StarterPlayerScripts.UI.LobbyUI`.
+**Files added:** `ServerScriptService.Lobby.Care`, `StarterPlayer.StarterPlayerScripts.Features.LobbyFireworks`, `Workspace.Lobby.Colliders.rbxm`.
 
 ## Changed in V7 (2027-01-02)
 - An empty slot says that it is a fresh start and that the other slots stay safe.

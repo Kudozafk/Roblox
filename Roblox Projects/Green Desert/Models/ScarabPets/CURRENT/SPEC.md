@@ -1,4 +1,10 @@
-# ScarabPets — SPEC (V8, CURRENT)
+# ScarabPets — SPEC (V9, CURRENT)
+
+## Changed in V9 (2027-01-02)
+- HOVER / LAND on touch uses TouchButtons_V1. The ride card stands beside the water card on touch; it lay under the hotbar and the thumbstick.
+- Tested in the simulator (Galaxy S25): hover, land, pour while riding; no overlap on four screen sizes. Not tested: a real phone, two fingers at once.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Scarabs.ScarabRidePanel`, `StarterPlayer.StarterPlayerScripts.Features.ScarabRider`.
 
 ## Changed in V8 (2027-01-01)
 - The One of a Kind scarab is called "Nubi The Harald Of The Sun" (the owner's spelling).

@@ -1,6 +1,13 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V13 — 2027-01-01 (CURRENT)
+## WorldAtmosphere_V14 — 2027-01-02 (CURRENT)
+- No sandstorms or heatwaves on lobby servers; day and night stay. Deserts are unchanged.
+- Tested in Studio: a storm set by hand in the lobby is cleared.
+- Approved: "approve" (2027-01-02, 03:43), to the report that said the mobile, lobby and fresh-save work all wait for it.
+- Changed scripts match Studio by checksum.
+- Previous version: WorldAtmosphere_V13, kept in `ARCHIVE/WorldAtmosphere_V13/`.
+
+## WorldAtmosphere_V13 — 2027-01-01 (archived)
 - Sandstorm sight by goggles tier.
 - Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
 - Changed scripts match Studio by length and checksum.

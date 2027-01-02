@@ -1,4 +1,10 @@
-# ToolAbility — SPEC (V2, CURRENT)
+# ToolAbility — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-02)
+- The touch button for BEAM and DASH uses TouchButtons_V1. If a menu opens under the finger the beam's charge is dropped.
+- Tested in the simulator (iPhone 13): beam and dash. Not tested: a real phone, two fingers at once.
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.Features.AbilityClient`.
 
 ## Changed in V2 (2027-01-02)
 - The Restoration Boost: twice the ground with every splash (`Monetization.widen`). The Hydro Beam becomes twice as wide.

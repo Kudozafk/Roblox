@@ -1,6 +1,13 @@
 # WaterJetpack — Version History
 
-## WaterJetpack_V7 — 2027-01-02 (CURRENT)
+## WaterJetpack_V8 — 2027-01-02 (CURRENT)
+- Same fix as the suit: FLY / UP, BOOST and DOWN buttons on touch (TouchButtons_V1).
+- Tested in the simulator (iPhone 13): FLY and DOWN. Not tested: BOOST pressed, a real phone.
+- Approved: "approve" (2027-01-02, 03:43), to the report that said the mobile, lobby and fresh-save work all wait for it.
+- Changed scripts match Studio by checksum.
+- Previous version: WaterJetpack_V7, kept in `ARCHIVE/WaterJetpack_V7/`.
+
+## WaterJetpack_V7 — 2027-01-02 (archived)
 - The Restoration Boost: twice the ground with every splash (`Monetization.widen`).
 - Checked: flown with the boost on, in Studio.
 - Approved: "approve" (2027-01-02), to the report on the five new shop items.

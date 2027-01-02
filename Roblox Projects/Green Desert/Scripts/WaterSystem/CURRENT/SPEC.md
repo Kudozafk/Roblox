@@ -1,4 +1,15 @@
-# WaterSystem — SPEC (V26, CURRENT)
+# WaterSystem — SPEC (V27, CURRENT)
+
+## Changed in V27 (2027-01-02)
+- Friends start fresh too: every world has an id, and a guest's progress in it is their own (`guestRuns[<world id>]`, the 40 played last). First visit is a new game with the intro; coming back continues it. This replaces "a guest plays with their own last slot" of V26.
+- Worlds from before this keep the progress their guests had.
+- `SaveFormat` (new): what a save looks like, used by PlayerData and the lobby.
+- A desert loads no save for a player the lobby did not send (`Lobby.Party.refused`, PreLobby_V8). `GameMode.lobbyId` marks reserved lobby servers.
+- Touch: one POUR / FIRE / CAST button for all tools (TouchButtons_V1). CAST counts the cooldown down. A second finger no longer ends a held charge. The aim passes see-through parts.
+- Tested in Studio (saves in memory only): own old and new slots, a friend's new and old saves, each kept apart; each water tool poured by touch in the simulator. Not tested: a live server, the real DataStore, two players, a real phone.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.GameMode`, `ServerScriptService.Water.PlayerData`, `StarterPlayer.StarterPlayerScripts.Features.WaterClient`.
+**Files added:** `ServerScriptService.Water.SaveFormat`.
 
 ## Changed in V26 (2027-01-02)
 - Every save slot is a game of its own (`worlds[slot].run`): coins, tools, upgrades, tool water, statistics, areas, codes, achievements and goals, wells and drones, artifacts, scarabs, milestone rewards, the intro and the tutorial step. An unused slot starts as a brand-new player.

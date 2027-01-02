@@ -1,4 +1,10 @@
-# WaterJetpack — SPEC (V7, CURRENT)
+# WaterJetpack — SPEC (V8, CURRENT)
+
+## Changed in V8 (2027-01-02)
+- Same fix as the suit: FLY / UP, BOOST and DOWN buttons on touch (TouchButtons_V1).
+- Tested in the simulator (iPhone 13): FLY and DOWN. Not tested: BOOST pressed, a real phone.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Jetpack.JetpackState`, `StarterPlayer.StarterPlayerScripts.Features.JetpackFlight`, `StarterPlayer.StarterPlayerScripts.Features.JetpackHud`.
 
 ## Changed in V7 (2027-01-02)
 - The Restoration Boost: twice the ground with every splash (`Monetization.widen`).

@@ -1,6 +1,13 @@
 # ToolAbility — Version History
 
-## ToolAbility_V2 — 2027-01-02 (CURRENT)
+## ToolAbility_V3 — 2027-01-02 (CURRENT)
+- The touch button for BEAM and DASH uses TouchButtons_V1. If a menu opens under the finger the beam's charge is dropped.
+- Tested in the simulator (iPhone 13): beam and dash. Not tested: a real phone, two fingers at once.
+- Approved: "approve" (2027-01-02, 03:43), to the report that said the mobile, lobby and fresh-save work all wait for it.
+- Changed scripts match Studio by checksum.
+- Previous version: ToolAbility_V2, kept in `ARCHIVE/ToolAbility_V2/`.
+
+## ToolAbility_V2 — 2027-01-02 (archived)
 - The Restoration Boost: twice the ground with every splash (`Monetization.widen`). The Hydro Beam becomes twice as wide.
 - Checked: compiles and loads without errors. The beam itself was not fired with the boost on.
 - Approved: "approve" (2027-01-02), to the report on the five new shop items.

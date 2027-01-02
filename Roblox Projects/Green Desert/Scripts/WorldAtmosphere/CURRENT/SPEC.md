@@ -1,4 +1,10 @@
-# WorldAtmosphere — SPEC (V13, CURRENT)
+# WorldAtmosphere — SPEC (V14, CURRENT)
+
+## Changed in V14 (2027-01-02)
+- No sandstorms or heatwaves on lobby servers; day and night stay. Deserts are unchanged.
+- Tested in Studio: a storm set by hand in the lobby is cleared.
+
+**Files changed (exact Studio source):** `ServerScriptService.World.Atmosphere`.
 
 ## Changed in V13 (2027-01-01)
 - Sandstorm sight by goggles tier.

@@ -1,4 +1,10 @@
-# OutroCutscene — SPEC (V3, CURRENT)
+# OutroCutscene — SPEC (V4, CURRENT)
+
+## Changed in V4 (2027-01-02)
+- A guest sees the ending of a finished world too, once per world, even if they join later or left halfway.
+- Tested in Studio with a pretend finished world: played in full, saved, did not repeat. Not tested: two players, a live server.
+
+**Files changed (exact Studio source):** `ServerScriptService.Outro.OutroServer`.
 
 ## Changed in V3 (2027-01-01)
 - `AfterFireworks` is 63 s: the whole minute of fireworks goes before the film.

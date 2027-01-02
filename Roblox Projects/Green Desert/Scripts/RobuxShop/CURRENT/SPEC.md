@@ -1,4 +1,10 @@
-# RobuxShop — SPEC (V6, CURRENT)
+# RobuxShop — SPEC (V7, CURRENT)
+
+## Changed in V7 (2027-01-02)
+- The boost chips move under the restoration bar where it reaches over them (tablets, phones).
+- Checked on an iPhone 7 and an iPad 9 screen in the simulator.
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.Features.BoostHud`.
 
 ## Changed in V6 (2027-01-02)
 - The Luck Boost card shows the chance of every rarity per dig with the boost on, before buying. The numbers come from the sign by the Treasure Tent (Artifacts_V7).

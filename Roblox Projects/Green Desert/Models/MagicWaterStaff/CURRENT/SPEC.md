@@ -1,4 +1,10 @@
-# MagicWaterStaff — SPEC (V5, CURRENT)
+# MagicWaterStaff — SPEC (V6, CURRENT)
+
+## Changed in V6 (2027-01-02)
+- Holding the button while the last spell cools down starts the charge by itself when it is over (PC too). Before, nothing happened.
+- The CAST button is in WaterSystem_V27. Tested in the simulator and on PC: tap, charge; hold during the cooldown in the simulator. Not tested: a real phone, two fingers at once.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Staff.StaffCharge`.
 
 ## Changed in V5 (2027-01-01)
 - Half the wait during the milestones' 2x watering speed.

@@ -1,6 +1,12 @@
 # DevPanel — Version History
 
-## DevPanel_V10 — 2027-01-02 (CURRENT)
+## DevPanel_V11 — 2027-01-02 (CURRENT)
+- On touch the ADMIN tab stands beside the Shop button; it lay on the goggles button. Nothing else changed: same two accounts, same server checks.
+- Approved: "approve" (2027-01-02, 03:43), to the report that said the mobile, lobby and fresh-save work all wait for it.
+- Changed scripts match Studio by checksum.
+- Previous version: DevPanel_V10, kept in `ARCHIVE/DevPanel_V10/`.
+
+## DevPanel_V10 — 2027-01-02 (archived)
 - It is now the private admin system, and **stays in the released game**. This replaces every older line here that says to delete it before release. The folder must keep the name DevPanel (`Lobby.Run` looks for it).
 - Exactly two accounts may use it, by UserId: 1376127518 (owner) and 4196286786 (co-developer), listed in `Admins`. Being in Studio, group rank or the creator rule no longer let anyone in.
 - Only those two are sent the panel. The server checks every request again: who, command, values, target, speed, and a confirm for saved or server-wide actions.

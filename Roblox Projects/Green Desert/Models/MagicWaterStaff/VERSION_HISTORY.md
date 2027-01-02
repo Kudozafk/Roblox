@@ -1,6 +1,13 @@
 # MagicWaterStaff — Version History
 
-## MagicWaterStaff_V5 — 2027-01-01 (CURRENT)
+## MagicWaterStaff_V6 — 2027-01-02 (CURRENT)
+- Holding the button while the last spell cools down starts the charge by itself when it is over (PC too). Before, nothing happened.
+- The CAST button is in WaterSystem_V27. Tested in the simulator and on PC: tap, charge; hold during the cooldown in the simulator. Not tested: a real phone, two fingers at once.
+- Approved: "approve" (2027-01-02, 03:43), to the report that said the mobile, lobby and fresh-save work all wait for it.
+- Changed scripts match Studio by checksum.
+- Previous version: MagicWaterStaff_V5, kept in `ARCHIVE/MagicWaterStaff_V5/`.
+
+## MagicWaterStaff_V5 — 2027-01-01 (archived)
 - Half the wait during the milestones' 2x watering speed.
 - Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
 - Changed scripts match Studio by length and checksum.

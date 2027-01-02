@@ -1,6 +1,15 @@
 # GameUI — Version History
 
-## GameUI_V17 — 2027-01-02 (CURRENT)
+## GameUI_V18 — 2027-01-02 (CURRENT)
+- The coin pill and the water card go back to their phone size after a pop. They stayed at full size, so after the first coins the coin pill lay over the water card.
+- Long tool names and big water numbers shrink to fit the water card.
+- "Back to the lobby..." closes again with a message when the trip fails.
+- Tested in Studio: no overlaps on six phone and tablet sizes; the message. Not tested: a real phone, a real teleport.
+- Approved: "approve" (2027-01-02, 03:43), to the report that said the mobile, lobby and fresh-save work all wait for it.
+- Changed scripts match Studio by checksum.
+- Previous version: GameUI_V17, kept in `ARCHIVE/GameUI_V17/`.
+
+## GameUI_V17 — 2027-01-02 (archived)
 - The tutorial belongs to the save slot being played: its step is saved with the slot (WaterSystem_V26), so a new slot has its own tutorial. The old store `Tutorial_V1` is only read for slots from before this.
 - Tested in Studio: a new save starts at step 1 and the step is saved with its slot. Not tested: coming back to a half-done tutorial on a new server.
 - Approved: "approve everything" and "approved" (2027-01-02), to the save slots, the artifact chances sign, the Thunder Cloud turns, the Luck Boost odds and the admin panel.

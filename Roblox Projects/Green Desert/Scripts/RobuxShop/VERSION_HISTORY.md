@@ -1,6 +1,13 @@
 # RobuxShop — Version History
 
-## RobuxShop_V6 — 2027-01-02 (CURRENT)
+## RobuxShop_V7 — 2027-01-02 (CURRENT)
+- The boost chips move under the restoration bar where it reaches over them (tablets, phones).
+- Checked on an iPhone 7 and an iPad 9 screen in the simulator.
+- Approved: "approve" (2027-01-02, 03:43), to the report that said the mobile, lobby and fresh-save work all wait for it.
+- Changed scripts match Studio by checksum.
+- Previous version: RobuxShop_V6, kept in `ARCHIVE/RobuxShop_V6/`.
+
+## RobuxShop_V6 — 2027-01-02 (archived)
 - The Luck Boost card shows the chance of every rarity per dig with the boost on, before buying. The numbers come from the sign by the Treasure Tent (Artifacts_V7).
 - The Thunder Cloud card and the Starter Pack say which storm comes next, blue or grey.
 - Tested in Studio: both cards seen, with the right numbers. Not tested: a phone, a real purchase.

@@ -1,4 +1,12 @@
-# AquaExoSuit — SPEC (V3, CURRENT)
+# AquaExoSuit — SPEC (V4, CURRENT)
+
+## Changed in V4 (2027-01-02)
+- The suit flies on touch screens. It switches jumping off, and Roblox then hides its jump button, which was the only "up". Now a FLY / UP button stands in that place.
+- Touch buttons BEAM, BOMB, DOWN, BOOST, ROLL and the new TRAIL use the shared grid (TouchButtons_V1), clear of the hotbar; BEAM was hidden behind it.
+- On touch the state card stands beside the water card; it lay on the coins.
+- Tested in Studio's device simulator (iPhone 13): every button, landing; FLY also on Galaxy S25 and iPad 9. PC: Space still takes off. Not tested: a real phone, two fingers at once.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.Exo.ExoState`, `StarterPlayer.StarterPlayerScripts.Features.ExoFlight`, `StarterPlayer.StarterPlayerScripts.Features.ExoHud`.
 
 ## Changed in V3 (2027-01-02)
 - The Restoration Boost: twice the ground with every splash (`Monetization.widen`). Beam, trail, bomb and landing.

@@ -1,4 +1,12 @@
-# GameUI — SPEC (V17, CURRENT)
+# GameUI — SPEC (V18, CURRENT)
+
+## Changed in V18 (2027-01-02)
+- The coin pill and the water card go back to their phone size after a pop. They stayed at full size, so after the first coins the coin pill lay over the water card.
+- Long tool names and big water numbers shrink to fit the water card.
+- "Back to the lobby..." closes again with a message when the trip fails.
+- Tested in Studio: no overlaps on six phone and tablet sizes; the message. Not tested: a real phone, a real teleport.
+
+**Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
 
 ## Changed in V17 (2027-01-02)
 - The tutorial belongs to the save slot being played: its step is saved with the slot (WaterSystem_V26), so a new slot has its own tutorial. The old store `Tutorial_V1` is only read for slots from before this.
