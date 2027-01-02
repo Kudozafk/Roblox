@@ -42,8 +42,7 @@ Learned from the owner's 12 TikTok videos (on-screen captions read; speech was n
 - Creator Hub analytics: concurrent users, sessions, impressions.
 - Roblox Kids and Select (under-16 audiences) need: account in good standing, ID verification, 2-Step Verification, a content maturity rating, and a publishing fee or Roblox Plus/Premium. [create.roblox.com kids-and-select doc]
 - New games reach only 16+ users until eligibility is met. [Roblox DevForum, publishing requirements, 2026]
-- Highly Engaged Player threshold changed three times in 2026. Do not hard-code a number. Check the Audience Reach tab in Creator Hub for the live count and threshold. [Roblox DevForum "Threshold Drops to 250", 2026; third-party blog, Dec 2026]
-- UNCONFIRMED: the exact current threshold number. Sources disagree (250 vs 100).
+- Highly Engaged Player entry threshold: 100 (owner confirmed 2027-01-02; newest source is a third-party blog, change announced 2026-10-12, previously 250). Maintenance bar: 25 (Roblox DevForum, introduced 2026-07-16). The threshold has changed several times, so check the Audience Reach tab in Creator Hub before relying on it. [third-party blog; Roblox DevForum]
 - Ad campaigns can bring players in. Watch spend against results.
 
 ## 7. Game feel
