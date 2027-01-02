@@ -1,6 +1,13 @@
 # AquaExoSuit — Version History
 
-## AquaExoSuit_V2 — 2027-01-01 (CURRENT)
+## AquaExoSuit_V3 — 2027-01-02 (CURRENT)
+- The Restoration Boost: twice the ground with every splash (`Monetization.widen`). Beam, trail, bomb and landing.
+- Checked: beam and trail with the boost on, in Studio. Bomb and landing not tried.
+- Approved: "approve" (2027-01-02), to the report on the five new shop items.
+- Changed scripts match Studio by length and checksum.
+- Previous version: AquaExoSuit_V2, kept in `ARCHIVE/AquaExoSuit_V2/`.
+
+## AquaExoSuit_V2 — 2027-01-01 (archived)
 - The beam no longer goes dead after 60 seconds. The aim is sent to others at most about 30 times a second. Ground is paid once.
 - Checked by reading; the suit flew and fired in play tests.
 - Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.

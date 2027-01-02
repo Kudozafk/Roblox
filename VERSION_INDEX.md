@@ -2,7 +2,7 @@
 
 | Game | Asset | CURRENT | Approved | Path |
 |---|---|---|---|---|
-| Green Desert | WaterSystem | WaterSystem_V24 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
+| Green Desert | WaterSystem | WaterSystem_V25 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/WaterSystem/CURRENT/ |
 | Green Desert | PondWaterSource | PondWaterSource_V1 | 2026-11-26 | Roblox Projects/Green Desert/Maps/PondWaterSource/CURRENT/ |
 | Green Desert | ItemsConfig | ItemsConfig_V1 | 2026-11-26 | Roblox Projects/Green Desert/Scripts/ItemsConfig/CURRENT/ |
 | Green Desert | FirstPerson | FirstPerson_V5 | 2026-12-31 | Roblox Projects/Green Desert/Scripts/FirstPerson/CURRENT/ |
@@ -11,7 +11,7 @@
 | Green Desert | AreaLandmarks | AreaLandmarks_V4 | 2026-12-30 | Roblox Projects/Green Desert/Maps/AreaLandmarks/CURRENT/ |
 | Green Desert | MapPolish | MapPolish_V1 | 2026-11-27 | Roblox Projects/Green Desert/Maps/MapPolish/CURRENT/ |
 | Green Desert | WaterToolsPanels | WaterToolsPanels_V1 (superseded by GameUI_V1) | 2026-11-27 | Roblox Projects/Green Desert/Scripts/WaterToolsPanels/CURRENT/ |
-| Green Desert | GameUI | GameUI_V15 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/GameUI/CURRENT/ |
+| Green Desert | GameUI | GameUI_V16 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/GameUI/CURRENT/ |
 | Green Desert | RefillIndicator | RefillIndicator_V3 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/RefillIndicator/CURRENT/ |
 | Green Desert | WorldAtmosphere | WorldAtmosphere_V13 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/WorldAtmosphere/CURRENT/ |
 | Green Desert | DesertVillager | DesertVillager_V7 | 2027-01-01 | Roblox Projects/Green Desert/NPCs/DesertVillager/CURRENT/ |
@@ -22,8 +22,8 @@
 | Green Desert | RuinTextures | RuinTextures_V3 | 2026-12-27 | Roblox Projects/Green Desert/Maps/RuinTextures/CURRENT/ |
 | Green Desert | TerrainLook | TerrainLook_V2 | 2026-12-27 | Roblox Projects/Green Desert/Maps/TerrainLook/CURRENT/ |
 | Green Desert | RockFormations | RockFormations_V1 | 2026-12-05 | Roblox Projects/Green Desert/Maps/RockFormations/CURRENT/ |
-| Green Desert | ThunderCloud | ThunderCloud_V7 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/ThunderCloud/CURRENT/ |
-| Green Desert | Monetization | Monetization_V7 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/Monetization/CURRENT/ |
+| Green Desert | ThunderCloud | ThunderCloud_V8 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/ThunderCloud/CURRENT/ |
+| Green Desert | Monetization | Monetization_V8 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/Monetization/CURRENT/ |
 | Green Desert | PreLobby | PreLobby_V6 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/PreLobby/CURRENT/ |
 | Green Desert | ItemsKit | ItemsKit_V5 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/ItemsKit/CURRENT/ |
 | Green Desert | MapRuntime | MapRuntime_V2 | 2026-12-30 | Roblox Projects/Green Desert/Maps/MapRuntime/CURRENT/ |
@@ -39,7 +39,7 @@
 | Green Desert | WateringCan | WateringCan_V1 | 2026-12-09 | Roblox Projects/Green Desert/Models/WateringCan/CURRENT/ |
 | Green Desert | MagicWaterStaff | MagicWaterStaff_V5 | 2027-01-01 | Roblox Projects/Green Desert/Models/MagicWaterStaff/CURRENT/ |
 | Green Desert | FlyingWateringDrone | FlyingWateringDrone_V4 | 2027-01-01 | Roblox Projects/Green Desert/Models/FlyingWateringDrone/CURRENT/ |
-| Green Desert | WaterJetpack | WaterJetpack_V6 | 2027-01-01 | Roblox Projects/Green Desert/Models/WaterJetpack/CURRENT/ |
+| Green Desert | WaterJetpack | WaterJetpack_V7 | 2027-01-02 | Roblox Projects/Green Desert/Models/WaterJetpack/CURRENT/ |
 | Green Desert | WaterCamel | WaterCamel_V1 | 2026-12-26 | Roblox Projects/Green Desert/Models/WaterCamel/CURRENT/ |
 | Green Desert | WornGear | WornGear_V5 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/WornGear/CURRENT/ |
 | Green Desert | ToolBalance | ToolBalance_V2 | 2026-12-29 | Roblox Projects/Green Desert/Scripts/ToolBalance/CURRENT/ |
@@ -55,7 +55,7 @@
 | Green Desert | RestorationBar | RestorationBar_V1 | 2026-12-27 | Roblox Projects/Green Desert/Scripts/RestorationBar/CURRENT/ |
 | Green Desert | DesertStandingTorch | DesertStandingTorch_V1 | 2026-12-28 | Roblox Projects/Green Desert/Models/DesertStandingTorch/CURRENT/ |
 | Green Desert | ScarabPets | ScarabPets_V8 | 2027-01-01 | Roblox Projects/Green Desert/Models/ScarabPets/CURRENT/ |
-| Green Desert | DevPanel | DevPanel_V8 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/DevPanel/CURRENT/ |
+| Green Desert | DevPanel | DevPanel_V9 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/DevPanel/CURRENT/ |
 | Green Desert | Artifacts | Artifacts_V6 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/Artifacts/CURRENT/ |
 | Green Desert | TreasureTent | TreasureTent_V4 | 2027-01-01 | Roblox Projects/Green Desert/Models/TreasureTent/CURRENT/ |
 | Green Desert | IntroCutscene | IntroCutscene_V2 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/IntroCutscene/CURRENT/ |
@@ -65,7 +65,7 @@
 | Green Desert | HudIcons | HudIcons_V4 | 2027-01-01 | Roblox Projects/Green Desert/UI/HudIcons/CURRENT/ |
 | Green Desert | RestorersJournal | RestorersJournal_V2 | 2027-01-01 | Roblox Projects/Green Desert/UI/RestorersJournal/CURRENT/ |
 | Green Desert | WaterMeter | WaterMeter_V1 | 2026-12-30 | Roblox Projects/Green Desert/UI/WaterMeter/CURRENT/ |
-| Green Desert | RobuxShop | RobuxShop_V4 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/RobuxShop/CURRENT/ |
+| Green Desert | RobuxShop | RobuxShop_V5 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/RobuxShop/CURRENT/ |
 | Green Desert | Footsteps | Footsteps_V1 | 2026-12-30 | Roblox Projects/Green Desert/Scripts/Footsteps/CURRENT/ |
 | Green Desert | AreaCelebration | AreaCelebration_V2 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/AreaCelebration/CURRENT/ |
 | Green Desert | DesertTrees | DesertTrees_V1 | 2026-12-30 | Roblox Projects/Green Desert/Models/DesertTrees/CURRENT/ |
@@ -74,12 +74,12 @@
 | Green Desert | OutroCutscene | OutroCutscene_V3 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/OutroCutscene/CURRENT/ |
 | Green Desert | SkyView | SkyView_V1 | 2026-12-31 | Roblox Projects/Green Desert/Scripts/SkyView/CURRENT/ |
 | Green Desert | RidingPoses | RidingPoses_V2 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/RidingPoses/CURRENT/ |
-| Green Desert | ToolAbility | ToolAbility_V1 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/ToolAbility/CURRENT/ |
+| Green Desert | ToolAbility | ToolAbility_V2 | 2027-01-02 | Roblox Projects/Green Desert/Scripts/ToolAbility/CURRENT/ |
 | Green Desert | ArtifactFinds | ArtifactFinds_V1 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/ArtifactFinds/CURRENT/ |
 | Green Desert | ShopSpotlight | ShopSpotlight_V3 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/ShopSpotlight/CURRENT/ |
 | Green Desert | EmissiveLook | EmissiveLook_V1 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/EmissiveLook/CURRENT/ |
 | Green Desert | SupportScripts | SupportScripts_V2 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/SupportScripts/CURRENT/ |
-| Green Desert | AquaExoSuit | AquaExoSuit_V2 | 2027-01-01 | Roblox Projects/Green Desert/Models/AquaExoSuit/CURRENT/ |
+| Green Desert | AquaExoSuit | AquaExoSuit_V3 | 2027-01-02 | Roblox Projects/Green Desert/Models/AquaExoSuit/CURRENT/ |
 | Green Desert | LegendaryWaterCloak | LegendaryWaterCloak_V1 | 2027-01-01 | Roblox Projects/Green Desert/Models/LegendaryWaterCloak/CURRENT/ |
 | Green Desert | Milestones | Milestones_V2 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/Milestones/CURRENT/ |
 | Green Desert | GraphicsQuality | GraphicsQuality_V1 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/GraphicsQuality/CURRENT/ |

@@ -1,4 +1,8 @@
-# ThunderCloud — SPEC (V7, CURRENT)
+# ThunderCloud — SPEC (V8, CURRENT)
+
+## Changed in V8 (2027-01-02)
+- ProcessReceipt (the only one in the game) also hands over the packs, once per purchase. Studio only: a test receipt.
+- Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562. The bottle still has one of two looks at random here; the later change (blue and grey take turns) is not in this version.
 
 ## Changed in V7 (2027-01-02)
 - Cheaper boosts (Robux): 2x Gold 49 (was 129), 2x Water 29 (was 99), Luck Boost 29 (was 99), Thunder Cloud 25 (was 99). Set on Roblox as well. The passes are unchanged.
@@ -35,15 +39,15 @@
 ## What changed in V3 (2026-12-07)
 Changed from V2 (1 file): `ServerScriptService.ThunderBottles` logs each bottle release (`Analytics.thunderBottleReleased`).
 **Dependency added:** `ServerScriptService.Analytics` (Analytics_V1).
-Folder `ThunderCloud_V7/` holds the exact Studio source of the changed file; the other 6 are the V2 copies, unchanged.
+Folder `ThunderCloud_V8/` holds the exact Studio source of the changed file; the other 6 are the V2 copies, unchanged.
 
 ## What changed in V2 (2026-12-06)
 **Added in V2: Thunder Cloud in a Bottle.** New files: `ReplicatedStorage.Shared.ThunderBottle` (settings, palettes, sounds, timing, product), `ServerScriptService.ThunderBottles` (inventory, 50/50 variant, purchase, release, rain), `StarterPlayer.StarterPlayerScripts.Features.ThunderBottleClient` (held effects, release sequence, storm extras). Changed: the three pass files (rain, per-owner timer, palette, cloud lifetime fix, menu hide). Depends on `Water.PlayerData` (WaterSystem_V14) for saving and on `ReplicatedStorage.ThunderBottleAssets` (Studio place, Blender FBX asset 99209275089934; Blender file `Roblox Projects/ThunderBottleProject/ThunderBottle.blend`). **Not finished:** the bottle developer product does not exist (id 0, price 49 is a placeholder).
-Folder `ThunderCloud_V7/` holds the exact Studio source (file names are Studio paths).
+Folder `ThunderCloud_V8/` holds the exact Studio source (file names are Studio paths).
 
 
 **What it is:** the Thunder Cloud game pass (99 Robux). Owners get a blue electric storm over their head every 45 s, and one
-right after they buy it. Every nearby player sees it. Exact Studio source in `ThunderCloud_V7/`; each file name is its Studio path.
+right after they buy it. Every nearby player sees it. Exact Studio source in `ThunderCloud_V8/`; each file name is its Studio path.
 
 | File | Type | Role |
 |---|---|---|

@@ -1,10 +1,14 @@
-# ToolAbility — SPEC (V1, CURRENT)
+# ToolAbility — SPEC (V2, CURRENT)
+
+## Changed in V2 (2027-01-02)
+- The Restoration Boost: twice the ground with every splash (`Monetization.widen`). The Hydro Beam becomes twice as wide.
+- Checked: compiles and loads without errors. The beam itself was not fired with the boost on.
 
 - The two special moves of the big guns: the Terraformer's Hydro Beam (hold Q, let go: a thick water laser) and the Dual Water Guns' Water Dash.
 - The server checks the tool, the water, the cooldown and the reach (`AbilityServer`); every screen draws the beam and the dash and plays the Blender key poses (`Clips`).
 - Tool holding poses (`ToolPoser`) and the water seen in the tanks (`ToolTanks`) belong to it.
 
-## Files in `ToolAbility_V1/` (scripts: exact Studio source, checked by length and checksum)
+## Files in `ToolAbility_V2/` (scripts: exact Studio source, checked by length and checksum)
 | File |
 |---|
 | `ReplicatedStorage.Shared.ToolAbility.AbilityConfig.luau` |

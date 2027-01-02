@@ -1,4 +1,8 @@
-# GameUI — SPEC (V15, CURRENT)
+# GameUI — SPEC (V16, CURRENT)
+
+## Changed in V16 (2027-01-02)
+- Icons for the messages of the new shop items; no sound when a purchase is not for this player.
+- Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.
 
 ## Changed in V15 (2027-01-01)
 - Top buttons: Progression in the place of Settings. Settings is in the Menu.
@@ -44,7 +48,7 @@ Tested on an emulated small phone: the first tool was bought by tapping. Not see
 - The Robux shop moved to its own module (RobuxShop_V1): this script had reached Roblox's 200,000 character limit.
 - The water card says "Infinite" with the Auto Refill pass; notices for boosts and the teleporter.
 - `Features.TutorialClient` is saved with it for the first time (new icons and meter).
-- The file is named by its Studio path now, inside `GameUI_V15/`.
+- The file is named by its Studio path now, inside `GameUI_V16/`.
 
 **Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
 **Files added:** `StarterPlayer.StarterPlayerScripts.Features.TutorialClient`.

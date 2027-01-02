@@ -1,6 +1,13 @@
 # WaterJetpack — Version History
 
-## WaterJetpack_V6 — 2027-01-01 (CURRENT)
+## WaterJetpack_V7 — 2027-01-02 (CURRENT)
+- The Restoration Boost: twice the ground with every splash (`Monetization.widen`).
+- Checked: flown with the boost on, in Studio.
+- Approved: "approve" (2027-01-02), to the report on the five new shop items.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WaterJetpack_V6, kept in `ARCHIVE/WaterJetpack_V6/`.
+
+## WaterJetpack_V6 — 2027-01-01 (archived)
 - It comes off in a saddle. Changing straight from the suit keeps third person. Ground is paid once.
 - Saddle: tested in Studio.
 - Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.

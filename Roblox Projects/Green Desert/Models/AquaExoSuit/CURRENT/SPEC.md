@@ -1,4 +1,8 @@
-# AquaExoSuit — SPEC (V2, CURRENT)
+# AquaExoSuit — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-02)
+- The Restoration Boost: twice the ground with every splash (`Monetization.widen`). Beam, trail, bomb and landing.
+- Checked: beam and trail with the boost on, in Studio. Bomb and landing not tried.
 
 ## Changed in V2 (2027-01-01)
 - The beam no longer goes dead after 60 seconds. The aim is sent to others at most about 30 times a second. Ground is paid once.
@@ -17,7 +21,7 @@
 - `Build_AquaExoSuit.luau` is put together from the steps that built the models in the place; it compiles but was not run as one piece.
 - The remotes `ReplicatedStorage.ExoRemotes` (RemoteEvent `Act`, UnreliableRemoteEvent `Aim`) are in the place file.
 
-## Files in `AquaExoSuit_V2/` (scripts: exact Studio source, checked by length and checksum)
+## Files in `AquaExoSuit_V3/` (scripts: exact Studio source, checked by length and checksum)
 | File |
 |---|
 | `Build_AquaExoSuit.luau` |

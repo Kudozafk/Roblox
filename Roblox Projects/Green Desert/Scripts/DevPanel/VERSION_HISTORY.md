@@ -1,6 +1,13 @@
 # DevPanel — Version History
 
-## DevPanel_V8 — 2027-01-01 (CURRENT)
+## DevPanel_V9 — 2027-01-02 (CURRENT)
+- A button for the Restoration Boost.
+- Source: place version 562. The newer admin panel in the place is not in this version.
+- Approved: "approve" (2027-01-02), to the report on the five new shop items.
+- Changed scripts match Studio by length and checksum.
+- Previous version: DevPanel_V8, kept in `ARCHIVE/DevPanel_V8/`.
+
+## DevPanel_V8 — 2027-01-01 (archived)
 - The goggles commands fit the new scan.
 - Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
 - Changed scripts match Studio by length and checksum.

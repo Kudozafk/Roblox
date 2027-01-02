@@ -1,4 +1,9 @@
-# RobuxShop — SPEC (V4, CURRENT)
+# RobuxShop — SPEC (V5, CURRENT)
+
+## Changed in V5 (2027-01-02)
+- The Starter Pack, Water Refill, Restoration Boost and the two bundles are shown again and can be bought. The Starter Pack card goes once it is bought; bundle tiles say which passes are owned.
+- The Restoration Boost has its clock beside the coins.
+- Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.
 
 ## Changed in V4 (2027-01-01)
 - The Aqua Exo-Suit has its own stage in the middle of the page, with a film of the real game (15 picture sheets; a tap on a line plays that scene).

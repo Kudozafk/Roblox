@@ -1,6 +1,14 @@
 # RobuxShop — Version History
 
-## RobuxShop_V4 — 2027-01-01 (CURRENT)
+## RobuxShop_V5 — 2027-01-02 (CURRENT)
+- The Starter Pack, Water Refill, Restoration Boost and the two bundles are shown again and can be bought. The Starter Pack card goes once it is bought; bundle tiles say which passes are owned.
+- The Restoration Boost has its clock beside the coins.
+- Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.
+- Approved: "approve" (2027-01-02), to the report on the five new shop items.
+- Changed scripts match Studio by length and checksum.
+- Previous version: RobuxShop_V4, kept in `ARCHIVE/RobuxShop_V4/`.
+
+## RobuxShop_V4 — 2027-01-01 (archived)
 - The Aqua Exo-Suit has its own stage in the middle of the page, with a film of the real game (15 picture sheets; a tap on a line plays that scene).
 - Hidden until the game can deliver them (`UNFINISHED`): Starter Pack, Water Refill, Restoration Boost, Explorer Bundle, Ultimate Bundle.
 - Auto Refill is called Infinite Water, as on the Creator Hub.

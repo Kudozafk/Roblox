@@ -1,4 +1,9 @@
-# WaterSystem — SPEC (V24, CURRENT)
+# WaterSystem — SPEC (V25, CURRENT)
+
+## Changed in V25 (2027-01-02)
+- The Restoration Boost: twice the ground with every splash (`Monetization.widen`). The aim rings show it.
+- The save keeps the bought packs (`packs`), also through FreshStartRun.
+- Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.
 
 ## Changed in V24 (2027-01-01)
 - The staff's thin light streams no longer run far across the desert.
@@ -86,7 +91,7 @@ New tool models in game and the Magic Water Staff (future Robux item).
   (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
 - Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
   WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
-  unchanged from V15. Folder `WaterSystem_V24/` holds all 38 files.
+  unchanged from V15. Folder `WaterSystem_V25/` holds all 38 files.
 - **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
   (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
 - Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in

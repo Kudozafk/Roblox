@@ -1,6 +1,16 @@
 # Monetization — Version History
 
-## Monetization_V7 — 2027-01-02 (CURRENT)
+## Monetization_V8 — 2027-01-02 (CURRENT)
+- Five new items, made on Roblox as developer products and on sale: Starter Pack 3758641030 (49, one per player: 2x Gold and 2x Water for 15 minutes, 1 Thunder Cloud), Water Refill 3758641097 (15), Restoration Boost 3758641125 (35, 15 minutes), Explorer Bundle 3758641165 (149: 30 minutes each of 2x Restoration, 2x Water, 2x Gold), Ultimate Bundle 3758641198 (999: Magic Staff, Jetpack, Infinite Water, Camel, for good).
+- New module `ServerScriptService.Packs`: says why a pack is not for a player now (owned, tools full, the rest is cheaper on its own), hands it over, and keeps the bought ones in the save. A bundle sets `Pass_<key>` at every join, as a real game pass cannot be given away.
+- `Monetization.widen`: the radius that turns twice as much ground green, in whole cells of 4 studs; measured 1.8x to 2.1x for every tool.
+- Product icons: `PackIcons/`.
+- Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.
+- Approved: "approve" (2027-01-02), to the report on the five new shop items.
+- Changed scripts match Studio by length and checksum.
+- Previous version: Monetization_V7, kept in `ARCHIVE/Monetization_V7/`.
+
+## Monetization_V7 — 2027-01-02 (archived)
 - Cheaper boosts (Robux): 2x Gold 49 (was 129), 2x Water 29 (was 99), Luck Boost 29 (was 99), Thunder Cloud 25 (was 99). Set on Roblox as well. The passes are unchanged.
 - Checked: the prices on Roblox and in the shop in Studio.
 - Approved: "yes save them" (2027-01-02), to the lower boost prices.

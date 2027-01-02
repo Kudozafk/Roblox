@@ -1,4 +1,8 @@
-# DevPanel — SPEC (V8, CURRENT)
+# DevPanel — SPEC (V9, CURRENT)
+
+## Changed in V9 (2027-01-02)
+- A button for the Restoration Boost.
+- Source: place version 562. The newer admin panel in the place is not in this version.
 
 ## Changed in V8 (2027-01-01)
 - The goggles commands fit the new scan.

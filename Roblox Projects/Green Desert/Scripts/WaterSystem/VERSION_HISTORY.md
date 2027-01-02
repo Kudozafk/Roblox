@@ -1,6 +1,14 @@
 # WaterSystem — Version History
 
-## WaterSystem_V24 — 2027-01-01 (CURRENT)
+## WaterSystem_V25 — 2027-01-02 (CURRENT)
+- The Restoration Boost: twice the ground with every splash (`Monetization.widen`). The aim rings show it.
+- The save keeps the bought packs (`packs`), also through FreshStartRun.
+- Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.
+- Approved: "approve" (2027-01-02), to the report on the five new shop items.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WaterSystem_V24, kept in `ARCHIVE/WaterSystem_V24/`.
+
+## WaterSystem_V24 — 2027-01-01 (archived)
 - The staff's thin light streams no longer run far across the desert.
 - The "+coins" pop shows what is really paid (milestone bonus, drone share).
 - Nothing can be bought or claimed before the save has loaded.

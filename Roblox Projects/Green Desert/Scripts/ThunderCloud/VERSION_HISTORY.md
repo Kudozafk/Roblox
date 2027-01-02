@@ -1,6 +1,13 @@
 # ThunderCloud — Version History
 
-## ThunderCloud_V7 — 2027-01-02 (CURRENT)
+## ThunderCloud_V8 — 2027-01-02 (CURRENT)
+- ProcessReceipt (the only one in the game) also hands over the packs, once per purchase. Studio only: a test receipt.
+- Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562. The bottle still has one of two looks at random here; the later change (blue and grey take turns) is not in this version.
+- Approved: "approve" (2027-01-02), to the report on the five new shop items.
+- Changed scripts match Studio by length and checksum.
+- Previous version: ThunderCloud_V7, kept in `ARCHIVE/ThunderCloud_V7/`.
+
+## ThunderCloud_V7 — 2027-01-02 (archived)
 - Cheaper boosts (Robux): 2x Gold 49 (was 129), 2x Water 29 (was 99), Luck Boost 29 (was 99), Thunder Cloud 25 (was 99). Set on Roblox as well. The passes are unchanged.
 - Checked: the prices on Roblox and in the shop in Studio.
 - Approved: "yes save them" (2027-01-02), to the lower boost prices.

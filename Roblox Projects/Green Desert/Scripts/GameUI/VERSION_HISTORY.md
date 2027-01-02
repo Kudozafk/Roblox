@@ -1,6 +1,13 @@
 # GameUI — Version History
 
-## GameUI_V15 — 2027-01-01 (CURRENT)
+## GameUI_V16 — 2027-01-02 (CURRENT)
+- Icons for the messages of the new shop items; no sound when a purchase is not for this player.
+- Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.
+- Approved: "approve" (2027-01-02), to the report on the five new shop items.
+- Changed scripts match Studio by length and checksum.
+- Previous version: GameUI_V15, kept in `ARCHIVE/GameUI_V15/`.
+
+## GameUI_V15 — 2027-01-01 (archived)
 - Top buttons: Progression in the place of Settings. Settings is in the Menu.
 - The Menu has the key N (first person locks the mouse), with the letter on the button. Tutorial: X skips it (twice).
 - The tutorial's long headlines get smaller instead of being cut off.
