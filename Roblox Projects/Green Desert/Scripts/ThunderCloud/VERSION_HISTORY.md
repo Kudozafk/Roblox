@@ -1,6 +1,13 @@
 # ThunderCloud — Version History
 
-## ThunderCloud_V5 — 2026-12-30 (CURRENT)
+## ThunderCloud_V6 — 2027-01-01 (CURRENT)
+- A receipt that Roblox repeats is confirmed only once the save really worked.
+- Checked by reading; not tested with a real purchase.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: ThunderCloud_V5, kept in `ARCHIVE/ThunderCloud_V5/`.
+
+## ThunderCloud_V5 — 2026-12-30 (archived)
 - Thunder Clouds can be stocked and used one every 15 minutes; the storm follows the player who opens the bottle. Owner: "make the thunder cloud like the boosts in the sense you can own multiple but you cannot use them all at once, make it have a 15 minute cooldown".
 - Holding the bottle no longer drags the player under the map.
 - Approved: "approved" (2026-12-30), to the question whether the new Thunder Cloud is approved.

@@ -1,4 +1,7 @@
-# WornGear — SPEC (V4, CURRENT)
+# WornGear — SPEC (V5, CURRENT)
+
+## Changed in V5 (2027-01-01)
+- The Scout Goggles find buried artifacts at every tier, and see further in a sandstorm with every upgrade. Controller: press the left stick to scan.
 
 ## Changed in V4 (2027-01-01)
 - `Gear.Items.WaterCloak`: a reward without a price. `Gear.Cloak`, `Gear.wearsCloak`.
@@ -15,7 +18,7 @@
 The system behind the gear players wear: Oasis Lantern, Scout Goggle Wrap, Desert Sand Boots. Each item's model, sounds and screen script
 are saved as its own asset in `Models/`.
 
-## Files in `WornGear_V4/` (exact Studio source, checked by checksum)
+## Files in `WornGear_V5/` (exact Studio source, checked by checksum)
 | File | Role |
 |---|---|
 | `ReplicatedStorage.Shared.Gear.GearConfig.luau` | Every number, colour, sound and price; `owns`, `stormShare`, `isNight` |

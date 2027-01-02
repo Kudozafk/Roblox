@@ -1,6 +1,14 @@
 # ScoutGoggles — Version History
 
-## ScoutGoggles_V3 — 2027-01-01 (CURRENT)
+## ScoutGoggles_V4 — 2027-01-01 (CURRENT)
+- A beam in the colour of the rarity over every artifact found; the result in words under the button.
+- Much clearer sight in a sandstorm, tier by tier.
+- Tested in Studio at the first and last tier.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: ScoutGoggles_V3, kept in `ARCHIVE/ScoutGoggles_V3/`.
+
+## ScoutGoggles_V3 — 2027-01-01 (archived)
 - New model from the owner's concept: linen wrap, brass frame, cyan iris behind glass, and a part for every upgrade tier (Core1-4, Storm1-3, Filter).
 - Two upgrade paths, bought from the Desert Villager. Ability (4,000 / 9,000 / 20,000 / 40,000 coins): 24 s; 18 s and 175 studs; scan mode on G, 225 studs; a chance to ping a buried artifact with a beam. Storm sight (3,000 / 7,000 / 15,000): 5%, 10%, 20% less storm haze.
 - The ping: each look (6 s) has an 8% chance, at least 45 s apart, a mound within 600 studs; the beam stands 40 s or until it is dug up.

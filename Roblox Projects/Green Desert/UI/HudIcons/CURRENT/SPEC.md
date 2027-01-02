@@ -1,4 +1,7 @@
-# HudIcons — SPEC (V3, CURRENT)
+# HudIcons — SPEC (V4, CURRENT)
+
+## Changed in V4 (2027-01-01)
+- New icon: Progress.
 
 ## Changed in V3 (2027-01-01)
 - New pictures: Aqua Exo-Suit, Water Cloak.

@@ -1,6 +1,14 @@
 # PreLobby — Version History
 
-## PreLobby_V5 — 2026-12-30 (CURRENT)
+## PreLobby_V6 — 2027-01-01 (CURRENT)
+- When the party leader does not arrive within 90 seconds the guests go back to the lobby: their world would not be saved. Not when the leader is already back.
+- A spring is not freed while its party is on the way.
+- Checked by reading; Studio cannot teleport.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: PreLobby_V5, kept in `ARCHIVE/PreLobby_V5/`.
+
+## PreLobby_V5 — 2026-12-30 (archived)
 - New icons in the lobby.
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
 - Previous version: PreLobby_V4, kept in `ARCHIVE/PreLobby_V4/`.

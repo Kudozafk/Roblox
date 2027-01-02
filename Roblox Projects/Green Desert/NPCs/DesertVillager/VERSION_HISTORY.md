@@ -1,6 +1,12 @@
 # DesertVillager — Version History
 
-## DesertVillager_V6 — 2026-12-30 (CURRENT)
+## DesertVillager_V7 — 2027-01-01 (CURRENT)
+- His name is Korran; it stands over every line he says and on his prompt.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: DesertVillager_V6, kept in `ARCHIVE/DesertVillager_V6/`.
+
+## DesertVillager_V6 — 2026-12-30 (archived)
 - Recorded voice. Owner: "make the villager voice lines less robotic".
 - Approved: "approve, we'll work on pricing later" (2026-12-30), to the question whether all of this work is approved.
 - Previous version: DesertVillager_V5, kept in `ARCHIVE/DesertVillager_V5/`.

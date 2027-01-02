@@ -1,6 +1,14 @@
 # ScarabPets — Version History
 
-## ScarabPets_V7 — 2027-01-01 (CURRENT)
+## ScarabPets_V8 — 2027-01-01 (CURRENT)
+- The One of a Kind scarab is called "Nubi The Harald Of The Sun" (the owner's spelling).
+- New: a card while riding Nubi that shows Hover (Q), Run (Shift) and Get off (Space), with a pulsing hint until the first hover. Touch and controller have their own words.
+- Tested in Studio: computer and phone layout, hovering, getting off.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: ScarabPets_V7, kept in `ARCHIVE/ScarabPets_V7/`.
+
+## ScarabPets_V7 — 2027-01-01 (archived)
 - `ScarabData.coins(player, amount, ground)`: the milestones' 2x counts; `ground` is for coins from restored ground.
 - Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
 - Changed scripts match Studio by length and checksum.

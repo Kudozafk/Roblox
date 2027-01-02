@@ -1,6 +1,12 @@
 # WornGear — Version History
 
-## WornGear_V4 — 2027-01-01 (CURRENT)
+## WornGear_V5 — 2027-01-01 (CURRENT)
+- The Scout Goggles find buried artifacts at every tier, and see further in a sandstorm with every upgrade. Controller: press the left stick to scan.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WornGear_V4, kept in `ARCHIVE/WornGear_V4/`.
+
+## WornGear_V4 — 2027-01-01 (archived)
 - `Gear.Items.WaterCloak`: a reward without a price. `Gear.Cloak`, `Gear.wearsCloak`.
 - Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
 - Changed scripts match Studio by length and checksum.

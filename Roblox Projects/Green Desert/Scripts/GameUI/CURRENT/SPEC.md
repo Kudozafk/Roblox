@@ -1,4 +1,11 @@
-# GameUI — SPEC (V14, CURRENT)
+# GameUI — SPEC (V15, CURRENT)
+
+## Changed in V15 (2027-01-01)
+- Top buttons: Progression in the place of Settings. Settings is in the Menu.
+- The Menu has the key N (first person locks the mouse), with the letter on the button. Tutorial: X skips it (twice).
+- The tutorial's long headlines get smaller instead of being cut off.
+- The villager's book no longer opens the upgrade page for pass tools.
+- Tested in Studio: keys, skip, headline, computer and phone layout.
 
 ## Changed in V14 (2027-01-01)
 - Settings: new row Graphics with Auto, Performance, Balanced and Ultra, and what runs now or suits the device.
@@ -37,7 +44,7 @@ Tested on an emulated small phone: the first tool was bought by tapping. Not see
 - The Robux shop moved to its own module (RobuxShop_V1): this script had reached Roblox's 200,000 character limit.
 - The water card says "Infinite" with the Auto Refill pass; notices for boosts and the teleporter.
 - `Features.TutorialClient` is saved with it for the first time (new icons and meter).
-- The file is named by its Studio path now, inside `GameUI_V14/`.
+- The file is named by its Studio path now, inside `GameUI_V15/`.
 
 **Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
 **Files added:** `StarterPlayer.StarterPlayerScripts.Features.TutorialClient`.

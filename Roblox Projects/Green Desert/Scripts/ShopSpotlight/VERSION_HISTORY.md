@@ -1,6 +1,12 @@
 # ShopSpotlight — Version History
 
-## ShopSpotlight_V2 — 2027-01-01 (CURRENT)
+## ShopSpotlight_V3 — 2027-01-01 (CURRENT)
+- In first person the card says "Press R" (the mouse is locked there).
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: ShopSpotlight_V2, kept in `ARCHIVE/ShopSpotlight_V2/`.
+
+## ShopSpotlight_V2 — 2027-01-01 (archived)
 - A card for the Aqua Exo-Suit.
 - Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
 - Changed scripts match Studio by length and checksum.

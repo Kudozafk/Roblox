@@ -1,4 +1,7 @@
-# WellsAndDrones — SPEC (V2, CURRENT)
+# WellsAndDrones — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- X cancels placing a well.
 
 ## Changed in V2 (2026-12-29)
 - A well cannot be built where more than half of the ground within 10 studs is rock ("Nothing grows on rock. Choose a sandy place.").
@@ -7,7 +10,7 @@
 
 **What it is:** desert wells and watering drones for coins: up to 3 of each, rising prices, shared upgrades.
 
-Files are in `WellsAndDrones_V2/`.
+Files are in `WellsAndDrones_V3/`.
 
 | File | What |
 |---|---|

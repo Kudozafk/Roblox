@@ -1,6 +1,16 @@
 # GameUI — Version History
 
-## GameUI_V14 — 2027-01-01 (CURRENT)
+## GameUI_V15 — 2027-01-01 (CURRENT)
+- Top buttons: Progression in the place of Settings. Settings is in the Menu.
+- The Menu has the key N (first person locks the mouse), with the letter on the button. Tutorial: X skips it (twice).
+- The tutorial's long headlines get smaller instead of being cut off.
+- The villager's book no longer opens the upgrade page for pass tools.
+- Tested in Studio: keys, skip, headline, computer and phone layout.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: GameUI_V14, kept in `ARCHIVE/GameUI_V14/`.
+
+## GameUI_V14 — 2027-01-01 (archived)
 - Settings: new row Graphics with Auto, Performance, Balanced and Ultra, and what runs now or suits the device.
 - Reduced effects and Area names share a row, without their description lines, so the panel keeps its height.
 - Approved: "approve" (2027-01-01), to the report on the graphics overhaul with the Performance, Balanced and Ultra presets.

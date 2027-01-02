@@ -1,6 +1,12 @@
 # HudIcons — Version History
 
-## HudIcons_V3 — 2027-01-01 (CURRENT)
+## HudIcons_V4 — 2027-01-01 (CURRENT)
+- New icon: Progress.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: HudIcons_V3, kept in `ARCHIVE/HudIcons_V3/`.
+
+## HudIcons_V3 — 2027-01-01 (archived)
 - New pictures: Aqua Exo-Suit, Water Cloak.
 - Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
 - Changed scripts match Studio by length and checksum.

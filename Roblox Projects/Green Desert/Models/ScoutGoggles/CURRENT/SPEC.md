@@ -1,4 +1,9 @@
-# ScoutGoggles — SPEC (V3, CURRENT)
+# ScoutGoggles — SPEC (V4, CURRENT)
+
+## Changed in V4 (2027-01-01)
+- A beam in the colour of the rarity over every artifact found; the result in words under the button.
+- Much clearer sight in a sandstorm, tier by tier.
+- Tested in Studio at the first and last tier.
 
 ## Changed in V3 (2027-01-01)
 - New model from the owner's concept: linen wrap, brass frame, cyan iris behind glass, and a part for every upgrade tier (Core1-4, Storm1-3, Filter).

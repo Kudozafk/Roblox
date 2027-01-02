@@ -1,4 +1,7 @@
-# Progress — SPEC (V3, CURRENT)
+# Progress — SPEC (V4, CURRENT)
+
+## Changed in V4 (2027-01-01)
+- `Shared.UI.ProgressPanel` is retired: its screens moved into the journal (RestorersJournal). It is kept in the archived version and in Studio (ServerStorage.Archive). The server and the data are unchanged.
 
 ## Changed in V3 (2027-01-01)
 - Its news waits while a discovery scene plays.
@@ -10,7 +13,7 @@
 
 **Files changed (exact Studio source):** `ReplicatedStorage.Shared.UI.ProgressPanel`, `ServerScriptService.Water.Progress`.
 
-**What it is:** achievements, titles and daily goals for Green Desert (spec "Achievements, Titles & Daily Goals", 2026-12-06). Folder `Progress_V3/` holds the exact Studio source.
+**What it is:** achievements, titles and daily goals for Green Desert (spec "Achievements, Titles & Daily Goals", 2026-12-06). Folder `Progress_V4/` holds the exact Studio source.
 
 | File | Studio path | Role |
 |---|---|---|

@@ -1,4 +1,11 @@
-# WaterSystem — SPEC (V23, CURRENT)
+# WaterSystem — SPEC (V24, CURRENT)
+
+## Changed in V24 (2027-01-01)
+- The staff's thin light streams no longer run far across the desert.
+- The "+coins" pop shows what is really paid (milestone bonus, drone share).
+- Nothing can be bought or claimed before the save has loaded.
+- Late joiners get every restored cell, also while others water. The global counter no longer counts two saves at once twice. `Restore.water` also returns the cells that may be paid.
+- Staff: fixed in Studio. The rest: checked by reading, no errors in play tests.
 
 ## Changed in V23 (2027-01-01)
 - The Aqua Exo-Suit is a water tool (`Config.Tools.AquaExoSuit`, `ToolModels`).
@@ -79,7 +86,7 @@ New tool models in game and the Magic Water Staff (future Robux item).
   (orb alive, hold pose); `ToolEffects` stream `oasis` and the staff's Impact (wave and bloom). Details: Models/MagicWaterStaff.
 - Changed from V15 (9 files): Tools, Use, PlayerData, ToolModels, Config, ToolStats, WaterClient, ToolEffects,
   WaterEmitterConfig. New (3): Features.DualGunsPose, Features.MagicStaffIdle, WaterVFX.Modules.MagicStaffFX. The other 26 are
-  unchanged from V15. Folder `WaterSystem_V23/` holds all 38 files.
+  unchanged from V15. Folder `WaterSystem_V24/` holds all 38 files.
 - **Dependencies:** `Shared.Monetization` (Monetization_V2, pass MagicStaff); the models in `ReplicatedStorage.Assets.Models`
   (Models/DualWaterGuns, WaterJug, WaterSprayer, WaterBucket, WateringCan, MagicWaterStaff, each V1).
 - Verified (Studio, 2026-12-07 and 2026-12-09): all 38 files match Studio byte for byte (git blob checksums computed in

@@ -1,4 +1,7 @@
-# ShopSpotlight — SPEC (V2, CURRENT)
+# ShopSpotlight — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- In first person the card says "Press R" (the mouse is locked there).
 
 ## Changed in V2 (2027-01-01)
 - A card for the Aqua Exo-Suit.
@@ -8,7 +11,7 @@
 - Only items that are on sale and not owned. Items switched off on the Creator Hub show in Studio and through the DEV button only. The Luck Boost is never pushed (Roblox's rules on paid random items).
 - On 2027-01-01 the developer products were created but `isForSale` was false, and the game passes were also reported as not for sale: until the owner switches them on, players see no card.
 
-## Files in `ShopSpotlight_V2/` (scripts: exact Studio source, checked by length and checksum)
+## Files in `ShopSpotlight_V3/` (scripts: exact Studio source, checked by length and checksum)
 | File |
 |---|
 | `StarterPlayer.StarterPlayerScripts.Features.ShopSpotlight.luau` |

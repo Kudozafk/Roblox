@@ -1,4 +1,7 @@
-# DevPanel — SPEC (V7, CURRENT)
+# DevPanel — SPEC (V8, CURRENT)
+
+## Changed in V8 (2027-01-01)
+- The goggles commands fit the new scan.
 
 ## Changed in V7 (2027-01-01)
 - Milestone rewards: a button for each (a show and the timers, nothing is saved), stop the timers, water cloak on and off.

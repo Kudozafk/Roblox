@@ -1,6 +1,13 @@
 # Artifacts — Version History
 
-## Artifacts_V5 — 2027-01-01 (CURRENT)
+## Artifacts_V6 — 2027-01-01 (CURRENT)
+- The goggles find the nearest artifacts (`ArtifactServer.near`).
+- No digging from a saddle. Long digs (Legendary, One of a Kind) are judged a little more kindly. The gear buttons stay away during a dig.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: Artifacts_V5, kept in `ARCHIVE/Artifacts_V5/`.
+
+## Artifacts_V5 — 2027-01-01 (archived)
 - The discovery scenes (ArtifactFinds_V1) play when one is dug up.
 - `ArtifactServer.around`: one of the mounds near a place, by chance, for the goggles' ping.
 - Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).

@@ -1,6 +1,16 @@
 # WaterSystem — Version History
 
-## WaterSystem_V23 — 2027-01-01 (CURRENT)
+## WaterSystem_V24 — 2027-01-01 (CURRENT)
+- The staff's thin light streams no longer run far across the desert.
+- The "+coins" pop shows what is really paid (milestone bonus, drone share).
+- Nothing can be bought or claimed before the save has loaded.
+- Late joiners get every restored cell, also while others water. The global counter no longer counts two saves at once twice. `Restore.water` also returns the cells that may be paid.
+- Staff: fixed in Studio. The rest: checked by reading, no errors in play tests.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WaterSystem_V23, kept in `ARCHIVE/WaterSystem_V23/`.
+
+## WaterSystem_V23 — 2027-01-01 (archived)
 - The Aqua Exo-Suit is a water tool (`Config.Tools.AquaExoSuit`, `ToolModels`).
 - The milestones' rewards count here: infinite water, half the wait, 3x ground, 2x coins.
 - Saved with a world: the last milestone it had and how much each guest restored in it; with a player: the seconds left of each reward, and the cloak.

@@ -1,6 +1,17 @@
 # Monetization — Version History
 
-## Monetization_V5 — 2027-01-01 (CURRENT)
+## Monetization_V6 — 2027-01-01 (CURRENT)
+- Passes linked: Aqua Exo-Suit 2136573305 (1,299), Magic Water Staff 2136799005 (499), Water Jetpack 2137016337 (399), Infinite Water 2137036339 (249).
+- On sale since 2027-01-01: those four, Camel 149, Teleport 149, Sprint 99, and the products 2x Gold 129, 2x Water 99, Luck Boost 99, Thunder Cloud 99. The old passes Luck Boost, 2x Gold and Thunder Cloud are not used and stay off sale.
+- Pass icons: `PassIcons/`.
+- Ownership is asked up to ten times when Roblox does not answer. Boosts stand still on the title screen and during films (at most 15 minutes a visit).
+- Luck Boost: the server asks PolicyService and refuses it where paid luck is restricted.
+- Tested in Studio: the four new passes are recognised and give their items. Boost pause and retries: checked by reading. Not tested: a real purchase, a restricted country.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: Monetization_V5, kept in `ARCHIVE/Monetization_V5/`.
+
+## Monetization_V5 — 2027-01-01 (archived)
 - New pass `ExoSuit` (Aqua Exo-Suit): id 0, price 1,299 as a placeholder, free in Studio only.
 - 2x rewards of 100% count with 2x Gold.
 - ThunderCloud_V5 keeps the copy of `Monetization` it was approved with; the one here is the one in the game.

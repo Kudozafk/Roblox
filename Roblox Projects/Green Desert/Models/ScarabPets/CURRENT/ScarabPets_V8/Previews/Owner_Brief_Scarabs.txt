@@ -1,0 +1,167 @@
+SCARAB MODELS — UPDATED BLENDER BUILD INSTRUCTIONS
+Project: Roblox desert / ancient Egyptian game
+
+FINAL RARITY LINEUP — FIVE TIERS ONLY
+1. Common — green
+2. Uncommon — orange / bronze
+3. Rare — blue
+4. Legendary — GOLD
+5. One of a Kind — prismatic purple / cyan / gold
+
+IMPORTANT CHANGES
+- Legendary must be GOLD, not red. Use rich metallic gold armor with darker bronze recesses.
+- One of a Kind replaces the former Godly tier. Do NOT create a Godly scarab.
+- One of a Kind must be significantly BIGGER than every other scarab.
+- One of a Kind is a RIDEABLE MOUNT and must have a clearly visible, functional-looking saddle.
+- The saddle is exclusive to One of a Kind. Do not put saddles on the other rarities.
+
+ART DIRECTION
+Use the attached updated reference image as the visual target. Create stylized, high-quality fantasy
+beetles for a desert / ancient Egyptian Roblox game. Use strong readable silhouettes, chunky sculpted
+forms, layered beetle armor, expressive horns, and a polished game-creature finish. Keep the five
+creatures in one recognizable family, but make the top rarity feel exceptional.
+
+SHARED BASE SCARAB
+Build one reusable modular base creature, then duplicate and customize it for each rarity.
+
+Recommended separate mesh parts:
+- Head
+- Thorax / central body
+- Left and right wing cases (elytra)
+- Abdomen / underside
+- Six legs (three per side), with upper and lower segments
+- Feet / claws
+- Main horn and optional secondary horn branches
+- Optional armor plates, spikes, crest, gems, and decorative pieces
+
+ANATOMY
+- Six legs, evenly spaced along both sides.
+- Beetle profile: compact head, broad thorax, domed back.
+- Two protective wing cases cover the abdomen and meet at a clean center seam.
+- Keep horn and head silhouette readable from front and three-quarter views.
+- Ensure feet contact the ground; avoid floating parts and mesh intersections.
+- Use chunky, slightly exaggerated proportions that remain readable at Roblox gameplay scale.
+
+RARITY DESIGN NOTES
+
+1) COMMON — GREEN
+- Simplest and most natural-looking variant.
+- Olive / forest-green shell; muted brown-bronze underside and legs.
+- One modest curved horn.
+- Smooth shell with a few subtle ridges.
+- Minimal decoration; no magical glow.
+
+2) UNCOMMON — ORANGE / BRONZE
+- Slightly larger and more imposing than Common.
+- Warm orange, copper, and bronze shell materials.
+- Larger curved horn with a small branch or crest.
+- A few raised shell plates and stronger leg armor.
+- Restrained ornamentation.
+
+3) RARE — BLUE
+- Metallic blue shell with dark steel-blue underside.
+- More pronounced horn / crest.
+- Layered armor plates, engraved grooves, and sharper leg segments.
+- Restrained cyan highlights; avoid excessive glow.
+
+4) LEGENDARY — GOLD
+- This tier MUST be GOLD, not red.
+- Rich metallic gold shell and armor, with antique bronze in recesses for contrast.
+- Regal, powerful silhouette; larger ornate horns than Rare.
+- Engraved Egyptian-inspired patterns, raised shell ridges, and decorative armor plates.
+- Small warm golden emissive details are acceptable.
+- Keep the gold material readable; use darker bronze to define edges and depth.
+
+5) ONE OF A KIND — PRISMATIC RIDEABLE MOUNT
+- This is the highest rarity and must be substantially larger than all other scarabs.
+- Make it feel like a powerful mount: broad back, thick legs, large body, and a strong stable stance.
+- Iridescent shell shifting between violet, cyan, sapphire blue, and hints of gold.
+- Large ornate crown-like horns, layered jewel-like shell plates, engraved patterns, and inset gems.
+- Add a clearly visible, well-fitted RIDING SADDLE on top of the shell.
+- Saddle design: sturdy padded seat, raised front pommel, rear support, straps wrapping securely around
+  the body, decorative gold fittings, and an Egyptian scarab emblem. Make it look usable, not merely
+  decorative. Do not cover the creature's head, horn, or leg movement.
+- Add stirrups only if they fit the visual design and do not interfere with the legs.
+- The saddle must sit naturally on the broad upper shell; include a mounting position for a rider.
+- Use restrained emission on selected gems and markings, not across the entire body.
+- This scarab should be unmistakably the largest and rarest creature in the lineup.
+
+BLENDER WORKFLOW
+1. Block out the shared base body. Check front, side, and three-quarter silhouettes.
+2. Add six legs and verify ground contact and natural spacing.
+3. Build head and horns as separate meshes so they can be swapped per rarity.
+4. Create left and right shell / wing-case meshes with thickness and a clean center seam.
+5. Add modular armor plates, grooves, and ornaments. Avoid unnecessary tiny geometry.
+6. Bevel hard edges where appropriate; keep bevel widths consistent.
+7. Use clean topology and weighted normals / smooth shading where helpful.
+8. Create separate material sets for each rarity. Use Principled BSDF for shell, underside, horns, and armor.
+9. Use separate small meshes with emission for magical details rather than glowing the whole creature.
+10. Duplicate the base model to create all five variants. Keep common anatomy and consistent forward direction.
+11. Build One of a Kind at a noticeably larger scale and model its saddle as separate, named parts.
+12. Name objects clearly, e.g. Scarab_Legendary_Shell_L and Scarab_OneOfAKind_Saddle.
+13. Set pivots and origins consistently. For One of a Kind, define a stable mount/rider position above the saddle.
+14. Test all models at the intended Roblox camera distance and simplify details that cannot be seen in gameplay.
+
+ONE OF A KIND — ROBLOX MOUNT SETUP
+Plan the mount so it can be implemented cleanly in Roblox Studio:
+- Keep the scarab body as an organized Model with a clearly designated root / PrimaryPart.
+- Add a named mount point / Attachment above the saddle where the rider should sit.
+- Add a Seat or VehicleSeat (depending on the game's mount controls) aligned to the saddle.
+- Keep the seat invisible or visually integrated if the saddle itself is the visible seat.
+- Use a server-controlled mount interaction (for example, a ProximityPrompt) to let the player mount.
+- When mounted, position and attach the character to the seat using Roblox's supported seat / humanoid
+  behavior; do not rely on a loose decorative weld.
+- Ensure the rider's feet and body clear the saddle, horns, and shell.
+- Keep the saddle straps and ornaments separate from moving leg parts.
+- Plan a walk / run cycle for all six legs, plus an idle animation. The mount should feel weighty.
+- Test turning, stopping, mounting, dismounting, and collision in Roblox Studio.
+- Do not let the saddle or rider collide with the scarab's own legs or horn geometry.
+
+ROBLOX / GAME-READY REQUIREMENTS
+- Organize each scarab as a clean Model with meaningful part names.
+- Use sensible polygon budgets; prioritize silhouette and visible forms.
+- Avoid excessive tiny spikes, thin floating ornaments, or fragile geometry.
+- Separate parts that need articulation; keep decorative details fixed to the appropriate body section.
+- Maintain consistent forward direction, scale conventions, pivots, and ground contact.
+- Export a test FBX and verify materials, orientation, scale, and pivots before final delivery.
+- One of a Kind is intentionally much larger; document its scale relative to the base model.
+
+DELIVERABLES
+- One reusable base scarab source model.
+- Five finished variants: Common, Uncommon, Rare, Legendary (gold), One of a Kind (oversized rideable mount).
+- Separate, clearly named materials for each rarity.
+- One of a Kind saddle as organized, separate meshes.
+- Organized Blender collections with modular parts grouped logically.
+- Turntable render for each rarity and a lineup render showing all five.
+- A Roblox Studio test model for the One of a Kind mount with mount point / seat placement.
+
+MESSAGE FOR CLAUDE
+Please use the attached UPDATED scarab reference sheet and this text as the build specification.
+Create five game-ready scarab models for our Roblox desert-themed game:
+
+Common = green
+Uncommon = orange / bronze
+Rare = blue
+Legendary = GOLD (not red)
+One of a Kind = prismatic purple / cyan / gold, substantially larger than every other scarab,
+and rideable with a clearly visible Egyptian-inspired saddle.
+
+There is NO Godly tier. One of a Kind replaces Godly and is the highest rarity.
+
+Build one clean modular base scarab first: head, thorax, abdomen, two wing-shell halves, six articulated
+legs, and separate horns. Duplicate and customize the base for the other rarities. Increase armor
+complexity, horn design, engraving, and special effects with each tier while preserving recognizable
+beetle anatomy.
+
+The Legendary scarab must use rich metallic GOLD armor with antique bronze recesses and regal
+engraving. Do not make it red.
+
+The One of a Kind scarab must be much larger than the others, with a broad stable back and thick legs.
+Model a functional-looking saddle as separate meshes: padded seat, pommel, rear support, secure body
+straps, gold fittings, and scarab emblem. Leave clearance for the rider, horn, head, and moving legs.
+Include a clearly named mount attachment / rider position above the saddle and plan for a Roblox
+Seat or VehicleSeat implementation. Keep the model organized for animation and mounting in Studio.
+
+Prioritize clean topology, readable gameplay silhouettes, sensible game geometry, consistent pivots,
+clear object names, and Roblox export readiness. Deliver all five variants and a Roblox mount test model.
+Do not invent extra rarity tiers or add a Godly model.

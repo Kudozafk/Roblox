@@ -1,4 +1,7 @@
-# TreasureTent — SPEC (V3, CURRENT)
+# TreasureTent — SPEC (V4, CURRENT)
+
+## Changed in V4 (2027-01-01)
+- Her name is Zarla; it stands over every line she says and on her prompt.
 
 ## Changed in V3 (2026-12-30)
 - Every line of the Treasure Keeper is a recording now, made phrase by phrase with a neural voice (Kokoro); it was Roblox text-to-speech. One audio file per speaker; `Shared.VillagerVoice` says where each line starts. A line without a recording falls back to text-to-speech.

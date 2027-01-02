@@ -1,4 +1,7 @@
-# WorldAtmosphere — SPEC (V12, CURRENT)
+# WorldAtmosphere — SPEC (V13, CURRENT)
+
+## Changed in V13 (2027-01-01)
+- Sandstorm sight by goggles tier.
 
 ## Changed in V12 (2027-01-01)
 - Blends into the enhanced light of `GraphicsConfig.Light` by the graphics quality (GraphicsQuality_V1). On Performance every number is the old one.
@@ -35,7 +38,7 @@ This version also takes in the edits to these scripts that were approved on 2026
 
 **What it is:** day, night, weather, sky and how the desert comes back to life.
 
-Files are in `WorldAtmosphere_V12/`.
+Files are in `WorldAtmosphere_V13/`.
 
 ## Changes from V5 (new in V6)
 - `World.Revival`: deeper water colours that mirror the sky (dead (40,86,88) to living (12,92,104), clear 0.34 to 0.46); the falls run at 62% from the start instead of 30%.

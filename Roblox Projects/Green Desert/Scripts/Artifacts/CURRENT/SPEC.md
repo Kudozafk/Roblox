@@ -1,4 +1,8 @@
-# Artifacts — SPEC (V5, CURRENT)
+# Artifacts — SPEC (V6, CURRENT)
+
+## Changed in V6 (2027-01-01)
+- The goggles find the nearest artifacts (`ArtifactServer.near`).
+- No digging from a saddle. Long digs (Legendary, One of a Kind) are judged a little more kindly. The gear buttons stay away during a dig.
 
 ## Changed in V5 (2027-01-01)
 - The discovery scenes (ArtifactFinds_V1) play when one is dug up.

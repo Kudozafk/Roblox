@@ -1,6 +1,12 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V12 — 2027-01-01 (CURRENT)
+## WorldAtmosphere_V13 — 2027-01-01 (CURRENT)
+- Sandstorm sight by goggles tier.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WorldAtmosphere_V12, kept in `ARCHIVE/WorldAtmosphere_V12/`.
+
+## WorldAtmosphere_V12 — 2027-01-01 (archived)
 - Blends into the enhanced light of `GraphicsConfig.Light` by the graphics quality (GraphicsQuality_V1). On Performance every number is the old one.
 - The story and ending scenes get the original sun height, sky light and shadow softness.
 - Approved: "approve" (2027-01-01), to the report on the graphics overhaul with the Performance, Balanced and Ultra presets.

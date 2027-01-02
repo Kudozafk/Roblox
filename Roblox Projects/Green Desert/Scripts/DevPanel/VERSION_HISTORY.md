@@ -1,6 +1,12 @@
 # DevPanel — Version History
 
-## DevPanel_V7 — 2027-01-01 (CURRENT)
+## DevPanel_V8 — 2027-01-01 (CURRENT)
+- The goggles commands fit the new scan.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: DevPanel_V7, kept in `ARCHIVE/DevPanel_V7/`.
+
+## DevPanel_V7 — 2027-01-01 (archived)
 - Milestone rewards: a button for each (a show and the timers, nothing is saved), stop the timers, water cloak on and off.
 - The Aqua Exo-Suit among the passes and the shop offers.
 - Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.

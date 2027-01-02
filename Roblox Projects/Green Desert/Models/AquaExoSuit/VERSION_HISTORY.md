@@ -1,6 +1,13 @@
 # AquaExoSuit — Version History
 
-## AquaExoSuit_V1 — 2027-01-01 (CURRENT)
+## AquaExoSuit_V2 — 2027-01-01 (CURRENT)
+- The beam no longer goes dead after 60 seconds. The aim is sent to others at most about 30 times a second. Ground is paid once.
+- Checked by reading; the suit flew and fired in play tests.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: AquaExoSuit_V1, kept in `ARCHIVE/AquaExoSuit_V1/`.
+
+## AquaExoSuit_V1 — 2027-01-01 (archived)
 - The Aqua Exo-Suit, a premium Robux item (pass `ExoSuit`, 1,299 Robux as a placeholder). The wearer becomes the suit: the avatar is hidden and a body of 30 plates on 27 joints is drawn in its place, the same size for everyone.
 - Suit-up of 3.7 s (short version when put on again within 90 s): a storm of water, plates that fly in and lock on, a slam with impact frames and broken ground, and the camera round to the visor.
 - Free flight in every direction that never ends: 64 studs/s, 130 with boost, ceiling 300, roll, landing, and a slam out of a dive. Only growing costs water (tank 400): trail, beam, bombs, slam. It fills by itself low over water.

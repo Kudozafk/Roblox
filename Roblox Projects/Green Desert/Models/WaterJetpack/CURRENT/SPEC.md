@@ -1,4 +1,8 @@
-# WaterJetpack — SPEC (V5, CURRENT)
+# WaterJetpack — SPEC (V6, CURRENT)
+
+## Changed in V6 (2027-01-01)
+- It comes off in a saddle. Changing straight from the suit keeps third person. Ground is paid once.
+- Saddle: tested in Studio.
 
 ## Changed in V5 (2027-01-01)
 - The milestones' 2x speed and 3x power count for the ground it waters, and the 2x coins.
@@ -20,7 +24,7 @@ Measured in Studio Play: 12.8 and 20.4 in a storm, 54.5 in clear weather.
 
 **What it is:** the water jetpack, third person only.
 
-Files are in `WaterJetpack_V5/`.
+Files are in `WaterJetpack_V6/`.
 
 ## Changes from V1 (new in V2)
 - `JetpackConfig.ThirdPersonOnly = true` replaces `AutoThirdPerson`: while the jetpack is worn the view is third person. C and Settings cannot change it (player attribute `ThirdPersonOnly`, FirstPerson_V4).
@@ -35,7 +39,7 @@ Verified: third person on wearing, C and the setting refused, takeoff and hover,
 and its two water jets turn the ground below green. Separate from the watering drone.
 How to use and tune it, and what was tested: [GUIDE.md](WaterJetpack_V3/GUIDE.md).
 
-## Files in `WaterJetpack_V5/`
+## Files in `WaterJetpack_V6/`
 | File | Role |
 |---|---|
 | `*.luau` with a Studio path as its name | Exact Studio source (10 scripts, checked by checksum) |

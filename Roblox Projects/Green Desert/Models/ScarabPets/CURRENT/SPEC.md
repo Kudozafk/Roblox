@@ -1,4 +1,9 @@
-# ScarabPets — SPEC (V7, CURRENT)
+# ScarabPets — SPEC (V8, CURRENT)
+
+## Changed in V8 (2027-01-01)
+- The One of a Kind scarab is called "Nubi The Harald Of The Sun" (the owner's spelling).
+- New: a card while riding Nubi that shows Hover (Q), Run (Shift) and Get off (Space), with a pulsing hint until the first hover. Touch and controller have their own words.
+- Tested in Studio: computer and phone layout, hovering, getting off.
 
 ## Changed in V7 (2027-01-01)
 - `ScarabData.coins(player, amount, ground)`: the milestones' 2x counts; `ground` is for coins from restored ground.

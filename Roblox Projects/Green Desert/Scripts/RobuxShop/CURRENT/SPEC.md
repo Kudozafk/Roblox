@@ -1,4 +1,11 @@
-# RobuxShop — SPEC (V3, CURRENT)
+# RobuxShop — SPEC (V4, CURRENT)
+
+## Changed in V4 (2027-01-01)
+- The Aqua Exo-Suit has its own stage in the middle of the page, with a film of the real game (15 picture sheets; a tap on a line plays that scene).
+- Hidden until the game can deliver them (`UNFINISHED`): Starter Pack, Water Refill, Restoration Boost, Explorer Bundle, Ultimate Bundle.
+- Auto Refill is called Infinite Water, as on the Creator Hub.
+- The Luck Boost shows only where Roblox allows paid luck (player attribute `LuckAllowed`).
+- Tested in Studio: the page, the film, the hidden cards, the Luck card on and off. Not tested: a real purchase.
 
 ## Changed in V3 (2027-01-01)
 - The Aqua Exo-Suit is the first pass in the shop.

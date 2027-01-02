@@ -1,4 +1,9 @@
-# PreLobby — SPEC (V5, CURRENT)
+# PreLobby — SPEC (V6, CURRENT)
+
+## Changed in V6 (2027-01-01)
+- When the party leader does not arrive within 90 seconds the guests go back to the lobby: their world would not be saved. Not when the leader is already back.
+- A spring is not freed while its party is on the way.
+- Checked by reading; Studio cannot teleport.
 
 ## Changed in V5 (2026-12-30)
 - The lobby's screens use the new icons (HudIcons_V1).
@@ -8,7 +13,7 @@
 
 **What it is:** the pre-lobby in the sky where parties form: a big modern desert island, and the scripts that run it.
 
-Files are in `PreLobby_V5/`.
+Files are in `PreLobby_V6/`.
 
 ## Changes from V3 (new in V4)
 Owner: "Give this whole sky lobby a look makeover upgrade, still want to have a desert vibe but modern and nicer, make it much bigger and spacious."
@@ -49,10 +54,10 @@ Real phone, two players, published server and real teleport, sandstorm in the lo
 
 ## What changed in V2 (2026-12-06)
 Changed from V1: `LobbyUI` refills the leaderboard YOU row when a board streams in.
-Folder `PreLobby_V5/` holds the exact Studio source (file names are Studio paths).
+Folder `PreLobby_V6/` holds the exact Studio source (file names are Studio paths).
 
 
-**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V5/`.
+**What it is:** the pre-lobby: public servers are an oasis outpost where players form a party at a spring and are sent to a reserved desert server played on the leader's save slot. Native Luau source in `PreLobby_V6/`.
 
 | File | Studio location | Bytes |
 |---|---|---|

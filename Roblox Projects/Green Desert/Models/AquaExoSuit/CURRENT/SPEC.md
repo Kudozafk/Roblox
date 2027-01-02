@@ -1,4 +1,8 @@
-# AquaExoSuit — SPEC (V1, CURRENT)
+# AquaExoSuit — SPEC (V2, CURRENT)
+
+## Changed in V2 (2027-01-01)
+- The beam no longer goes dead after 60 seconds. The aim is sent to others at most about 30 times a second. Ground is paid once.
+- Checked by reading; the suit flew and fired in play tests.
 
 - The Aqua Exo-Suit, a premium Robux item (pass `ExoSuit`, 1,299 Robux as a placeholder). The wearer becomes the suit: the avatar is hidden and a body of 30 plates on 27 joints is drawn in its place, the same size for everyone.
 - Suit-up of 3.7 s (short version when put on again within 90 s): a storm of water, plates that fly in and lock on, a slam with impact frames and broken ground, and the camera round to the visor.
@@ -13,7 +17,7 @@
 - `Build_AquaExoSuit.luau` is put together from the steps that built the models in the place; it compiles but was not run as one piece.
 - The remotes `ReplicatedStorage.ExoRemotes` (RemoteEvent `Act`, UnreliableRemoteEvent `Aim`) are in the place file.
 
-## Files in `AquaExoSuit_V1/` (scripts: exact Studio source, checked by length and checksum)
+## Files in `AquaExoSuit_V2/` (scripts: exact Studio source, checked by length and checksum)
 | File |
 |---|
 | `Build_AquaExoSuit.luau` |

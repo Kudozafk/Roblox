@@ -1,4 +1,7 @@
-# OasisLantern — SPEC (V2, CURRENT)
+# OasisLantern — SPEC (V3, CURRENT)
+
+## Changed in V3 (2027-01-01)
+- Its button stays away during a dig and a discovery scene.
 
 ## Changed in V2 (2026-12-29)
 - The button sits under the water card on touch screens (`Shared.Gear.GearRow`, WornGear_V2). Nothing else changed. Not tested on a real phone.

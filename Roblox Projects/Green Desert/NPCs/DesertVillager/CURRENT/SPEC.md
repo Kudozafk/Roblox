@@ -1,4 +1,7 @@
-# DesertVillager — SPEC (V6, CURRENT)
+# DesertVillager — SPEC (V7, CURRENT)
+
+## Changed in V7 (2027-01-01)
+- His name is Korran; it stands over every line he says and on his prompt.
 
 ## Changed in V6 (2026-12-30)
 - Every line is a recording now, made phrase by phrase with a neural voice (Kokoro); it was Roblox text-to-speech. One audio file per speaker; `Shared.VillagerVoice` says where each line starts. A line without a recording falls back to text-to-speech.
@@ -8,7 +11,7 @@
 
 **What it is:** the Desert Villager merchant. In Studio: `Workspace.Map.Market.DesertVillager`.
 
-Files are in `DesertVillager_V6/`.
+Files are in `DesertVillager_V7/`.
 
 ## Changes from V4 (new in V5)
 - `Market.rbxm`: `MetalnessMap = rbxassetid://73273480123976` (plain black) on the old-stone, wood and cloth SurfaceAppearances, so they no longer show gray. The cause is explained in RuinTextures_V3.

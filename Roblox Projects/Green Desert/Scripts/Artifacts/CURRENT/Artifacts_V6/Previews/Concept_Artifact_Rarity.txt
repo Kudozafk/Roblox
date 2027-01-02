@@ -1,0 +1,66 @@
+BUILD GUIDE: ARTIFACT RARITY (12 ARTIFACTS)
+
+This is a plan. Nothing here has been built or tested yet.
+"(suggested)" marks my choices. Change any of them.
+3s to 8s+ is read here as how long it takes to dig one up.
+
+1. ARTIFACT LIST
+RARITY         DIG  SELLS    ARTIFACTS
+Common         3s   150      Clay Jar, Papyrus Scroll, Scarab Stone
+Uncommon       4s   400      Bronze Ankh, Cat Idol, Eye Amulet
+Rare           5s   1,200    Golden Scarab, Jackal Jar
+Legendary      7s   5,000    Pharaoh Mask, Sun Disk
+One of a Kind  8s+  25,000   Tear of the Nile, First Seed
+
+Selling one of each = 64,050 coins.
+
+2. DROP CHANCE (suggested)
+Common 55%, Uncommon 28%, Rare 12%, Legendary 4.5%,
+One of a Kind 0.5%.
+Pick the rarity first, then an artifact inside it at random.
+At these odds a dig averages about 690 coins. Check this against
+your shop prices so coins do not become too easy to earn.
+
+3. DATA
+One server-side ModuleScript holds, for each artifact:
+id, name, rarity, dig time, sell price, model.
+Change values there only.
+
+4. DIGGING
+- Hold to dig. A ProximityPrompt with HoldDuration works.
+- The server picks the artifact when digging starts and sets the
+  hold time. Use 8s for One of a Kind (suggested).
+- The server checks distance and that the full time passed.
+- A dig spot can be used once, then respawns elsewhere.
+
+5. SELLING
+- Sell at the Desert Villager.
+- The server checks you own the artifact, removes it, then pays.
+- Never accept a price sent by the player.
+
+6. SHELF (Treasure Tent)
+- Selling an artifact makes it appear on your shelf.
+- Spots you have not found stay dark.
+- Each player sees their own shelf.
+- Save found artifacts so they stay after rejoining.
+- All 12 found = collection complete.
+
+7. MODELS AND EFFECTS
+- Keep each model low in triangles with one base pedestal style.
+- Common and Uncommon: no glow.
+- Rare: small sparkle.
+- Legendary: warm glow from the gems, reveal sound.
+- One of a Kind: bright glow, particles, special sound.
+
+8. DECIDE BEFORE BUILDING
+What does "One of a Kind" mean?
+  a) Each player can find each one once (suggested).
+  b) Only one player per server can find it.
+  c) Only one can ever exist in the whole game. Hardest to build.
+
+CHECK BEFORE APPROVING
+[ ] All 12 can be found, with the right dig times and prices
+[ ] Cannot skip the dig time or sell the same item twice
+[ ] Shelf lights the correct spot
+[ ] Found artifacts save after rejoining
+[ ] Works on PC and mobile

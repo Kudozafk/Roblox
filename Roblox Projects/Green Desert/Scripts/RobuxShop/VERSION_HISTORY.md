@@ -1,6 +1,16 @@
 # RobuxShop — Version History
 
-## RobuxShop_V3 — 2027-01-01 (CURRENT)
+## RobuxShop_V4 — 2027-01-01 (CURRENT)
+- The Aqua Exo-Suit has its own stage in the middle of the page, with a film of the real game (15 picture sheets; a tap on a line plays that scene).
+- Hidden until the game can deliver them (`UNFINISHED`): Starter Pack, Water Refill, Restoration Boost, Explorer Bundle, Ultimate Bundle.
+- Auto Refill is called Infinite Water, as on the Creator Hub.
+- The Luck Boost shows only where Roblox allows paid luck (player attribute `LuckAllowed`).
+- Tested in Studio: the page, the film, the hidden cards, the Luck card on and off. Not tested: a real purchase.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: RobuxShop_V3, kept in `ARCHIVE/RobuxShop_V3/`.
+
+## RobuxShop_V3 — 2027-01-01 (archived)
 - The Aqua Exo-Suit is the first pass in the shop.
 - The milestones' rewards have their clocks beside the coins, with a gold edge.
 - Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.

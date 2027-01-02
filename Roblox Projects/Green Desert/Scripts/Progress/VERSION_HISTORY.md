@@ -1,6 +1,12 @@
 # Progress — Version History
 
-## Progress_V3 — 2027-01-01 (CURRENT)
+## Progress_V4 — 2027-01-01 (CURRENT)
+- `Shared.UI.ProgressPanel` is retired: its screens moved into the journal (RestorersJournal). It is kept in the archived version and in Studio (ServerStorage.Archive). The server and the data are unchanged.
+- Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.
+- Changed scripts match Studio by length and checksum.
+- Previous version: Progress_V3, kept in `ARCHIVE/Progress_V3/`.
+
+## Progress_V3 — 2027-01-01 (archived)
 - Its news waits while a discovery scene plays.
 - Approved: "approved everything, if i make the items available for sale does the game need to be published?" (2027-01-01), to the report on the goggles, lighting, sandstorm, heat wave, bridge and shop pop-ups, and the earlier reports still waiting (drone, Hydro Beam and Water Dash; artifact discovery scenes; the dev tool for them).
 - Changed scripts match Studio by length and checksum.
