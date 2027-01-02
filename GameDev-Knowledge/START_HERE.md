@@ -28,3 +28,11 @@ Read this first. Then open only the file your task needs.
 - Approved assets: `Roblox Projects/<Game>/<Category>/<Asset>/` with CURRENT, ARCHIVE, SPEC.md and VERSION_HISTORY.md.
 - Index of all assets: `VERSION_INDEX.md` (repo root).
 - Naming rules: `ROBLOX_VERSIONING.md` (repo root).
+
+## How the owner works
+- Related requests come in one message. Group them.
+- "Use your default, don't ask" means pick the default, state it in one line, go on.
+- "Approved" or "not approved" is a clear answer. Never mixed with a question.
+- The test plan is named before work starts. Run one full test pass after the last change.
+- Don't retest work already tested. The owner says what was tested.
+- Devices to test are given up front. If not, use the list in PROJECT_TEMPLATE.md.
