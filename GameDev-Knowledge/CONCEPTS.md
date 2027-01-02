@@ -1,6 +1,6 @@
 # Core game concepts (every game)
 
-Learned from the owner's 12 TikTok videos (on-screen captions read; speech was not transcribed). Full detail and the per-video list live in the anthropic-skills:game-core-concepts skill. Run this checklist on any game work. Skip an item only when the owner says so for that game.
+Learned from the owner's 12 TikTok videos (on-screen captions read; speech was not transcribed). Roblox rules in section 6 were checked against Roblox docs and DevForum posts, 2027-01-02. Full detail and the per-video list live in the anthropic-skills:game-core-concepts skill. Run this checklist on any game work. Skip an item only when the owner says so for that game.
 
 ## 1. Reasons to stay
 - A visible goal: next reward, unlock, or goal bar.
@@ -38,9 +38,12 @@ Learned from the owner's 12 TikTok videos (on-screen captions read; speech was n
 - A clear reason to keep playing toward something.
 
 ## 6. Discovery and Roblox targets
-- Custom thumbnail (required for homepage recommendations).
+- Thumbnails: Roblox docs say homepage thumbnail personalization starts when 2+ thumbnails are active. UNCONFIRMED: that a custom thumbnail is required for recommendations. [create.roblox.com thumbnails doc]
 - Creator Hub analytics: concurrent users, sessions, impressions.
-- Roblox targets: keep at least 25 highly engaged players to stay eligible, reach 100 engaged users, finish game details, review content rating, turn on 2-step verification. UNCONFIRMED: check current Roblox docs before relying on these numbers.
+- Roblox Kids and Select (under-16 audiences) need: account in good standing, ID verification, 2-Step Verification, a content maturity rating, and a publishing fee or Roblox Plus/Premium. [create.roblox.com kids-and-select doc]
+- New games reach only 16+ users until eligibility is met. [Roblox DevForum, publishing requirements, 2026]
+- Highly Engaged Player threshold changed three times in 2026. Do not hard-code a number. Check the Audience Reach tab in Creator Hub for the live count and threshold. [Roblox DevForum "Threshold Drops to 250", 2026; third-party blog, Dec 2026]
+- UNCONFIRMED: the exact current threshold number. Sources disagree (250 vs 100).
 - Ad campaigns can bring players in. Watch spend against results.
 
 ## 7. Game feel
