@@ -1,4 +1,10 @@
-# GameUI — SPEC (V16, CURRENT)
+# GameUI — SPEC (V17, CURRENT)
+
+## Changed in V17 (2027-01-02)
+- The tutorial belongs to the save slot being played: its step is saved with the slot (WaterSystem_V26), so a new slot has its own tutorial. The old store `Tutorial_V1` is only read for slots from before this.
+- Tested in Studio: a new save starts at step 1 and the step is saved with its slot. Not tested: coming back to a half-done tutorial on a new server.
+
+**Files changed (exact Studio source):** `ServerScriptService.Tutorial`.
 
 ## Changed in V16 (2027-01-02)
 - Icons for the messages of the new shop items; no sound when a purchase is not for this player.

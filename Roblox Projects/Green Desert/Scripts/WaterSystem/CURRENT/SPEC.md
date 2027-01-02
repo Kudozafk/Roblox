@@ -1,4 +1,15 @@
-# WaterSystem — SPEC (V25, CURRENT)
+# WaterSystem — SPEC (V26, CURRENT)
+
+## Changed in V26 (2027-01-02)
+- Every save slot is a game of its own (`worlds[slot].run`): coins, tools, upgrades, tool water, statistics, areas, codes, achievements and goals, wells and drones, artifacts, scarabs, milestone rewards, the intro and the tutorial step. An unused slot starts as a brand-new player.
+- Kept in every slot: packs, boosts, Thunder Clouds, purchase receipts, game passes. The all-time boards add all slots together (`totals`).
+- A guest in a friend's desert plays with, and saves to, their own last played slot (`lastSlot`).
+- Old saves: every slot that exists keeps the progress the player had. The save as it was is copied once to `preslots_<UserId>`.
+- Also saves `stormNext`, the next Thunder Cloud colour (ThunderCloud_V9).
+- Needs GameUI_V17 (Tutorial) and PreLobby_V7. After publishing, restart old servers: an old one can still save a slot the old way.
+- Tested in Studio with a made-up old save in memory: new slot, back, again, old slot 3, guest, totals, backup. Not tested: a live server, the real DataStore, two players.
+
+**Files changed (exact Studio source):** `ServerScriptService.Water.PlayerData`.
 
 ## Changed in V25 (2027-01-02)
 - The Restoration Boost: twice the ground with every splash (`Monetization.widen`). The aim rings show it.

@@ -1,6 +1,14 @@
 # ThunderCloud — Version History
 
-## ThunderCloud_V8 — 2027-01-02 (CURRENT)
+## ThunderCloud_V9 — 2027-01-02 (CURRENT)
+- Bottle colours are no longer random: blue and grey take turns for each player. The next colour is saved (`stormNext`, in WaterSystem_V26).
+- A purchase that arrives while the save is still loading waits for it, up to 60 s, then is handed over.
+- Tested in Studio: three bottles came blue, grey, blue; the turn survived a simulated rejoin; one bought with the real shop button (test purchase). Not tested: the wait for the save, a real purchase.
+- Approved: "approve everything" and "approved" (2027-01-02), to the save slots, the artifact chances sign, the Thunder Cloud turns, the Luck Boost odds and the admin panel.
+- Changed scripts match Studio by checksum.
+- Previous version: ThunderCloud_V8, kept in `ARCHIVE/ThunderCloud_V8/`.
+
+## ThunderCloud_V8 — 2027-01-02 (archived)
 - ProcessReceipt (the only one in the game) also hands over the packs, once per purchase. Studio only: a test receipt.
 - Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562. The bottle still has one of two looks at random here; the later change (blue and grey take turns) is not in this version.
 - Approved: "approve" (2027-01-02), to the report on the five new shop items.

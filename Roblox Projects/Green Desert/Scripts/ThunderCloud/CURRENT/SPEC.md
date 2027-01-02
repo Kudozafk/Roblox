@@ -1,4 +1,11 @@
-# ThunderCloud — SPEC (V8, CURRENT)
+# ThunderCloud — SPEC (V9, CURRENT)
+
+## Changed in V9 (2027-01-02)
+- Bottle colours are no longer random: blue and grey take turns for each player. The next colour is saved (`stormNext`, in WaterSystem_V26).
+- A purchase that arrives while the save is still loading waits for it, up to 60 s, then is handed over.
+- Tested in Studio: three bottles came blue, grey, blue; the turn survived a simulated rejoin; one bought with the real shop button (test purchase). Not tested: the wait for the save, a real purchase.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.ThunderBottle`, `ServerScriptService.ThunderBottles`.
 
 ## Changed in V8 (2027-01-02)
 - ProcessReceipt (the only one in the game) also hands over the packs, once per purchase. Studio only: a test receipt.

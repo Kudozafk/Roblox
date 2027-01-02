@@ -1,6 +1,15 @@
 # Artifacts — Version History
 
-## Artifacts_V6 — 2027-01-01 (CURRENT)
+## Artifacts_V7 — 2027-01-02 (CURRENT)
+- New: a sign by the Treasure Tent shows each rarity's chance per dig (55 / 28 / 12 / 4.5 / 0.5 %). `ArtifactServer` writes the real numbers on it, so it follows `ArtifactData`.
+- While the player's Luck Boost runs it shows their boosted chances. Once both One of a Kind artifacts are found that row says "Found!" and Legendary shows 5%.
+- The chances themselves did not change.
+- Tested in Studio: normal, boost on and ended, both found, day and night; 200,000 simulated picks match the sign. Not tested: a phone, a live server.
+- Approved: "approve everything" and "approved" (2027-01-02), to the save slots, the artifact chances sign, the Thunder Cloud turns, the Luck Boost odds and the admin panel.
+- Changed scripts match Studio by checksum.
+- Previous version: Artifacts_V6, kept in `ARCHIVE/Artifacts_V6/`.
+
+## Artifacts_V6 — 2027-01-01 (archived)
 - The goggles find the nearest artifacts (`ArtifactServer.near`).
 - No digging from a saddle. Long digs (Legendary, One of a Kind) are judged a little more kindly. The gear buttons stay away during a dig.
 - Approved: "yes should be linked do everything you haveto" (2027-01-01), to the list that asked about the pass icons, the Luck Boost, the unfinished bundles and saving everything to GitHub.

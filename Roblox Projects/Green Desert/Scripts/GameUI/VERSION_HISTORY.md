@@ -1,6 +1,13 @@
 # GameUI — Version History
 
-## GameUI_V16 — 2027-01-02 (CURRENT)
+## GameUI_V17 — 2027-01-02 (CURRENT)
+- The tutorial belongs to the save slot being played: its step is saved with the slot (WaterSystem_V26), so a new slot has its own tutorial. The old store `Tutorial_V1` is only read for slots from before this.
+- Tested in Studio: a new save starts at step 1 and the step is saved with its slot. Not tested: coming back to a half-done tutorial on a new server.
+- Approved: "approve everything" and "approved" (2027-01-02), to the save slots, the artifact chances sign, the Thunder Cloud turns, the Luck Boost odds and the admin panel.
+- Changed scripts match Studio by checksum.
+- Previous version: GameUI_V16, kept in `ARCHIVE/GameUI_V16/`.
+
+## GameUI_V16 — 2027-01-02 (archived)
 - Icons for the messages of the new shop items; no sound when a purchase is not for this player.
 - Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.
 - Approved: "approve" (2027-01-02), to the report on the five new shop items.

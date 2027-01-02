@@ -1,4 +1,11 @@
-# PreLobby — SPEC (V6, CURRENT)
+# PreLobby — SPEC (V7, CURRENT)
+
+## Changed in V7 (2027-01-02)
+- An empty slot says that it is a fresh start and that the other slots stay safe.
+- A slot with progress but no ground of its own yet (a guest's) counts as used. Player numbers are all slots together.
+- Tested in Studio: the panel seen; a real save read without writing. Not tested: the trip from the lobby to a desert on a live server.
+
+**Files changed (exact Studio source):** `ServerScriptService.Lobby.Store`, `StarterPlayer.StarterPlayerScripts.UI.LobbyUI`.
 
 ## Changed in V6 (2027-01-01)
 - When the party leader does not arrive within 90 seconds the guests go back to the lobby: their world would not be saved. Not when the leader is already back.

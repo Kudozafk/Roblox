@@ -1,6 +1,14 @@
 # RobuxShop — Version History
 
-## RobuxShop_V5 — 2027-01-02 (CURRENT)
+## RobuxShop_V6 — 2027-01-02 (CURRENT)
+- The Luck Boost card shows the chance of every rarity per dig with the boost on, before buying. The numbers come from the sign by the Treasure Tent (Artifacts_V7).
+- The Thunder Cloud card and the Starter Pack say which storm comes next, blue or grey.
+- Tested in Studio: both cards seen, with the right numbers. Not tested: a phone, a real purchase.
+- Approved: "approve everything" and "approved" (2027-01-02), to the save slots, the artifact chances sign, the Thunder Cloud turns, the Luck Boost odds and the admin panel.
+- Changed scripts match Studio by checksum.
+- Previous version: RobuxShop_V5, kept in `ARCHIVE/RobuxShop_V5/`.
+
+## RobuxShop_V5 — 2027-01-02 (archived)
 - The Starter Pack, Water Refill, Restoration Boost and the two bundles are shown again and can be bought. The Starter Pack card goes once it is bought; bundle tiles say which passes are owned.
 - The Restoration Boost has its clock beside the coins.
 - Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.

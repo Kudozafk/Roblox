@@ -1,4 +1,11 @@
-# RobuxShop — SPEC (V5, CURRENT)
+# RobuxShop — SPEC (V6, CURRENT)
+
+## Changed in V6 (2027-01-02)
+- The Luck Boost card shows the chance of every rarity per dig with the boost on, before buying. The numbers come from the sign by the Treasure Tent (Artifacts_V7).
+- The Thunder Cloud card and the Starter Pack say which storm comes next, blue or grey.
+- Tested in Studio: both cards seen, with the right numbers. Not tested: a phone, a real purchase.
+
+**Files changed (exact Studio source):** `ReplicatedStorage.Shared.UI.RobuxShop`.
 
 ## Changed in V5 (2027-01-02)
 - The Starter Pack, Water Refill, Restoration Boost and the two bundles are shown again and can be bought. The Starter Pack card goes once it is bought; bundle tiles say which passes are owned.

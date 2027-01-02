@@ -1,6 +1,14 @@
 # PreLobby — Version History
 
-## PreLobby_V6 — 2027-01-01 (CURRENT)
+## PreLobby_V7 — 2027-01-02 (CURRENT)
+- An empty slot says that it is a fresh start and that the other slots stay safe.
+- A slot with progress but no ground of its own yet (a guest's) counts as used. Player numbers are all slots together.
+- Tested in Studio: the panel seen; a real save read without writing. Not tested: the trip from the lobby to a desert on a live server.
+- Approved: "approve everything" and "approved" (2027-01-02), to the save slots, the artifact chances sign, the Thunder Cloud turns, the Luck Boost odds and the admin panel.
+- Changed scripts match Studio by checksum.
+- Previous version: PreLobby_V6, kept in `ARCHIVE/PreLobby_V6/`.
+
+## PreLobby_V6 — 2027-01-01 (archived)
 - When the party leader does not arrive within 90 seconds the guests go back to the lobby: their world would not be saved. Not when the leader is already back.
 - A spring is not freed while its party is on the way.
 - Checked by reading; Studio cannot teleport.

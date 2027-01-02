@@ -1,6 +1,16 @@
 # DevPanel — Version History
 
-## DevPanel_V9 — 2027-01-02 (CURRENT)
+## DevPanel_V10 — 2027-01-02 (CURRENT)
+- It is now the private admin system, and **stays in the released game**. This replaces every older line here that says to delete it before release. The folder must keep the name DevPanel (`Lobby.Run` looks for it).
+- Exactly two accounts may use it, by UserId: 1376127518 (owner) and 4196286786 (co-developer), listed in `Admins`. Being in Studio, group rank or the creator rule no longer let anyone in.
+- Only those two are sent the panel. The server checks every request again: who, command, values, target, speed, and a confirm for saved or server-wide actions.
+- Opens with F4 or the ADMIN tab. New: fly, endless water, set water, take coins, boost minutes, restore ground, announcement, activity log.
+- Tested in Studio: nearly all commands, refused requests, and a normal player (no panel, everything refused). Not tested: two real players, the co-developer's account, a live server, a phone.
+- Approved: "approve everything" and "approved" (2027-01-02), to the save slots, the artifact chances sign, the Thunder Cloud turns, the Luck Boost odds and the admin panel.
+- Changed scripts match Studio by checksum.
+- Previous version: DevPanel_V9, kept in `ARCHIVE/DevPanel_V9/`.
+
+## DevPanel_V9 — 2027-01-02 (archived)
 - A button for the Restoration Boost.
 - Source: place version 562. The newer admin panel in the place is not in this version.
 - Approved: "approve" (2027-01-02), to the report on the five new shop items.

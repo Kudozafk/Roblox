@@ -1,4 +1,13 @@
-# Artifacts — SPEC (V6, CURRENT)
+# Artifacts — SPEC (V7, CURRENT)
+
+## Changed in V7 (2027-01-02)
+- New: a sign by the Treasure Tent shows each rarity's chance per dig (55 / 28 / 12 / 4.5 / 0.5 %). `ArtifactServer` writes the real numbers on it, so it follows `ArtifactData`.
+- While the player's Luck Boost runs it shows their boosted chances. Once both One of a Kind artifacts are found that row says "Found!" and Legendary shows 5%.
+- The chances themselves did not change.
+- Tested in Studio: normal, boost on and ended, both found, day and night; 200,000 simulated picks match the sign. Not tested: a phone, a live server.
+
+**Files changed (exact Studio source):** `ServerScriptService.Artifacts.ArtifactData`, `ServerScriptService.Artifacts.ArtifactServer`.
+**Files added:** `StarterPlayer.StarterPlayerScripts.Features.ArtifactOdds`, `Workspace.Map.Market.ArtifactOddsSign.rbxm`.
 
 ## Changed in V6 (2027-01-01)
 - The goggles find the nearest artifacts (`ArtifactServer.near`).

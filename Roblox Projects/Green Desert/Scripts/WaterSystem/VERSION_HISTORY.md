@@ -1,6 +1,18 @@
 # WaterSystem — Version History
 
-## WaterSystem_V25 — 2027-01-02 (CURRENT)
+## WaterSystem_V26 — 2027-01-02 (CURRENT)
+- Every save slot is a game of its own (`worlds[slot].run`): coins, tools, upgrades, tool water, statistics, areas, codes, achievements and goals, wells and drones, artifacts, scarabs, milestone rewards, the intro and the tutorial step. An unused slot starts as a brand-new player.
+- Kept in every slot: packs, boosts, Thunder Clouds, purchase receipts, game passes. The all-time boards add all slots together (`totals`).
+- A guest in a friend's desert plays with, and saves to, their own last played slot (`lastSlot`).
+- Old saves: every slot that exists keeps the progress the player had. The save as it was is copied once to `preslots_<UserId>`.
+- Also saves `stormNext`, the next Thunder Cloud colour (ThunderCloud_V9).
+- Needs GameUI_V17 (Tutorial) and PreLobby_V7. After publishing, restart old servers: an old one can still save a slot the old way.
+- Tested in Studio with a made-up old save in memory: new slot, back, again, old slot 3, guest, totals, backup. Not tested: a live server, the real DataStore, two players.
+- Approved: "approve everything" and "approved" (2027-01-02), to the save slots, the artifact chances sign, the Thunder Cloud turns, the Luck Boost odds and the admin panel.
+- Changed scripts match Studio by checksum.
+- Previous version: WaterSystem_V25, kept in `ARCHIVE/WaterSystem_V25/`.
+
+## WaterSystem_V25 — 2027-01-02 (archived)
 - The Restoration Boost: twice the ground with every splash (`Monetization.widen`). The aim rings show it.
 - The save keeps the bought packs (`packs`), also through FreshStartRun.
 - Tested in Studio with a brand-new test player and made-up receipts (nothing paid). Not tested: a real purchase, which Studio cannot do. Source: place version 562.

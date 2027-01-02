@@ -1,4 +1,14 @@
-# DevPanel — SPEC (V9, CURRENT)
+# DevPanel — SPEC (V10, CURRENT)
+
+## Changed in V10 (2027-01-02)
+- It is now the private admin system, and **stays in the released game**. This replaces every older line here that says to delete it before release. The folder must keep the name DevPanel (`Lobby.Run` looks for it).
+- Exactly two accounts may use it, by UserId: 1376127518 (owner) and 4196286786 (co-developer), listed in `Admins`. Being in Studio, group rank or the creator rule no longer let anyone in.
+- Only those two are sent the panel. The server checks every request again: who, command, values, target, speed, and a confirm for saved or server-wide actions.
+- Opens with F4 or the ADMIN tab. New: fly, endless water, set water, take coins, boost minutes, restore ground, announcement, activity log.
+- Tested in Studio: nearly all commands, refused requests, and a normal player (no panel, everything refused). Not tested: two real players, the co-developer's account, a live server, a phone.
+
+**Files changed (exact Studio source):** `ServerScriptService.DevPanel.Main`, `ServerScriptService.DevPanel.Client`.
+**Files added:** `ServerScriptService.DevPanel.Admins`, `ServerScriptService.DevPanel.Rules`, `ServerScriptService.DevPanel.Log`, `StarterPlayer.StarterPlayerScripts.Features.AdminNotice`.
 
 ## Changed in V9 (2027-01-02)
 - A button for the Restoration Boost.
@@ -44,7 +54,7 @@ Tested in Studio with memory-only saves. Not tested: wiping a real save and join
 **What it is:** the owner's test panel, opened with the DEV tab on the left edge of the screen. This version adds the artifact section
 (owner, 2026-12-28); the rest of the panel was already in the game and is saved here for the first time.
 
-**Delete `ServerScriptService.DevPanel` before the game is released.**
+(Until V9 this panel had to be deleted before release. Since V10 it stays.)
 
 ## Files
 | File | What |
@@ -54,7 +64,7 @@ Tested in Studio with memory-only saves. Not tested: wiping a real save and join
 | `Previews/InGame_Artifacts.jpg` | The artifact section in the game |
 
 ## Who can use it
-The creator (user 4196286786), rank 255 if the game is ever group-owned, and everyone in Studio. The server checks this again for every action.
+Since V10: only UserIds 1376127518 and 4196286786 (`ServerScriptService.DevPanel.Admins`). The server checks this again for every action.
 
 ## What it does
 - Target: yourself or another player.
