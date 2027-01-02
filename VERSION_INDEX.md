@@ -11,9 +11,9 @@
 | Green Desert | AreaLandmarks | AreaLandmarks_V4 | 2026-12-30 | Roblox Projects/Green Desert/Maps/AreaLandmarks/CURRENT/ |
 | Green Desert | MapPolish | MapPolish_V1 | 2026-11-27 | Roblox Projects/Green Desert/Maps/MapPolish/CURRENT/ |
 | Green Desert | WaterToolsPanels | WaterToolsPanels_V1 (superseded by GameUI_V1) | 2026-11-27 | Roblox Projects/Green Desert/Scripts/WaterToolsPanels/CURRENT/ |
-| Green Desert | GameUI | GameUI_V13 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/GameUI/CURRENT/ |
+| Green Desert | GameUI | GameUI_V14 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/GameUI/CURRENT/ |
 | Green Desert | RefillIndicator | RefillIndicator_V3 | 2026-12-06 | Roblox Projects/Green Desert/Scripts/RefillIndicator/CURRENT/ |
-| Green Desert | WorldAtmosphere | WorldAtmosphere_V11 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/WorldAtmosphere/CURRENT/ |
+| Green Desert | WorldAtmosphere | WorldAtmosphere_V12 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/WorldAtmosphere/CURRENT/ |
 | Green Desert | DesertVillager | DesertVillager_V6 | 2026-12-30 | Roblox Projects/Green Desert/NPCs/DesertVillager/CURRENT/ |
 | Green Desert | SecurityFixes | SecurityFixes_V1 (its CamelRide file is superseded by CamelRide_V1) | 2026-11-28 | Roblox Projects/Green Desert/Scripts/SecurityFixes/CURRENT/ |
 | Green Desert | CamelRide | CamelRide_V11 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/CamelRide/CURRENT/ |
@@ -82,3 +82,4 @@
 | Green Desert | AquaExoSuit | AquaExoSuit_V1 | 2027-01-01 | Roblox Projects/Green Desert/Models/AquaExoSuit/CURRENT/ |
 | Green Desert | LegendaryWaterCloak | LegendaryWaterCloak_V1 | 2027-01-01 | Roblox Projects/Green Desert/Models/LegendaryWaterCloak/CURRENT/ |
 | Green Desert | Milestones | Milestones_V1 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/Milestones/CURRENT/ |
+| Green Desert | GraphicsQuality | GraphicsQuality_V1 | 2027-01-01 | Roblox Projects/Green Desert/Scripts/GraphicsQuality/CURRENT/ |

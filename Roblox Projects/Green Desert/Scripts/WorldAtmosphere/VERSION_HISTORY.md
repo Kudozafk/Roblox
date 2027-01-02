@@ -1,6 +1,13 @@
 # WorldAtmosphere — Version History
 
-## WorldAtmosphere_V11 — 2027-01-01 (CURRENT)
+## WorldAtmosphere_V12 — 2027-01-01 (CURRENT)
+- Blends into the enhanced light of `GraphicsConfig.Light` by the graphics quality (GraphicsQuality_V1). On Performance every number is the old one.
+- The story and ending scenes get the original sun height, sky light and shadow softness.
+- Approved: "approve" (2027-01-01), to the report on the graphics overhaul with the Performance, Balanced and Ultra presets.
+- Changed scripts match Studio by length and checksum.
+- Previous version: WorldAtmosphere_V11, kept in `ARCHIVE/WorldAtmosphere_V11/`.
+
+## WorldAtmosphere_V11 — 2027-01-01 (archived)
 - No storm starts over the fireworks of 50% and 100% nor the final film (`CalmUntil`).
 - Approved: "approved" (2027-01-01), to the report on the Aqua Exo-Suit with its charged bomb and steady beam, with which the milestone rewards and the Legendary Water Cloak were also waiting.
 - Changed scripts match Studio by length and checksum.

@@ -1,6 +1,13 @@
 # GameUI — Version History
 
-## GameUI_V13 — 2027-01-01 (CURRENT)
+## GameUI_V14 — 2027-01-01 (CURRENT)
+- Settings: new row Graphics with Auto, Performance, Balanced and Ultra, and what runs now or suits the device.
+- Reduced effects and Area names share a row, without their description lines, so the panel keeps its height.
+- Approved: "approve" (2027-01-01), to the report on the graphics overhaul with the Performance, Balanced and Ultra presets.
+- Changed scripts match Studio by length and checksum.
+- Previous version: GameUI_V13, kept in `ARCHIVE/GameUI_V13/`.
+
+## GameUI_V13 — 2027-01-01 (archived)
 - The merchant's book shows the Water Cloak last: "At 100%".
 - The water card says Infinite during the minute of infinite water. Long area names get smaller instead of running out of the panel.
 - Player attribute `PanelOpen` while a panel is open: the Aqua Exo-Suit lets the mouse go.

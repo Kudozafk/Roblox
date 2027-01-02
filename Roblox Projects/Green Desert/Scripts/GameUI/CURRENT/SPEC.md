@@ -1,4 +1,8 @@
-# GameUI — SPEC (V13, CURRENT)
+# GameUI — SPEC (V14, CURRENT)
+
+## Changed in V14 (2027-01-01)
+- Settings: new row Graphics with Auto, Performance, Balanced and Ultra, and what runs now or suits the device.
+- Reduced effects and Area names share a row, without their description lines, so the panel keeps its height.
 
 ## Changed in V13 (2027-01-01)
 - The merchant's book shows the Water Cloak last: "At 100%".
@@ -33,7 +37,7 @@ Tested on an emulated small phone: the first tool was bought by tapping. Not see
 - The Robux shop moved to its own module (RobuxShop_V1): this script had reached Roblox's 200,000 character limit.
 - The water card says "Infinite" with the Auto Refill pass; notices for boosts and the teleporter.
 - `Features.TutorialClient` is saved with it for the first time (new icons and meter).
-- The file is named by its Studio path now, inside `GameUI_V13/`.
+- The file is named by its Studio path now, inside `GameUI_V14/`.
 
 **Files changed (exact Studio source):** `StarterPlayer.StarterPlayerScripts.UI.GameUI`.
 **Files added:** `StarterPlayer.StarterPlayerScripts.Features.TutorialClient`.
